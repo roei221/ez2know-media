@@ -258,5 +258,12 @@
     "at": "2026-12-15T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-05T10:39:17.298Z"
+  },
+  {
+    "slug": "moon-landing-hoax",
+    "kind": "reel",
+    "at": "2026-12-13T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-05T11:30:42.544Z"
   }
 ]
