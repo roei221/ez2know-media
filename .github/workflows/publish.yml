@@ -1,10 +1,14 @@
-# EZ2know — מפרסם לאינסטגרם את מה שהגיע זמנו בתור (queue.json). רץ כל 15 דקות, בלי תלות במחשב.
+# EZ2know — מפרסם לאינסטגרם את מה שהגיע זמנו בתור (queue.json), בלי תלות במחשב.
 # הקוד: runner/instagram.mjs — עותק של tools/instagram.mjs בפרויקט, מתעדכן בכל `add`.
+#
+# הטיימר של GitHub (schedule) לא אמין בריפו הזה — ב-5.12.2026 לא ירה אפילו פעם אחת.
+# לכן ריצה אחת מחזיקה לולאה של ~5.5 שעות (בדיקה כל 5 דקות), ובסוף מפעילה את עצמה מחדש.
+# ה-schedule נשאר רק כגיבוי שמחייה את השרשרת אם היא נקטעה. ריפו ציבורי = דקות חינם.
 name: publish
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -13,11 +17,12 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,11 +34,22 @@ jobs:
         run: |
           git config user.name "ez2know-publisher"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: publish due post
-        run: node runner/instagram.mjs run
+      - name: publish loop
+        run: |
+          end=$(( $(date +%s) + 330*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git pull -q --rebase --autostash || true
+            node runner/instagram.mjs run || echo "run failed (reported to Telegram by the runner)"
+            sleep 300
+          done
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+      - name: relaunch
+        if: always()
+        run: gh workflow run publish.yml -R "$GITHUB_REPOSITORY" --ref main
+        env:
           GH_TOKEN: ${{ github.token }}
