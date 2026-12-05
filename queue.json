@@ -181,5 +181,12 @@
     "at": "2026-12-12T15:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-05T10:21:43.590Z"
+  },
+  {
+    "slug": "nudge-defaults",
+    "kind": "carousel",
+    "at": "2026-12-05T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-05T10:31:51.189Z"
   }
 ]
