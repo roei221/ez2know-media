@@ -36,8 +36,9 @@
     "slug": "kotel-hidden-rows",
     "kind": "reel",
     "at": "2026-12-05T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:31.992Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:31.992Z",
+    "startedAt": "2026-12-05T16:03:50.859Z"
   },
   {
     "slug": "hanukkah-late-sukkot",
