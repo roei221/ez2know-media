@@ -1,0 +1,415 @@
+#!/usr/bin/env node
+/**
+ * EZ2know — פרסום אוטומטי לאינסטגרם, עם השהיה וביטול בטלגרם. רץ בענן — המחשב יכול להיות כבוי.
+ *
+ * הזרימה (דרישת רועי, 3.12.2026 "אוטומטי עם השהיה"; 5.12.2026 "שלא אהיה תלוי במחשב"):
+ *   1. פוסט גמור נכנס לתור — מהמחשב:  node tools/instagram.mjs add <slug>
+ *      → המדיה עולה לריפו הציבורי roei221/ez2know-media (JPEG בגיט, וידאו כנכס ב-Release "media"),
+ *        הפוסט מקבל משבצת פנויה לפחות delayHours מעכשיו, ורועי מקבל בטלגרם כפתור "בטל".
+ *   2. GitHub Actions בריפו המדיה מריץ כל 15 דקות:  node runner/instagram.mjs run
+ *      → אוסף ביטולים מטלגרם, ומפרסם פריט אחד שהגיע זמנו. הקובץ הזה עצמו מועתק ל-runner/
+ *        בכל add (syncRunner) — מקור אחד לקוד.
+ *   3. בסיום — הודעה בטלגרם עם קישור לפוסט, או עם השגיאה.
+ *
+ * התור: queue.json בריפו המדיה (מקומית: .ig-media/queue.json). כל שינוי בתור = commit + push,
+ * עם pull --rebase לפני, כדי שהמחשב והענן לא ידרסו זה את זה.
+ * כיתוב: ריל — "igCaption" (שורה אחת שמסתיימת באימוג'י). קרוסלה — "sheetCaption".
+ *
+ * סודות: מקומית .env (רועי ממלא, לא בצ'אט). בענן — GitHub Secrets של ריפו המדיה:
+ *   IG_ACCESS_TOKEN · IG_USER_ID · TELEGRAM_BOT_TOKEN · TELEGRAM_CHAT_ID
+ *
+ * פקודות:
+ *   whoami                בודק את הטוקן ומדפיס חשבון ומזהה
+ *   add <slug> [--at "2026-12-04 19:00"] [--now]   מכניס לתור (--now = בלי השהיה, לבדיקה)
+ *   list                  התור
+ *   cancel <slug>         ביטול (התור מתקדם)
+ *   run [--dry]           מה שהענן מריץ
+ *   sync-runner           מעדכן את הקוד שבענן בלי להוסיף פוסט
+ */
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, copyFileSync, statSync, appendFileSync } from 'node:fs';
+import { join, dirname, resolve, basename } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { sendMessage, sendButtons, getUpdates, answerCallback } from './telegram.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const IN_REPO = basename(HERE) === 'runner';            // רץ בתוך ריפו המדיה (GitHub Actions)
+const ROOT = resolve(HERE, '..');
+const MEDIA = IN_REPO ? ROOT : join(ROOT, '.ig-media');
+const QUEUE = join(MEDIA, 'queue.json');
+const CONF = IN_REPO ? join(HERE, 'publish-config.json') : join(ROOT, 'content', 'publish-config.json');
+const CANCELS = join(ROOT, '.ig-cancels.json');          // telegram.mjs כותב לשם (ROOT שלו = אותו ROOT)
+const LOG = IN_REPO ? null : join(ROOT, 'out', 'ig-run.log');
+
+const conf = JSON.parse(readFileSync(CONF, 'utf8'));
+const TOKEN = () => process.env.IG_ACCESS_TOKEN;
+const IGID = () => process.env.IG_USER_ID;
+const HOST = () => (TOKEN()?.startsWith('IG') ? 'https://graph.instagram.com' : 'https://graph.facebook.com');
+const V = conf.apiVersion;
+const REPO = conf.mediaRepo;
+const RELEASE = 'media';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const log = (...a) => { const l = `[${new Date().toISOString()}] ${a.join(' ')}`; console.log(l); if (LOG) try { mkdirSync(dirname(LOG), { recursive: true }); appendFileSync(LOG, l + '\n'); } catch {} };
+
+// ── זמן: משבצות בשעון ישראל ────────────────────────────────────────────────
+const TZ = conf.tz;
+function tzOffsetMs(ms) {           // ההפרש בין שעון ישראל ל-UTC ברגע נתון (מתחשב בשעון קיץ)
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(ms).map(x => [x.type, x.value]));
+  return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - (ms - ms % 1000);
+}
+function localToMs(y, mo, d, h, mi) { const guess = Date.UTC(y, mo - 1, d, h, mi); return guess - tzOffsetMs(guess); }
+const fmt = ms => new Intl.DateTimeFormat('he-IL', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(ms);
+function localDate(ms) { const p = new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(ms).split('-'); return p.map(Number); }
+
+/* משבצת פנויה: פוסט אחד למשבצת, ולכל סוג תקרה יומית (conf.perDay) — כולל מה שכבר פורסם
+   באותו יום. תור ארוך לא מציף את הפיד: הוא נמרח על פני הימים הבאים. */
+const dayKey = ms => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(ms);
+function nextSlot(notBefore, items, kind) {
+  const live = items.filter(x => ['scheduled', 'publishing', 'published'].includes(x.status)).map(x => ({ t: Date.parse(x.at), kind: x.kind }));
+  const cap = conf.perDay?.[kind] ?? conf.slots.length;
+  let [y, mo, d] = localDate(notBefore);
+  for (let day = 0; day < 400; day++) {
+    const dt = new Date(Date.UTC(y, mo - 1, d) + day * 864e5);
+    const slots = conf.slots.map(s => { const [h, mi] = s.split(':').map(Number); return localToMs(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), h, mi); });
+    const k = dayKey(slots[0]);
+    if (live.filter(x => x.kind === kind && dayKey(x.t) === k).length >= cap) continue;
+    for (const t of slots) if (t >= notBefore && !live.some(x => Math.abs(x.t - t) < 60e3)) return t;
+  }
+  throw new Error('אין משבצת פנויה בשנה הקרובה');
+}
+
+// ── ריפו המדיה + התור ─────────────────────────────────────────────────────
+function git(...a) { return execFileSync('git', a, { cwd: MEDIA, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim(); }
+function gh(...a) { return execFileSync('gh', a, { cwd: MEDIA, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim(); }
+function ensureMediaRepo() {
+  if (!existsSync(join(MEDIA, '.git'))) execFileSync('gh', ['repo', 'clone', REPO, MEDIA], { stdio: 'inherit' });
+}
+const pull = () => git('pull', '--rebase', '--autostash', '-q');
+function push(msg, paths) {
+  git('add', '-A', ...paths);
+  try { git('commit', '-q', '-m', msg); } catch { return false; }        // אין שינוי
+  try { git('push', '-q', 'origin', 'HEAD'); return true; }
+  catch { pull(); git('push', '-q', 'origin', 'HEAD'); return true; }
+}
+const readQ = () => (existsSync(QUEUE) ? JSON.parse(readFileSync(QUEUE, 'utf8')) : []);
+const writeQ = q => writeFileSync(QUEUE, JSON.stringify(q, null, 2) + '\n', 'utf8');
+
+/* כל שינוי בתור: pull → שינוי על התור הטרי → commit → push. נכשל ה-push (הצד השני דחף
+   בינתיים)? מבטלים את ה-commit ומריצים שוב על התור החדש. */
+async function commitQueue(msg, mutate) {
+  for (let i = 0; i < 4; i++) {
+    pull();
+    const q = readQ(); const r = await mutate(q); writeQ(q);
+    git('add', 'queue.json'); if (existsSync(CANCELS) && IN_REPO) git('add', '.ig-cancels.json');
+    try { git('commit', '-q', '-m', msg); } catch { return r; }
+    try { git('push', '-q', 'origin', 'HEAD'); return r; } catch { git('reset', '-q', '--hard', 'HEAD~1'); await sleep(3000); }
+  }
+  throw new Error('לא הצלחתי לדחוף את התור לגיטהאב אחרי 4 ניסיונות');
+}
+
+// ── תוכן: מהפרויקט (מקומית) ────────────────────────────────────────────────
+function describe(slug) {
+  const reelJson = join(ROOT, 'content', 'reels', `${slug}.json`);
+  const postJson = join(ROOT, 'content', 'posts', `${slug}.json`);
+  if (existsSync(reelJson)) {
+    const j = JSON.parse(readFileSync(reelJson, 'utf8'));
+    const video = join(ROOT, 'out', 'reels', `${slug}-vo.mp4`);
+    const cover = join(ROOT, 'out', 'reels', `${slug}-vo`, 'cover.png');
+    if (!existsSync(video)) throw new Error(`אין ${video} — הריל לא רונדר עם קריינות`);
+    // ריל: שורה אחת שמסתיימת באימוג'י (דרישת רועי, 4.12.2026). הקרוסלה נשארת עם sheetCaption המלא
+    const c = (j.igCaption || '').trim();
+    if (!c) throw new Error(`אין "igCaption" ב-${slug}.json — לריל נדרש תיאור של שורה אחת שמסתיים באימוג'י`);
+    if (/\n/.test(c)) throw new Error(`igCaption של ${slug} חייב להיות שורה אחת`);
+    if (!/\p{Extended_Pictographic}️?$/u.test(c)) throw new Error(`igCaption של ${slug} חייב להסתיים באימוג'י`);
+    if (c.length > 150) throw new Error(`igCaption של ${slug} ארוך מדי (${c.length} תווים) — שורה אחת תמציתית`);
+    return { kind: 'reel', caption: c, video, cover: existsSync(cover) ? cover : null };
+  }
+  if (existsSync(postJson)) {
+    const j = JSON.parse(readFileSync(postJson, 'utf8'));
+    const dir = join(ROOT, 'out', slug, 'master');
+    const imgs = existsSync(dir) ? readdirSync(dir).filter(f => /^\d+\.png$/.test(f)).sort() : [];
+    if (imgs.length < 2 || imgs.length > 10) throw new Error(`קרוסלה צריכה 2–10 שקופיות ב-${dir}, נמצאו ${imgs.length}`);
+    return { kind: 'carousel', caption: j.sheetCaption, images: imgs.map(f => join(dir, f)) };
+  }
+  throw new Error(`לא נמצא content/reels/${slug}.json או content/posts/${slug}.json`);
+}
+
+function checkCaption(c) {
+  if (!c || !c.trim()) throw new Error('אין כיתוב');
+  if (c.length > 2200) throw new Error(`הכיתוב ארוך מ-2200 תווים (${c.length})`);
+  const tags = (c.match(/#[^\s#]+/g) || []).length;
+  if (tags > 30) throw new Error(`${tags} האשטגים — המקסימום הוא 30`);
+}
+
+/* מעלה לריפו את כל מה שהענן צריך כדי לפרסם בלי המחשב: <slug>/post.json + JPEG-ים,
+   והווידאו כנכס ב-Release (לא בגיט — שלא ינפח את ההיסטוריה). */
+function ensureRelease() {
+  try { gh('release', 'view', RELEASE, '-R', REPO); }
+  catch { gh('release', 'create', RELEASE, '-R', REPO, '--title', 'media', '--notes', 'סרטונים שממתינים לפרסום. נמחקים אחרי שעלו לאינסטגרם.'); }
+}
+function stage(slug, d) {
+  const dir = join(MEDIA, slug); mkdirSync(dir, { recursive: true });
+  const jpg = (src, name, size) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, ...(size ? ['-vf', `scale=${size.replace('x', ':')}:flags=lanczos`] : []), '-q:v', '2', join(dir, name)]);
+  const post = { kind: d.kind, caption: d.caption };
+  if (d.kind === 'carousel') {
+    post.images = d.images.map((src, i) => { const n = `${String(i + 1).padStart(2, '0')}.jpg`; jpg(src, n, '1080x1350'); return n; });
+  } else {
+    if (d.cover) { jpg(d.cover, 'cover.jpg', null); post.cover = 'cover.jpg'; }
+    ensureRelease();
+    const tmp = join(tmpdir(), `${slug}.mp4`); copyFileSync(d.video, tmp);
+    gh('release', 'upload', RELEASE, tmp, '--clobber', '-R', REPO);
+    post.video = `${slug}.mp4`; post.videoBytes = statSync(d.video).size;
+  }
+  writeFileSync(join(dir, 'post.json'), JSON.stringify(post, null, 2) + '\n', 'utf8');
+  push(`media: ${slug}`, [slug]);
+}
+
+/* הקוד שרץ בענן = עותק של הקובץ הזה + telegram.mjs + הקונפיג. מתעדכן בכל add. */
+function syncRunner() {
+  const rd = join(MEDIA, 'runner'); mkdirSync(rd, { recursive: true });
+  copyFileSync(fileURLToPath(import.meta.url), join(rd, 'instagram.mjs'));
+  copyFileSync(join(ROOT, 'tools', 'telegram.mjs'), join(rd, 'telegram.mjs'));
+  copyFileSync(CONF, join(rd, 'publish-config.json'));
+  return push('runner: sync', ['runner']);
+}
+
+// ── תוכן: מהריפו (מה שהענן מפרסם) ─────────────────────────────────────────
+function loadPost(slug) {
+  const f = join(MEDIA, slug, 'post.json');
+  if (!existsSync(f)) throw new Error(`אין ${slug}/post.json בריפו המדיה — הפוסט לא הועלה דרך add`);
+  return JSON.parse(readFileSync(f, 'utf8'));
+}
+
+// ── Instagram API ─────────────────────────────────────────────────────────
+async function api(method, path, params = {}) {
+  if (!TOKEN()) throw new Error('חסר IG_ACCESS_TOKEN');
+  const url = new URL(`${HOST()}/${V}/${path}`);
+  const body = new URLSearchParams({ ...params, access_token: TOKEN() });
+  let res;
+  if (method === 'GET') { body.forEach((v, k) => url.searchParams.set(k, v)); res = await fetch(url); }
+  else res = await fetch(url, { method, body });
+  const j = await res.json();
+  if (j.error) {
+    const e = new Error(`${path}: ${j.error.message} (code ${j.error.code}${j.error.error_subcode ? '/' + j.error.error_subcode : ''})`);
+    e.code = j.error.code; throw e;
+  }
+  return j;
+}
+
+async function waitReady(id, label) {
+  for (let i = 0; i < 60; i++) {                       // עד 10 דקות
+    const { status_code, status } = await api('GET', id, { fields: 'status_code,status' });
+    if (status_code === 'FINISHED') return;
+    if (status_code === 'ERROR' || status_code === 'EXPIRED') throw new Error(`${label}: ${status_code} — ${status || ''}`);
+    await sleep(10e3);
+  }
+  throw new Error(`${label}: לא הסתיים עיבוד אחרי 10 דקות`);
+}
+
+async function publish(creationId) {
+  const { id } = await api('POST', `${IGID()}/media_publish`, { creation_id: creationId });
+  let permalink = '';
+  try { ({ permalink } = await api('GET', id, { fields: 'permalink' })); } catch {}
+  return { mediaId: id, permalink };
+}
+
+async function liveUrls(slug, names) {             // כתובות קבועות לפי commit, ומוודאים שהן חיות
+  const base = `https://raw.githubusercontent.com/${REPO}/${git('rev-parse', 'HEAD')}/${slug}/`;
+  const urls = names.map(n => base + n);
+  for (const u of urls) {
+    for (let i = 0; i < 12; i++) { const r = await fetch(u, { method: 'HEAD' }); if (r.ok) break; await sleep(5e3); if (i === 11) throw new Error(`הקובץ לא נגיש: ${u}`); }
+  }
+  return urls;
+}
+
+// ── פרסום פריט ────────────────────────────────────────────────────────────
+async function publishItem(it) {
+  const p = loadPost(it.slug); checkCaption(p.caption);
+  if (p.kind === 'carousel') {
+    const urls = await liveUrls(it.slug, p.images);
+    const kids = [];
+    for (const u of urls) kids.push((await api('POST', `${IGID()}/media`, { image_url: u, is_carousel_item: 'true' })).id);
+    for (const k of kids) await waitReady(k, 'שקופית');
+    const { id } = await api('POST', `${IGID()}/media`, { media_type: 'CAROUSEL', children: kids.join(','), caption: p.caption });
+    await waitReady(id, 'קרוסלה');
+    return publish(id);
+  }
+  // ריל — מורידים מה-Release ומעלים ישירות (resumable)
+  const r = await fetch(`https://github.com/${REPO}/releases/download/${RELEASE}/${p.video}`);
+  if (!r.ok) throw new Error(`הווידאו לא נמצא ב-Release: ${p.video} (${r.status})`);
+  const buf = Buffer.from(await r.arrayBuffer());
+  if (p.videoBytes && buf.length !== p.videoBytes) throw new Error(`הווידאו הורד חלקית: ${buf.length}/${p.videoBytes}`);
+  const params = { media_type: 'REELS', upload_type: 'resumable', caption: p.caption, share_to_feed: 'true' };
+  if (p.cover) params.cover_url = (await liveUrls(it.slug, [p.cover]))[0];
+  const { id, uri } = await api('POST', `${IGID()}/media`, params);
+  const up = await fetch(uri || `https://rupload.facebook.com/ig-api-upload/${V}/${id}`, {
+    method: 'POST', body: buf,
+    headers: { Authorization: `OAuth ${TOKEN()}`, offset: '0', file_size: String(buf.length) },
+  });
+  const uj = await up.json().catch(() => ({}));
+  if (!up.ok || uj.success === false) throw new Error(`העלאת הווידאו נכשלה: ${up.status} ${JSON.stringify(uj).slice(0, 200)}`);
+  await waitReady(id, 'ריל');
+  return publish(id);
+}
+
+/* אחרי ביטול: הפריטים מאותו סוג שאחריו מתקדמים, כל אחד למשבצת הפנויה המוקדמת ביותר.
+   רק מקדימים, לעולם לא מאחרים — וגם לא לפני שעברו delayHours מההודעה שלו בטלגרם. */
+function compact(q, kind) {
+  const later = q.filter(x => x.status === 'scheduled' && x.kind === kind).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const moved = [];
+  for (const it of later) {
+    const cur = Date.parse(it.at);
+    const notBefore = Math.max(Date.now() + 20 * 60e3, Date.parse(it.addedAt || 0) + conf.delayHours * 36e5);
+    let t; try { t = nextSlot(notBefore, q.filter(x => x !== it), kind); } catch { continue; }
+    if (t < cur) { it.at = new Date(t).toISOString(); moved.push(`${it.slug}: ${fmt(t)}`); }
+  }
+  return moved;
+}
+const tellMoved = async moved => {
+  if (!moved.length) return;
+  log('התור התקדם:', moved.join(' · '));
+  await sendMessage(`⏩ התור התקדם אחרי הביטול:\n${moved.join('\n')}`, { mode: null }).catch(() => {});
+};
+
+// ── ביטולים מטלגרם ────────────────────────────────────────────────────────
+/* מחזיר את רשימת הביטולים שהוחלו; ההודעות לטלגרם נשלחות אחרי שהתור נדחף (afterCancels) */
+async function absorbCancels(q) {
+  try { await getUpdates({ consume: false }); } catch (e) { log('טלגרם לא זמין:', e.message); }
+  let all = []; try { all = JSON.parse(readFileSync(CANCELS, 'utf8')); } catch {}
+  const done = [];
+  for (const c of all.filter(c => !c.done)) {
+    const it = q.find(x => x.slug === c.slug && x.status === 'scheduled');
+    c.done = true;
+    if (it) { it.status = 'cancelled'; it.cancelledAt = new Date().toISOString(); log('בוטל מטלגרם:', c.slug); }
+    done.push({ ...c, hit: !!it, kind: it?.kind });
+  }
+  if (done.length) writeFileSync(CANCELS, JSON.stringify(all, null, 2));
+  const moved = [...new Set(done.filter(c => c.hit).map(c => c.kind))].flatMap(k => compact(q, k));
+  return { done, moved };
+}
+async function afterCancels({ done, moved }) {
+  for (const c of done) {
+    if (c.cbq) await answerCallback(c.cbq, c.hit ? `בוטל: ${c.slug}` : `${c.slug} כבר לא בתור`);
+    if (c.hit) await sendMessage(`🛑 בוטל — ${c.slug} לא יעלה.`, { mode: null }).catch(() => {});
+  }
+  await tellMoved(moved);
+}
+
+// ── CLI ───────────────────────────────────────────────────────────────────
+const [cmd, ...args] = process.argv.slice(2);
+const flag = n => args.includes(n);
+const opt = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
+if (!IN_REPO && ['add', 'list', 'cancel', 'run', 'sync-runner', 'restage'].includes(cmd)) { ensureMediaRepo(); }
+
+if (cmd === 'whoami') {
+  const fields = HOST().includes('instagram') ? 'user_id,username,account_type' : (IGID() ? 'id,username' : 'id,name');
+  let me = await api('GET', IGID() && !HOST().includes('instagram') ? IGID() : 'me', { fields });
+  if (!IGID() && !HOST().includes('instagram')) {
+    // טוקן Facebook / Unified login: /me הוא המשתמש, לא חשבון האינסטגרם — מחפשים אותו
+    let ig = null;
+    try { const a = await api('GET', 'me/accounts', { fields: 'name,instagram_business_account{id,username}' }); ig = a.data?.find(p => p.instagram_business_account)?.instagram_business_account; } catch {}
+    if (!ig) { console.log(me); throw new Error('לא נמצא חשבון אינסטגרם דרך הטוקן — את המזהה מעתיקים ממסך "Generate access tokens" במטא'); }
+    me = ig;
+  }
+  console.log(me);
+  const id = me.user_id || me.id;
+  if (IGID() && IGID() !== id) console.log(`⚠ IG_USER_ID (${IGID()}) שונה מ-${id}`);
+  if (!IGID()) console.log(`הוסף ל-.env:  IG_USER_ID=${id}`);
+  try { const l = await api('GET', `${id}/content_publishing_limit`, { fields: 'quota_usage,config' }); console.log('מכסת פרסום:', JSON.stringify(l.data?.[0])); } catch (e) { console.log('מכסת פרסום: לא נבדקה —', e.message); }
+
+} else if (cmd === 'sync-runner') {
+  console.log(syncRunner() ? '✓ הקוד בענן עודכן' : 'הקוד בענן כבר מעודכן');
+
+} else if (cmd === 'restage') {                       // מעלה מחדש את המדיה של פוסט שכבר בתור (בלי לגעת בתור)
+  const slug = args[0]; const d = describe(slug); checkCaption(d.caption);
+  pull(); stage(slug, d); console.log(`✓ ${slug} הועלה לריפו המדיה`);
+
+} else if (cmd === 'add') {
+  if (IN_REPO) throw new Error('add רץ רק מהמחשב');
+  const slug = args[0]; if (!slug) throw new Error('שימוש: add <slug>');
+  if (!TOKEN() || !IGID()) throw new Error('חסרים IG_ACCESS_TOKEN או IG_USER_ID ב-.env — לא מכניס לתור פוסט שלא יוכל לעלות');
+  const d = describe(slug); checkCaption(d.caption);
+  pull();
+  if (readQ().some(x => x.slug === slug && ['scheduled', 'publishing', 'published'].includes(x.status))) throw new Error(`${slug} כבר בתור או פורסם`);
+  syncRunner();
+  stage(slug, d);
+  let cancels;
+  const at = await commitQueue(`queue: + ${slug}`, async q => {
+    cancels = await absorbCancels(q);
+    let t;
+    if (flag('--now')) t = Date.now() + 60e3;
+    else if (opt('--at')) { const [dd, tt] = opt('--at').split(' '); const [y, mo, da] = dd.split('-').map(Number); const [h, mi] = tt.split(':').map(Number); t = localToMs(y, mo, da, h, mi); }
+    else t = nextSlot(Date.now() + conf.delayHours * 36e5, q, d.kind);
+    q.push({ slug, kind: d.kind, at: new Date(t).toISOString(), status: 'scheduled', addedAt: new Date().toISOString() });
+    return t;
+  });
+  await afterCancels(cancels);
+  console.log(`✓ ${slug} (${d.kind}) יעלה ב-${fmt(at)}`);
+  const first = d.caption.split('\n')[0].slice(0, 140);
+  await sendButtons(`📅 ${d.kind === 'reel' ? 'ריל' : 'קרוסלה'} בתור לאינסטגרם\n${slug}\nיעלה: ${fmt(at)}\n\n${first}\n\nלא לגעת = עולה אוטומטית.`, [[{ text: '🛑 בטל', data: `cancel:${slug}` }]])
+    .catch(e => console.log('⚠ הודעת טלגרם לא נשלחה:', e.message));
+
+} else if (cmd === 'list') {
+  if (!IN_REPO) pull();
+  for (const x of readQ()) console.log(`${x.status.padEnd(10)} ${fmt(Date.parse(x.at))}  ${x.kind.padEnd(8)} ${x.slug}${x.permalink ? '  ' + x.permalink : ''}${x.error ? '  ✗ ' + x.error : ''}`);
+
+} else if (cmd === 'cancel') {
+  const moved = await commitQueue(`queue: - ${args[0]}`, q => {
+    const it = q.find(x => x.slug === args[0] && x.status === 'scheduled');
+    if (!it) throw new Error(`${args[0]} לא בתור`);
+    it.status = 'cancelled'; it.cancelledAt = new Date().toISOString();
+    return compact(q, it.kind);
+  });
+  console.log('✓ בוטל'); for (const m of moved) console.log('  ⏩', m);
+  await tellMoved(moved);
+
+} else if (cmd === 'run') {
+  const dry = flag('--dry');
+  if (!IN_REPO && !flag('--local')) { console.log('הפרסום רץ בענן (GitHub Actions בריפו המדיה). להרצה מקומית: run --local'); process.exit(0); }
+  pull();
+  if (!readQ().some(x => ['scheduled', 'publishing'].includes(x.status))) process.exit(0);   // תור ריק — לא פונים לשום שירות
+
+  // ביטולים + פריטים שנתקעו ב-publishing (ריצה שנקטעה). אחרי 20 דק' בודקים באינסטגרם אם
+  // הפריט בכל זאת עלה (לפי הכיתוב); אם לא — מחזירים לתור.
+  let cancels;
+  await commitQueue('queue: cancels/stuck', async q => {
+    cancels = await absorbCancels(q);
+    for (const it of q.filter(x => x.status === 'publishing' && Date.now() - Date.parse(x.startedAt || 0) > 20 * 60e3)) {
+      try {
+        const cap = loadPost(it.slug).caption.trim();
+        const { data = [] } = await api('GET', `${IGID()}/media`, { fields: 'caption,permalink,timestamp', limit: '15' });
+        const hit = data.find(m => (m.caption || '').trim() === cap);
+        if (hit) { Object.assign(it, { status: 'published', publishedAt: hit.timestamp, permalink: hit.permalink }); log('✓ נמצא שכבר פורסם:', it.slug); }
+        else { it.status = 'scheduled'; it.retries = (it.retries || 0) + 1; log('↻ ריצה קודמת נקטעה, מנסה שוב:', it.slug); }
+      } catch (e) { log('⚠ בדיקת פריט תקוע נכשלה:', it.slug, e.message); }
+    }
+  });
+  await afterCancels(cancels);
+
+  const due = readQ().filter(x => x.status === 'scheduled' && Date.parse(x.at) <= Date.now()).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  if (!due.length) { if (dry) console.log('אין פריטים שהגיע זמנם'); process.exit(0); }
+  const slug = due[0].slug;                           // פריט אחד לריצה — לא מציפים את הפיד
+  if (dry) { const p = loadPost(slug); checkCaption(p.caption); console.log(`[dry] היה מפרסם ${slug} (${p.kind})`); process.exit(0); }
+
+  await commitQueue(`queue: publishing ${slug}`, q => { Object.assign(q.find(x => x.slug === slug && x.status === 'scheduled') || {}, { status: 'publishing', startedAt: new Date().toISOString() }); });
+  let res, err;
+  try { res = await publishItem({ slug }); } catch (e) { err = e; }
+  await commitQueue(`queue: ${err ? 'failed' : 'published'} ${slug}`, q => {
+    const it = q.find(x => x.slug === slug && x.status === 'publishing'); if (!it) return;
+    if (err) Object.assign(it, { status: 'failed', error: err.message });
+    else Object.assign(it, { status: 'published', publishedAt: new Date().toISOString(), ...res });
+  });
+  if (err) {
+    log('✗ נכשל:', slug, err.message);
+    await sendMessage(`❌ הפרסום נכשל — ${slug}\n${err.message}\n\nלנסות שוב מהמחשב: node tools/instagram.mjs add ${slug} --now`, { mode: null }).catch(() => {});
+  } else {
+    log('✓ פורסם:', slug, res.permalink);
+    await sendMessage(`✅ פורסם באינסטגרם — ${slug}\n${res.permalink}`, { mode: null }).catch(() => {});
+    const p = loadPost(slug);
+    if (p.video) try { gh('release', 'delete-asset', RELEASE, p.video, '-y', '-R', REPO); } catch {}   // לא צריך יותר
+  }
+
+} else {
+  console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0]);
+}

@@ -1,0 +1,9 @@
+{
+  "_": "פרסום אוטומטי (tools/instagram.mjs). delayHours = זמן הביטול המינימלי בין ההודעה בטלגרם לפרסום. slots = שעות הפרסום בשעון ישראל, פוסט אחד למשבצת.",
+  "delayHours": 3,
+  "slots": ["09:00", "13:00", "17:00", "20:30"],
+  "perDay": { "reel": 3, "carousel": 1 },
+  "tz": "Asia/Jerusalem",
+  "apiVersion": "v23.0",
+  "mediaRepo": "roei221/ez2know-media"
+}
