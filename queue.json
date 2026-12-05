@@ -195,5 +195,12 @@
     "at": "2026-12-06T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-05T10:32:26.597Z"
+  },
+  {
+    "slug": "ariane5-overflow",
+    "kind": "carousel",
+    "at": "2026-12-07T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-05T10:32:55.567Z"
   }
 ]
