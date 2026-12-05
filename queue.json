@@ -286,5 +286,12 @@
     "at": "2026-12-13T15:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-05T11:46:04.973Z"
+  },
+  {
+    "slug": "sanfrancisco-niantic-hull",
+    "kind": "reel",
+    "at": "2026-12-14T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-05T12:56:25.522Z"
   }
 ]
