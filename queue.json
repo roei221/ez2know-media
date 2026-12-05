@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "mike-headless-chicken",
+    "kind": "reel",
+    "at": "2026-12-05T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:02:12.089Z",
+    "note": "הריצה המקומית נקטעה ב-5.12 בהפעלה מחדש; הועבר לענן"
+  },
+  {
+    "slug": "bigfoot-bluff-creek",
+    "kind": "reel",
+    "at": "2026-12-05T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:30.730Z"
+  },
+  {
+    "slug": "venice-wooden-piles",
+    "kind": "reel",
+    "at": "2026-12-05T15:00:00.000Z",
+    "status": "cancelled",
+    "addedAt": "2026-12-04T17:06:31.274Z",
+    "cancelledAt": "2026-12-05T09:47:02.513Z"
+  },
+  {
+    "slug": "kotel-hidden-rows",
+    "kind": "reel",
+    "at": "2026-12-05T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:31.992Z"
+  },
+  {
+    "slug": "hanukkah-late-sukkot",
+    "kind": "reel",
+    "at": "2026-12-06T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:32.554Z"
+  },
+  {
+    "slug": "jesus-boat-kinneret",
+    "kind": "reel",
+    "at": "2026-12-06T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:33.051Z"
+  },
+  {
+    "slug": "mary-celeste",
+    "kind": "reel",
+    "at": "2026-12-06T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:33.583Z"
+  },
+  {
+    "slug": "london-fire-1666",
+    "kind": "reel",
+    "at": "2026-12-07T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:34.171Z"
+  },
+  {
+    "slug": "flannan-isles-keepers",
+    "kind": "reel",
+    "at": "2026-12-07T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:34.698Z"
+  },
+  {
+    "slug": "captain-midnight-hbo",
+    "kind": "reel",
+    "at": "2026-12-07T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:35.167Z"
+  },
+  {
+    "slug": "qin-tomb-unopened",
+    "kind": "reel",
+    "at": "2026-12-08T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:35.765Z"
+  },
+  {
+    "slug": "domus-aurea-grotesque",
+    "kind": "reel",
+    "at": "2026-12-08T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:36.326Z"
+  },
+  {
+    "slug": "dancing-plague-1518",
+    "kind": "reel",
+    "at": "2026-12-08T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:36.833Z"
+  },
+  {
+    "slug": "vulovic-fall-survived",
+    "kind": "reel",
+    "at": "2026-12-09T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:37.334Z"
+  },
+  {
+    "slug": "alcatraz-escape-1962",
+    "kind": "reel",
+    "at": "2026-12-09T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:38.068Z"
+  },
+  {
+    "slug": "oklo-natural-reactor",
+    "kind": "reel",
+    "at": "2026-12-09T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:38.634Z"
+  },
+  {
+    "slug": "emus-beat-army-1932",
+    "kind": "reel",
+    "at": "2026-12-10T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:39.311Z"
+  },
+  {
+    "slug": "tulip-mania-bubble",
+    "kind": "reel",
+    "at": "2026-12-10T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:39.922Z"
+  },
+  {
+    "slug": "hachiko-shibuya",
+    "kind": "reel",
+    "at": "2026-12-10T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:40.459Z"
+  },
+  {
+    "slug": "coca-cola-medicine",
+    "kind": "reel",
+    "at": "2026-12-11T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:41.046Z"
+  },
+  {
+    "slug": "comet-square-windows",
+    "kind": "reel",
+    "at": "2026-12-11T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:41.646Z"
+  },
+  {
+    "slug": "pied-piper-hamelin",
+    "kind": "reel",
+    "at": "2026-12-11T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:42.360Z"
+  },
+  {
+    "slug": "lego-spill-ocean",
+    "kind": "reel",
+    "at": "2026-12-12T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:42.886Z"
+  },
+  {
+    "slug": "boiling-river-amazon",
+    "kind": "reel",
+    "at": "2026-12-12T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-04T17:06:43.395Z"
+  }
+]
