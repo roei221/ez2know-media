@@ -230,5 +230,12 @@
     "at": "2026-12-11T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-05T10:34:43.592Z"
+  },
+  {
+    "slug": "ratner-crap-speech",
+    "kind": "carousel",
+    "at": "2026-12-12T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-05T10:35:12.784Z"
   }
 ]
