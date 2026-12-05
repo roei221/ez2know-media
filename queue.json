@@ -3,11 +3,12 @@
     "slug": "mike-headless-chicken",
     "kind": "reel",
     "at": "2026-12-05T07:00:00.000Z",
-    "status": "failed",
+    "status": "scheduled",
     "addedAt": "2026-12-04T17:02:12.089Z",
     "note": "הריצה המקומית נקטעה ב-5.12 בהפעלה מחדש; הועבר לענן",
     "startedAt": "2026-12-05T10:16:18.848Z",
-    "error": "העלאת הווידאו נכשלה: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+    "retries": 1,
+    "lastError": "העלאת הווידאו נכשלה: 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
   },
   {
     "slug": "bigfoot-bluff-creek",
