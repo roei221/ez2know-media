@@ -194,8 +194,9 @@
     "slug": "nudge-defaults",
     "kind": "carousel",
     "at": "2026-12-05T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T10:31:51.189Z"
+    "status": "publishing",
+    "addedAt": "2026-12-05T10:31:51.189Z",
+    "startedAt": "2026-12-05T18:30:38.459Z"
   },
   {
     "slug": "wald-bombers",
