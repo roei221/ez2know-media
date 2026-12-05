@@ -251,5 +251,12 @@
     "at": "2026-12-14T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-05T10:38:51.604Z"
+  },
+  {
+    "slug": "mom-test",
+    "kind": "carousel",
+    "at": "2026-12-15T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-05T10:39:17.298Z"
   }
 ]
