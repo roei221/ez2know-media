@@ -369,6 +369,7 @@ if (cmd === 'whoami') {
   if (!IN_REPO && !flag('--local')) { console.log('הפרסום רץ בענן (GitHub Actions בריפו המדיה). להרצה מקומית: run --local'); process.exit(0); }
   pull();
   if (!readQ().some(x => ['scheduled', 'publishing'].includes(x.status))) process.exit(0);   // תור ריק — לא פונים לשום שירות
+  if (!TOKEN() || !IGID()) { console.log('⚠ חסרים IG_ACCESS_TOKEN / IG_USER_ID (ב-GitHub Secrets) — לא נוגעים בתור'); process.exit(0); }
 
   // ביטולים + פריטים שנתקעו ב-publishing (ריצה שנקטעה). אחרי 20 דק' בודקים באינסטגרם אם
   // הפריט בכל זאת עלה (לפי הכיתוב); אם לא — מחזירים לתור.
