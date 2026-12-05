@@ -223,5 +223,12 @@
     "at": "2026-12-10T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-05T10:34:16.509Z"
+  },
+  {
+    "slug": "pratfall-effect",
+    "kind": "carousel",
+    "at": "2026-12-11T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-05T10:34:43.592Z"
   }
 ]
