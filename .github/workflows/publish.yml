@@ -1,10 +1,10 @@
-# EZ2know — מפרסם לאינסטגרם את מה שהגיע זמנו בתור (queue.json). רץ כל 15 דקות, בלי תלות במחשב.
-# הקוד: runner/instagram.mjs — עותק של tools/instagram.mjs בפרויקט, מתעדכן בכל `add`.
+﻿# EZ2know â€” ×ž×¤×¨×¡× ×œ××™× ×¡×˜×’×¨× ××ª ×ž×” ×©×”×’×™×¢ ×–×ž× ×• ×‘×ª×•×¨ (queue.json). ×¨×¥ ×›×œ 15 ×“×§×•×ª, ×‘×œ×™ ×ª×œ×•×ª ×‘×ž×—×©×‘.
+# ×”×§×•×“: runner/instagram.mjs â€” ×¢×•×ª×§ ×©×œ tools/instagram.mjs ×‘×¤×¨×•×™×§×˜, ×ž×ª×¢×“×›×Ÿ ×‘×›×œ `add`.
 name: publish
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 concurrency:
