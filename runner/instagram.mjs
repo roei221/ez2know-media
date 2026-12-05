@@ -235,20 +235,14 @@ async function publishItem(it) {
     await waitReady(id, 'קרוסלה');
     return publish(id);
   }
-  // ריל — מורידים מה-Release ומעלים ישירות (resumable)
-  const r = await fetch(`https://github.com/${REPO}/releases/download/${RELEASE}/${p.video}`);
-  if (!r.ok) throw new Error(`הווידאו לא נמצא ב-Release: ${p.video} (${r.status})`);
-  const buf = Buffer.from(await r.arrayBuffer());
-  if (p.videoBytes && buf.length !== p.videoBytes) throw new Error(`הווידאו הורד חלקית: ${buf.length}/${p.videoBytes}`);
-  const params = { media_type: 'REELS', upload_type: 'resumable', caption: p.caption, share_to_feed: 'true' };
+  // ריל — אינסטגרם מושך את הווידאו בעצמו מה-Release (video_url). העלאה ישירה (resumable,
+  // rupload) נכשלת עם טוקן Unified login ב-ProcessingFailedError — נבדק 5.12.2026
+  const videoUrl = `https://github.com/${REPO}/releases/download/${RELEASE}/${p.video}`;
+  const head = await fetch(videoUrl, { method: 'HEAD' });
+  if (!head.ok) throw new Error(`הווידאו לא נמצא ב-Release: ${p.video} (${head.status})`);
+  const params = { media_type: 'REELS', video_url: videoUrl, caption: p.caption, share_to_feed: 'true' };
   if (p.cover) params.cover_url = (await liveUrls(it.slug, [p.cover]))[0];
-  const { id, uri } = await api('POST', `${IGID()}/media`, params);
-  const up = await fetch(uri || `https://rupload.facebook.com/ig-api-upload/${V}/${id}`, {
-    method: 'POST', body: buf,
-    headers: { Authorization: `OAuth ${TOKEN()}`, offset: '0', file_size: String(buf.length) },
-  });
-  const uj = await up.json().catch(() => ({}));
-  if (!up.ok || uj.success === false) throw new Error(`העלאת הווידאו נכשלה: ${up.status} ${JSON.stringify(uj).slice(0, 200)}`);
+  const { id } = await api('POST', `${IGID()}/media`, params);
   await waitReady(id, 'ריל');
   return publish(id);
 }
@@ -300,7 +294,7 @@ async function afterCancels({ done, moved }) {
 const [cmd, ...args] = process.argv.slice(2);
 const flag = n => args.includes(n);
 const opt = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
-if (!IN_REPO && ['add', 'list', 'cancel', 'run', 'sync-runner', 'restage'].includes(cmd)) { ensureMediaRepo(); }
+if (!IN_REPO && ['add', 'list', 'cancel', 'run', 'sync-runner', 'restage', 'retry'].includes(cmd)) { ensureMediaRepo(); }
 
 if (cmd === 'whoami') {
   const fields = HOST().includes('instagram') ? 'user_id,username,account_type' : (IGID() ? 'id,username' : 'id,name');
@@ -349,6 +343,14 @@ if (cmd === 'whoami') {
   const first = d.caption.split('\n')[0].slice(0, 140);
   await sendButtons(`📅 ${d.kind === 'reel' ? 'ריל' : 'קרוסלה'} בתור לאינסטגרם\n${slug}\nיעלה: ${fmt(at)}\n\n${first}\n\nלא לגעת = עולה אוטומטית.`, [[{ text: '🛑 בטל', data: `cancel:${slug}` }]])
     .catch(e => console.log('⚠ הודעת טלגרם לא נשלחה:', e.message));
+
+} else if (cmd === 'retry') {                         // פריט שנכשל חוזר לתור ועולה בריצה הבאה (בלי השהיה נוספת — כבר הוכרז)
+  const slug = args[0];
+  await commitQueue(`queue: retry ${slug}`, q => {
+    const it = q.find(x => x.slug === slug && x.status === 'failed'); if (!it) throw new Error(`${slug} לא במצב failed`);
+    Object.assign(it, { status: 'scheduled', retries: (it.retries || 0) + 1, lastError: it.error }); delete it.error;
+  });
+  console.log(`✓ ${slug} חזר לתור`);
 
 } else if (cmd === 'list') {
   if (!IN_REPO) pull();
@@ -403,7 +405,7 @@ if (cmd === 'whoami') {
   });
   if (err) {
     log('✗ נכשל:', slug, err.message);
-    await sendMessage(`❌ הפרסום נכשל — ${slug}\n${err.message}\n\nלנסות שוב מהמחשב: node tools/instagram.mjs add ${slug} --now`, { mode: null }).catch(() => {});
+    await sendMessage(`❌ הפרסום נכשל — ${slug}\n${err.message}\n\nלנסות שוב: node tools/instagram.mjs retry ${slug}`, { mode: null }).catch(() => {});
   } else {
     log('✓ פורסם:', slug, res.permalink);
     await sendMessage(`✅ פורסם באינסטגרם — ${slug}\n${res.permalink}`, { mode: null }).catch(() => {});
