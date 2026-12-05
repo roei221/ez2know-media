@@ -71,7 +71,7 @@ function nextSlot(notBefore, items, kind) {
   let [y, mo, d] = localDate(notBefore);
   for (let day = 0; day < 400; day++) {
     const dt = new Date(Date.UTC(y, mo - 1, d) + day * 864e5);
-    const slots = conf.slots.map(s => { const [h, mi] = s.split(':').map(Number); return localToMs(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), h, mi); });
+    const slots = (conf.kindSlots?.[kind] || conf.slots).map(s => { const [h, mi] = s.split(':').map(Number); return localToMs(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), h, mi); });
     const k = dayKey(slots[0]);
     if (live.filter(x => x.kind === kind && dayKey(x.t) === k).length >= cap) continue;
     for (const t of slots) if (t >= notBefore && !live.some(x => Math.abs(x.t - t) < 60e3)) return t;
