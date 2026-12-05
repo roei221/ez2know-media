@@ -188,5 +188,12 @@
     "at": "2026-12-05T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-05T10:31:51.189Z"
+  },
+  {
+    "slug": "wald-bombers",
+    "kind": "carousel",
+    "at": "2026-12-06T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-05T10:32:26.597Z"
   }
 ]
