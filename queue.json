@@ -244,5 +244,12 @@
     "at": "2026-12-13T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-05T10:35:40.861Z"
+  },
+  {
+    "slug": "cialdini-reciprocity",
+    "kind": "carousel",
+    "at": "2026-12-14T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-05T10:38:51.604Z"
   }
 ]
