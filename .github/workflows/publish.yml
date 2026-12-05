@@ -1,0 +1,39 @@
+# EZ2know — מפרסם לאינסטגרם את מה שהגיע זמנו בתור (queue.json). רץ כל 15 דקות, בלי תלות במחשב.
+# הקוד: runner/instagram.mjs — עותק של tools/instagram.mjs בפרויקט, מתעדכן בכל `add`.
+name: publish
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: git identity
+        run: |
+          git config user.name "ez2know-publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: publish due post
+        run: node runner/instagram.mjs run
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
