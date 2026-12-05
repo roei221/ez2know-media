@@ -17,8 +17,9 @@
     "slug": "bigfoot-bluff-creek",
     "kind": "reel",
     "at": "2026-12-05T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:30.730Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:30.730Z",
+    "startedAt": "2026-12-05T15:36:41.895Z"
   },
   {
     "slug": "venice-wooden-piles",
