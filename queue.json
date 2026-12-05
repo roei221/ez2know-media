@@ -202,5 +202,12 @@
     "at": "2026-12-07T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-05T10:32:55.567Z"
+  },
+  {
+    "slug": "dagen-h-1967",
+    "kind": "carousel",
+    "at": "2026-12-08T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-05T10:33:21.863Z"
   }
 ]
