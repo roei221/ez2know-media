@@ -265,5 +265,12 @@
     "at": "2026-12-13T07:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-05T11:30:42.544Z"
+  },
+  {
+    "slug": "deep-work-residue",
+    "kind": "carousel",
+    "at": "2026-12-16T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-05T11:31:10.169Z"
   }
 ]
