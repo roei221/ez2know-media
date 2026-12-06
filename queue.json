@@ -58,9 +58,12 @@
     "slug": "jesus-boat-kinneret",
     "kind": "reel",
     "at": "2026-12-06T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-04T17:06:33.051Z",
-    "startedAt": "2026-12-06T11:01:49.636Z"
+    "startedAt": "2026-12-06T11:01:49.636Z",
+    "publishedAt": "2026-12-06T11:02:49.227Z",
+    "mediaId": "17909018481352553",
+    "permalink": "https://www.instagram.com/reel/Dgms08tgSWK/"
   },
   {
     "slug": "mary-celeste",
