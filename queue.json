@@ -219,8 +219,9 @@
     "slug": "wald-bombers",
     "kind": "carousel",
     "at": "2026-12-06T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T10:32:26.597Z"
+    "status": "publishing",
+    "addedAt": "2026-12-05T10:32:26.597Z",
+    "startedAt": "2026-12-06T18:31:36.744Z"
   },
   {
     "slug": "ariane5-overflow",
