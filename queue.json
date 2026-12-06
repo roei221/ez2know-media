@@ -334,5 +334,12 @@
     "at": "2026-12-15T07:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-06T12:24:25.373Z"
+  },
+  {
+    "slug": "nauru-phosphate-island",
+    "kind": "reel",
+    "at": "2026-12-15T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-06T12:52:10.702Z"
   }
 ]
