@@ -69,8 +69,9 @@
     "slug": "mary-celeste",
     "kind": "reel",
     "at": "2026-12-06T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:33.583Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:33.583Z",
+    "startedAt": "2026-12-06T15:04:15.687Z"
   },
   {
     "slug": "london-fire-1666",
