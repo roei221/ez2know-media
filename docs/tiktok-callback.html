@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1b1b1b}h1{font-size:28px}a{color:#b8860b}</style><title>Connected — EZ2know Publisher</title></head><body>
+<h1 id="h">Connecting…</h1><p id="p"></p>
+<pre id="c" style="font-size:18px;background:#f3f0e8;padding:16px;border-radius:8px;white-space:pre-wrap;word-break:break-all"></pre>
+<button id="b" style="font-size:18px;padding:10px 20px;display:none">Copy code</button>
+<script>
+const q=new URLSearchParams(location.search),code=q.get('code'),err=q.get('error');
+const h=document.getElementById('h'),p=document.getElementById('p'),c=document.getElementById('c'),b=document.getElementById('b');
+if(code){h.textContent='✓ TikTok connected';p.textContent='Copy this one-time code and paste it back in the chat:';c.textContent=code;b.style.display='inline-block';b.onclick=()=>{navigator.clipboard.writeText(code);b.textContent='Copied ✓'};}
+else{h.textContent='Not connected';c.textContent=(err||'no code')+'\n'+(q.get('error_description')||'');}
+</script></body></html>
