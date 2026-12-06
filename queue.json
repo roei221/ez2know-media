@@ -219,9 +219,12 @@
     "slug": "wald-bombers",
     "kind": "carousel",
     "at": "2026-12-06T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-05T10:32:26.597Z",
-    "startedAt": "2026-12-06T18:31:36.744Z"
+    "startedAt": "2026-12-06T18:31:36.744Z",
+    "publishedAt": "2026-12-06T18:32:13.614Z",
+    "mediaId": "18122806865000159",
+    "permalink": "https://www.instagram.com/p/DgngUZEjCsU/"
   },
   {
     "slug": "ariane5-overflow",
