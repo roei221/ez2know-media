@@ -180,6 +180,8 @@ function syncRunner() {
   copyFileSync(fileURLToPath(import.meta.url), join(rd, 'instagram.mjs'));
   copyFileSync(join(ROOT, 'tools', 'telegram.mjs'), join(rd, 'telegram.mjs'));
   copyFileSync(join(ROOT, 'tools', 'tiktok.mjs'), join(rd, 'tiktok.mjs'));
+  copyFileSync(join(ROOT, 'tools', 'stats.mjs'), join(rd, 'stats.mjs'));           // עמוד הניהול
+  try { execFileSync(process.execPath, [join(ROOT, 'tools', 'stats.mjs'), 'meta'], { stdio: 'ignore' }); } catch {}
   copyFileSync(CONF, join(rd, 'publish-config.json'));
   return push('runner: sync', ['runner']);
 }
