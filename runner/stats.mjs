@@ -84,7 +84,7 @@ export function buildMeta() {
 
 // ── אינסטגרם ─────────────────────────────────────────────────────────────
 async function instagram() {
-  const T = process.env.IG_ACCESS_TOKEN, ID = process.env.IG_USER_ID;
+  const T = process.env.IG_READ_TOKEN || process.env.IG_ACCESS_TOKEN, ID = process.env.IG_USER_ID;   // טוקן קריאה (insights, לא פג) — נפרד מטוקן הפרסום
   if (!T || !ID) return null;
   const host = T.startsWith('IG') ? 'https://graph.instagram.com/v23.0/' : 'https://graph.facebook.com/v23.0/';
   const get = async (p, q = {}) => { const u = new URL(host + p); for (const [k, v] of Object.entries({ ...q, access_token: T })) u.searchParams.set(k, v); const j = await (await fetch(u)).json(); if (j.error) { const e = new Error(j.error.message); e.code = j.error.code; throw e; } return j; };
