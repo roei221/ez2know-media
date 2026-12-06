@@ -10,6 +10,8 @@
  *      → אוסף ביטולים מטלגרם, ומפרסם פריט אחד שהגיע זמנו. הקובץ הזה עצמו מועתק ל-runner/
  *        בכל add (syncRunner) — מקור אחד לקוד.
  *   3. בסיום — הודעה בטלגרם עם קישור לפוסט, או עם השגיאה.
+ *   4. אחרי שאינסטגרם הצליח — אותו פוסט נשלח לטיוטות בטיקטוק (tools/tiktok.mjs, 6.12.2026).
+ *      כישלון בטיקטוק לא נוגע באינסטגרם; הוא נרשם בתור (tiktok/tiktokError) ומדווח בטלגרם.
  *
  * התור: queue.json בריפו המדיה (מקומית: .ig-media/queue.json). כל שינוי בתור = commit + push,
  * עם pull --rebase לפני, כדי שהמחשב והענן לא ידרסו זה את זה.
@@ -32,6 +34,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { sendMessage, sendButtons, getUpdates, answerCallback } from './telegram.mjs';
+import { tiktokReady, sendPost as tiktokSend, accessToken as tiktokAuth } from './tiktok.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const IN_REPO = basename(HERE) === 'runner';            // רץ בתוך ריפו המדיה (GitHub Actions)
@@ -154,6 +157,7 @@ function stage(slug, d) {
   const post = { kind: d.kind, caption: d.caption };
   if (d.kind === 'carousel') {
     post.images = d.images.map((src, i) => { const n = `${String(i + 1).padStart(2, '0')}.jpg`; jpg(src, n, '1080x1350'); return n; });
+    pagesCopy(slug, post.images);
   } else {
     if (d.cover) { jpg(d.cover, 'cover.jpg', null); post.cover = 'cover.jpg'; }
     ensureRelease();
@@ -162,7 +166,12 @@ function stage(slug, d) {
     post.video = `${slug}.mp4`; post.videoBytes = statSync(d.video).size;
   }
   writeFileSync(join(dir, 'post.json'), JSON.stringify(post, null, 2) + '\n', 'utf8');
-  push(`media: ${slug}`, [slug]);
+  push(`media: ${slug}`, [slug, 'docs']);
+}
+/* טיקטוק מושכים תמונות רק מהכתובת המאומתת ב-GitHub Pages (docs/) — עותק של ה-JPEG-ים לשם */
+function pagesCopy(slug, names) {
+  const pd = join(MEDIA, 'docs', 'm', slug); mkdirSync(pd, { recursive: true });
+  for (const n of names) copyFileSync(join(MEDIA, slug, n), join(pd, n));
 }
 
 /* הקוד שרץ בענן = עותק של הקובץ הזה + telegram.mjs + הקונפיג. מתעדכן בכל add. */
@@ -170,6 +179,7 @@ function syncRunner() {
   const rd = join(MEDIA, 'runner'); mkdirSync(rd, { recursive: true });
   copyFileSync(fileURLToPath(import.meta.url), join(rd, 'instagram.mjs'));
   copyFileSync(join(ROOT, 'tools', 'telegram.mjs'), join(rd, 'telegram.mjs'));
+  copyFileSync(join(ROOT, 'tools', 'tiktok.mjs'), join(rd, 'tiktok.mjs'));
   copyFileSync(CONF, join(rd, 'publish-config.json'));
   return push('runner: sync', ['runner']);
 }
@@ -408,8 +418,25 @@ if (cmd === 'whoami') {
     await sendMessage(`❌ הפרסום נכשל — ${slug}\n${err.message}\n\nלנסות שוב: node tools/instagram.mjs retry ${slug}`, { mode: null }).catch(() => {});
   } else {
     log('✓ פורסם:', slug, res.permalink);
-    await sendMessage(`✅ פורסם באינסטגרם — ${slug}\n${res.permalink}`, { mode: null }).catch(() => {});
     const p = loadPost(slug);
+    let tt = '';
+    if (tiktokReady()) {                               // אותו פוסט → טיוטה בטיקטוק. כישלון לא נוגע באינסטגרם
+      let tr, te;
+      try { tr = await tiktokSend(slug, p, { videoUrl: `https://github.com/${REPO}/releases/download/${RELEASE}/${p.video}` }); } catch (e) { te = e; }
+      await commitQueue(`queue: tiktok ${slug}`, q => {
+        const it = q.find(x => x.slug === slug && x.status === 'published'); if (!it) return;
+        if (te) Object.assign(it, { tiktok: 'failed', tiktokError: te.message }); else Object.assign(it, { tiktok: tr.status, tiktokId: tr.publishId });
+      });
+      if (te) { log('✗ טיקטוק:', slug, te.message); tt = `\n\n⚠ טיקטוק נכשל: ${te.message}`; }
+      else {
+        log('✓ טיקטוק:', slug, tr.status);
+        tt = p.kind === 'reel'
+          ? `\n\n🎵 טיקטוק: הריל מחכה לך בטיוטות (התראות בטיקטוק). כיתוב להעתקה:\n${p.caption}`
+          : `\n\n🎵 טיקטוק: הקרוסלה מחכה לך בטיוטות, עם הכיתוב. מוסיפים שיר ומפרסמים.`;
+      }
+      try { if ((await tiktokAuth()).rotated) tt += '\n\n⚠ טוקן הרענון של טיקטוק התחלף — צריך לעדכן את TIKTOK_REFRESH_TOKEN'; } catch {}
+    }
+    await sendMessage(`✅ פורסם באינסטגרם — ${slug}\n${res.permalink}${tt}`, { mode: null }).catch(() => {});
     if (p.video) try { gh('release', 'delete-asset', RELEASE, p.video, '-y', '-R', REPO); } catch {}   // לא צריך יותר
   }
 
