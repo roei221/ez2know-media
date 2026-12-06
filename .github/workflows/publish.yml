@@ -40,6 +40,7 @@ jobs:
           while [ "$(date +%s)" -lt "$end" ]; do
             git pull -q --rebase --autostash || true
             node runner/instagram.mjs run || echo "run failed (reported to Telegram by the runner)"
+            node runner/stats.mjs collect || echo "stats failed"
             sleep 300
           done
         env:
@@ -50,6 +51,7 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          DASH_KEY: ${{ secrets.DASH_KEY }}
           GH_TOKEN: ${{ github.token }}
       - name: relaunch
         if: always()
