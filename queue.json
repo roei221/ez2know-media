@@ -108,8 +108,9 @@
     "slug": "captain-midnight-hbo",
     "kind": "reel",
     "at": "2026-12-07T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:35.167Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:35.167Z",
+    "startedAt": "2026-12-07T15:01:24.004Z"
   },
   {
     "slug": "qin-tomb-unopened",
