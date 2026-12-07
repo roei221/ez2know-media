@@ -386,5 +386,12 @@
     "at": "2026-12-16T11:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-07T14:14:28.469Z"
+  },
+  {
+    "slug": "ether-dome-1846",
+    "kind": "reel",
+    "at": "2026-12-16T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-07T14:27:58.145Z"
   }
 ]
