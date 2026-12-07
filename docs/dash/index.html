@@ -358,6 +358,28 @@ const effTxt = i => i.stage ? (i.fx || `${i.raw} מול ${i.rawRest} ${i.unit}`)
 const STAGE_PILL = { hook: 'פתיח', hold: 'החזקה', share: 'שיתוף' };
 const STEP_TXT = { distribution: 'הפצה — כל אותם ימים היו חלשים', hook: 'פתיח — דילגו בשניות הראשונות', hold: 'החזקה — עזבו באמצע', share: 'שיתוף — צפו ולא שלחו', none: 'לא נראה בנתונים' };
 const DX_ICON = { worse: '❌', better: '✅', same: '➖', skipped: '·', unknown: '?' };
+/** "מה לעשות בריל הבא" — המסקנות בשפה פשוטה, מקובצות לפי שלבי הייצור. eff = פונקציה שמנסחת את גודל האפקט. */
+function playbookText(ins, funnel, eff, date) {
+  const SEC = [['נושא וסיפור', ['subject', 'story', 'emotion', 'pillar', 'door']],
+    ['הפתיח — המילים', ['hookType', 'hookTraits', 'hookLenBucket', 'hookSecBucket']],
+    ['הפתיח — מה רואים בשנייה הראשונה', ['hookVisual', 'hookMotionBucket', 'hookCamera', 'hookWorld']],
+    ['קצב ואורך', ['lenBucket', 'sceneBucket', 'cutBucket', 'paceBucket', 'maxSceneBucket', 'numBucket']],
+    ['אנימציה ותנועה', ['motionBucket', 'deadBucket', 'cutsBucket', 'format']],
+    ['סאונד וסיום', ['sfxBucket', 'endType']]];
+  const CF = { high: 'ביטחון גבוה', medium: 'ביטחון בינוני' }, rk = { high: 2, medium: 1 }, best = {};
+  for (const i of ins) { if (i.status === 'gone' || !rk[i.confidence] || i.dim === 'hour' || i.dim === 'weekday') continue;
+    const k = i.dim + '=' + i.value; if (!best[k] || rk[i.confidence] > rk[best[k].confidence]) best[k] = i; }
+  const all = Object.values(best), L = ['מסקנות מנתוני העמוד EZ2.know' + (date ? ' (עודכן ' + date + ')' : '') + ' — להשתמש בהן בריל הבא:'];
+  const w = funnel && funnel.weak;
+  if (w && w.n) { const NAME = { hook: 'בפתיח (מדלגים בשניות הראשונות)', share: 'בשיתוף (צופים עד הסוף ולא שולחים לחבר)', hold: 'באמצע (עוזבים לפני הסוף)', distribution: 'בגלל ימים חלשים, לא בגלל התוכן' };
+    const top = Object.keys(NAME).filter(k => w[k]).sort((a, b) => w[b] - w[a]).slice(0, 2);
+    if (top.length) L.push('', 'איפה רילים חלשים נופלים: ' + top.map(k => NAME[k] + ' — ' + w[k] + ' מתוך ' + w.n).join(' · ') + '. שם להשקיע.'); }
+  for (const [title, dims] of SEC) { const xs = all.filter(i => dims.includes(i.dim)).sort((a, b) => (a.direction === 'up' ? 0 : 1) - (b.direction === 'up' ? 0 : 1) || rk[b.confidence] - rk[a.confidence]);
+    if (!xs.length) continue; L.push('', title + ':');
+    for (const i of xs) L.push((i.direction === 'up' ? '✅ לעשות — ' : '❌ להימנע — ') + i.label + ': ' + i.value + ' (' + eff(i) + ' · ' + i.n + ' רילים · ' + CF[i.confidence] + ')'); }
+  L.push('', 'איך להשתמש: אלה מתאמים מכ-80 רילים, לא חוקים. כללי CLAUDE.md, אימות עובדתי והוק שרועי אישר גוברים. בערך ריל אחד מכל ארבעה מנסה משהו שעוד לא נבדק.');
+  return L.join('\n');
+}
 function funnelCard(fu) {
   if (!fu?.weak?.n) return '';
   const bars = (c, cls) => ['distribution', 'hook', 'hold', 'share', 'none'].filter(k => c[k]).map(k => `<div class="row" style="grid-template-columns:minmax(120px,54%) 1fr auto"><div class="lab" style="white-space:normal">${STEP_TXT[k]}</div><div class="track"><div class="fill ${cls}" style="right:0;width:${Math.round(c[k] / c.n * 100)}%"></div></div><div class="val">${c[k]} מתוך ${c.n}</div></div>`).join('');
@@ -388,6 +410,8 @@ function renderIntel() {
     el.addEventListener('mouseleave', () => tip.style.display = 'none');
   });
   app.querySelectorAll('[data-reel]').forEach(el => el.onclick = e => { e.preventDefault(); S.reel = el.dataset.reel; render(); $('#reel-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const full = $('#full'); if (full) full.ontoggle = () => { S.full = full.open; };
+  const cp2 = $('#copy2'); if (cp2) cp2.onclick = async () => { try { await navigator.clipboard.writeText($('#pb').textContent); cp2.textContent = 'הועתק ✓'; } catch { cp2.textContent = 'סמן את הטקסט והעתק ידנית'; } };
   const gen = $('#gen'); if (gen) gen.onclick = () => { S.gen = true; render(); $('#req')?.focus(); };
   const cp = $('#copy'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText($('#req').value); cp.textContent = 'הועתק ✓'; } catch { $('#req').select(); cp.textContent = 'סמן והעתק ידנית'; } };
 }
@@ -399,6 +423,11 @@ function intelBody(A) {
   const tile = (k, v, d) => `<div class="card kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
   if (!scored.length) return `<div class="card empty">אין עדיין מספיק רילים עם נתוני צפיות ב${PF[S.ipf].name} כדי לדרג (${s.reels} רילים בחשבון). לא מוצג ניתוח עד שיהיו נתונים אמיתיים.</div>`;
   return `
+  <div class="card" style="margin-bottom:14px;border-color:var(--accent)"><h2>מה לעשות בריל הבא</h2>
+    <p class="note">זה כל מה שצריך מהעמוד הזה: המסקנות מהנתונים, לפי שלבי הייצור. ✅ = הלך יחד עם רילים חזקים · ❌ = הלך יחד עם רילים חלשים. לוחצים "העתק" ומדביקים לקלוד. (קלוד גם קורא את זה לבד לפני כל ריל.)</p>
+    <div id="pb" style="white-space:pre-wrap;line-height:1.75;font-size:14px">${esc(playbookText(ins, s.funnel, effTxt, new Intl.DateTimeFormat('he-IL', { timeZone: TZ, day: 'numeric', month: 'numeric', year: 'numeric' }).format(D.updated)))}</div>
+    <div style="margin-top:10px"><button class="btn" id="copy2">העתק לקלוד</button></div></div>
+  <details id="full" ${S.full ? 'open' : ''}><summary style="cursor:pointer;padding:10px 2px;font-weight:700">הפירוט המלא — דירוג הרילים, טבלאות וניסויים (לא חובה)</summary>
   <div class="warn"><b>איך לקרוא את העמוד:</b> אלה <b>מתאמים, לא סיבות</b>. נבדקו ${s.tests} השוואות, ולכן כ-${s.expectedFalse} מהן צפויות לצאת "מובהקות" במקרה. רוב המאפיינים נגזרו <b>מהתסריט ומהוראות האנימציה</b>; נושא, סוג סיפור, רגש והפריים הראשון סווגו בידי המודל. "תנועה על המסך" נמדדה מהסרטון — היא מודדת <b>שינוי בפיקסלים, לא עניין</b>. רק ניסוי מבוקר מוכיח סיבה.</div>
   <div class="grid kpis">
     ${tile('רילים מדורגים', s.scored, `מתוך ${s.reels} · ${s.analyzed} עם מאפייני תוכן`)}
@@ -425,7 +454,7 @@ function intelBody(A) {
   <div class="legend"><span><i class="dot" style="background:var(--div-up)"></i>מעל שאר הרילים</span><span><i class="dot" style="background:var(--div-down)"></i>מתחת</span></div>
   <div class="grid three">${DIM_ORDER.map(d => dimCard(ins, d)).join('') || '<div class="card empty">אין עדיין מספיק רילים בכל קבוצה</div>'}</div>
   <div class="card" style="margin-bottom:14px"><h2>ניסויים</h2><p class="note">ניסוי משנה דבר אחד בלבד ומשווה רילים באותו גיל (7 ימים+). זו הדרך היחידה להפוך מתאם לסיבה.</p>${experiments(A)}</div>
-  <div class="card"><h2>כל הרילים לפי ציון</h2><p class="note">לחיצה על שורה פותחת פירוט. "זמני" = ריל צעיר שהושווה לאחרים באותו גיל.</p><div class="tablebox">${reelTable(A.reels)}</div></div>`;
+  <div class="card"><h2>כל הרילים לפי ציון</h2><p class="note">לחיצה על שורה פותחת פירוט. "זמני" = ריל צעיר שהושווה לאחרים באותו גיל.</p><div class="tablebox">${reelTable(A.reels)}</div></div></details>`;
 }
 
 function rank(list, start, step = 1) {
