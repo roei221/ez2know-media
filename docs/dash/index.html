@@ -15,6 +15,7 @@
   --accent:#E8B64C;                        /* מותג — ממשק בלבד, לא נתונים */
   --series-ig:#338ced; --series-tt:#e76624; /* קטגוריאלי, dark, נבדק ב-validate_palette */
   --good:#0aac23; --critical:#dc3c3d;
+  --div-up:#3fb8a5; --div-down:#e0708a;      /* מתפצל: מעל/מתחת לשאר הרילים. קו האמצע ניטרלי */
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text-primary);font-family:Heebo,Arial,sans-serif;font-size:15px;line-height:1.5}
@@ -81,7 +82,28 @@ td.hk{max-width:380px}
 .lock input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);font:inherit;margin:14px 0;direction:ltr}
 .lock button{padding:10px 22px;border-radius:10px;border:0;background:var(--accent);color:#000;font:inherit;font-weight:700;cursor:pointer}
 .empty{color:var(--text-dim);font-size:13px;padding:24px 0;text-align:center}
-@media (max-width:600px){.filters{position:static}.kpis{grid-template-columns:1fr 1fr}.kpi .v{font-size:24px}.card{padding:13px}.bars .row{grid-template-columns:minmax(70px,34%) 1fr auto}}
+.btn{padding:9px 18px;border-radius:10px;border:0;background:var(--accent);color:#000;font:inherit;font-weight:700;cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
+textarea{width:100%;background:var(--bg);color:var(--text-primary);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:13px;line-height:1.6;resize:vertical}
+.pill.c-high{box-shadow:inset 0 0 0 1px var(--accent);color:var(--text-primary)} .pill.c-low{opacity:.7}
+.rk .row{display:grid;grid-template-columns:26px 1fr 96px;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line);text-decoration:none;border-radius:6px}
+.rk .row:hover{background:var(--surface-2)} .rk .row:last-child{border-bottom:0}
+.rk .no{color:var(--text-dim);font-size:12px;direction:ltr;text-align:center}
+.rk .tx{font-size:13px;overflow:hidden} .rk .tx small{display:block;color:var(--text-secondary);font-size:11.5px;direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .sc{position:relative;height:18px;background:var(--surface-2);border-radius:4px;direction:ltr;overflow:hidden}
+.rk .sc i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);opacity:.8;border-radius:0 4px 4px 0}
+.rk .sc b{position:absolute;right:6px;top:0;line-height:18px;font-size:12px;color:var(--text-primary);text-shadow:0 0 3px #000}
+.dv .row{display:grid;grid-template-columns:minmax(90px,36%) 1fr auto;gap:10px;align-items:center;padding:5px 0}
+.dv .lab{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv .track{height:14px;position:relative;direction:ltr}
+.dv .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--text-dim)}
+.dv .fill{position:absolute;top:0;bottom:0} .dv .fill.u{background:var(--div-up);border-radius:0 4px 4px 0} .dv .fill.d{background:var(--div-down);border-radius:4px 0 0 4px}
+.dv .val{font-size:12.5px;color:var(--text-secondary);min-width:78px;text-align:left;white-space:nowrap}
+.mt{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}
+.mt div{background:var(--surface-2);border-radius:10px;padding:8px 10px} .mt small{display:block;color:var(--text-secondary);font-size:11.5px} .mt b{font-size:18px;direction:ltr;display:block;text-align:right}
+.ft{display:flex;flex-wrap:wrap;gap:6px}
+.ex{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px} .ex:last-child{border-bottom:0}
+@media (max-width:600px){.rk .row{grid-template-columns:20px 1fr 70px}.filters{position:static}.kpis{grid-template-columns:1fr 1fr}.kpi .v{font-size:24px}.card{padding:13px}.bars .row{grid-template-columns:minmax(70px,34%) 1fr auto}}
 </style>
 </head>
 <body>
@@ -125,7 +147,7 @@ async function boot() {
 }
 
 // ── נתונים ─────────────────────────────────────────────────────────────
-let D, S = { pf: 'all', kind: 'all', range: '30', metric: 'views' };
+let D, S = { pf: 'all', kind: 'all', range: '30', metric: 'views', view: 'stats', acct: 'he', ipf: 'ig', low: '0', reel: null, gen: false };
 function prep() {
   for (const p of D.posts) {
     const m = p.slug ? D.meta[p.slug] : null;
@@ -152,6 +174,7 @@ function seg(key, opts, label) {
   return `<span class="flabel">${label}</span><div class="seg" role="group" aria-label="${label}">${opts.map(([v, t]) => `<button data-k="${key}" data-v="${v}" aria-pressed="${S[key] === v}">${t}</button>`).join('')}</div>`;
 }
 function render() {
+  if (S.view === 'intel') return renderIntel();
   const M = METRIC[S.metric], posts = filtered(), all = filtered(false);
   const upd = new Intl.DateTimeFormat('he-IL', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(D.updated);
   const igNoViews = D.ig && !D.ig.insights;
@@ -161,6 +184,7 @@ function render() {
   ${igNoViews ? `<div class="warn">אינסטגרם עוד לא מעביר צפיות, שמירות ושיתופים: לטוקן חסרה ההרשאה <b>instagram_manage_insights</b>. עד שתתווסף, מאינסטגרם רואים עוקבים, לייקים ותגובות.</div>` : ''}
   ${(D.errors || []).map(e => `<div class="warn">⚠ ${esc(e)}</div>`).join('')}
   <div class="filters">
+    ${seg('view', [['stats', 'נתונים'], ['intel', 'Content Intelligence']], 'תצוגה')}
     ${seg('pf', [['all', 'הכול'], ['ig', 'אינסטגרם'], ['tt', 'טיקטוק']], 'פלטפורמה')}
     ${seg('kind', [['all', 'הכול'], ['reel', 'רילים'], ['carousel', 'קרוסלות']], 'סוג')}
     ${seg('range', [['7', '7 ימים'], ['30', '30 ימים'], ['90', '90 ימים'], ['all', 'הכול']], 'טווח')}
@@ -311,6 +335,157 @@ function table(all) {
     <td class="hk"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.hook.slice(0, 80))}</a>${p.guess ? ' <span class="pill" title="שויך לפי אורך ותאריך">משוער</span>' : ''}</td>
     <td>${esc(p.pillar)}</td><td>${esc(p.format)}</td><td class="n">${p.len ? Math.round(p.len) + 's' : '—'}</td>
     <td class="n">${nf(p.views)}</td><td class="n">${nf(p.likes)}</td><td class="n">${nf(p.comments)}</td><td class="n">${nf(p.shares)}</td><td class="n">${nf(p.saves)}</td><td class="n">${METRIC.eng.fmt(p.eng)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+// ── Content Intelligence ────────────────────────────────────────────────
+// כל המספרים כאן מחושבים בענן (runner/vi) מנתוני ה-API הרשמי. הדף רק מציג; אין כאן נתוני דוגמה.
+const CONF = { high: 'גבוה', medium: 'בינוני', low: 'נמוך' };
+const STAT = { new: 'חדש', stable: 'יציב', strengthened: 'התחזק ↑', weakened: 'נחלש ↓', reversed: 'התהפך ⚠', gone: 'ירד — אין מספיק נתונים' };
+const TIMING = ['hour', 'weekday'];
+const DIM_ORDER = ['subject', 'story', 'hookType', 'hookTraits', 'emotion', 'lenBucket', 'cutBucket', 'paceBucket', 'sceneBucket', 'numBucket', 'format', 'pillar', 'hookLenBucket', 'sfxBucket', 'endType', 'camera', 'door', 'hour', 'weekday'];
+const FEAT_LABEL = { format: 'פורמט', pillar: 'עמוד תוכן', subject: 'סוג הנושא', story: 'סוג הסיפור', emotion: 'הרגש', hookType: 'סוג הפתיח', hookTraits: 'מה יש בפתיח', len: 'אורך (שנ׳)', scenes: 'סצנות', wps: 'מילים לשנייה', numbers: 'מספרים בתסריט', camera: 'תנועות מצלמה', sfxCount: 'אפקטים קוליים', endType: 'סיום', door: 'דלת (כלל 26)' };
+const liftTxt = l => l >= 1 ? `פי ${l}` : `פי ${l} (${Math.round((1 - l) * 100)}% פחות)`;
+const hookOf = r => (r.slug && (D.feats?.[r.slug]?.hook || D.meta?.[r.slug]?.hook)) || 'ריל ישן שלא שויך לקובץ מקור';
+const confPill = c => `<span class="pill c-${c}">ביטחון ${CONF[c]}</span>`;
+
+function renderIntel() {
+  const upd = new Intl.DateTimeFormat('he-IL', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(D.updated);
+  const A = S.acct === 'he' ? D.intel?.he?.[S.ipf] : null;
+  let body;
+  if (S.acct !== 'he') body = `<div class="card empty">העמוד האנגלי (G2.Know) עוד לא מחובר לאיסוף הנתונים, ולכן אין מה להציג.<br>נתוני העמוד העברי לא מוצגים כאן במקומו — שני החשבונות מנותחים בנפרד.</div>`;
+  else if (!A) body = `<div class="card empty">הניתוח עוד לא נאסף. הוא יופיע אחרי האיסוף הבא (כל 3 שעות).</div>`;
+  else body = intelBody(A);
+  app.innerHTML = `<div class="wrap">
+  <header><div class="badge">EZ2K</div><div><h1>Content Intelligence · מה עובד בעמוד</h1><div class="sub">עודכן ${upd} · מתעדכן לבד כל 3 שעות</div></div></header>
+  ${(D.errors || []).map(e => `<div class="warn">⚠ ${esc(e)}</div>`).join('')}
+  <div class="filters">
+    ${seg('view', [['stats', 'נתונים'], ['intel', 'Content Intelligence']], 'תצוגה')}
+    ${seg('acct', [['he', 'EZ2.know · עברית'], ['en', 'G2.Know · אנגלית']], 'חשבון')}
+    ${seg('ipf', [['ig', 'אינסטגרם'], ['tt', 'טיקטוק']], 'פלטפורמה')}
+  </div>${body}</div>`;
+  app.querySelectorAll('.seg button').forEach(b => b.onclick = () => { S[b.dataset.k] = b.dataset.v; if (b.dataset.k !== 'low') S.reel = null; render(); });
+  app.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('mousemove', e => { tip.innerHTML = el.dataset.tip; tip.style.display = 'block'; const r = tip.getBoundingClientRect(); tip.style.left = Math.min(innerWidth - r.width - 8, e.clientX + 14) + 'px'; tip.style.top = Math.min(innerHeight - r.height - 8, e.clientY + 14) + 'px'; });
+    el.addEventListener('mouseleave', () => tip.style.display = 'none');
+  });
+  app.querySelectorAll('[data-reel]').forEach(el => el.onclick = e => { e.preventDefault(); S.reel = el.dataset.reel; render(); $('#reel-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const gen = $('#gen'); if (gen) gen.onclick = () => { S.gen = true; render(); $('#req')?.focus(); };
+  const cp = $('#copy'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText($('#req').value); cp.textContent = 'הועתק ✓'; } catch { $('#req').select(); cp.textContent = 'סמן והעתק ידנית'; } };
+}
+
+function intelBody(A) {
+  const s = A.summary, ins = (A.insights || []).filter(i => i.status !== 'gone');
+  const scored = A.reels.filter(r => r.index != null && !r.provisional);
+  const solid = ins.filter(i => i.confidence !== 'low');
+  const tile = (k, v, d) => `<div class="card kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  if (!scored.length) return `<div class="card empty">אין עדיין מספיק רילים עם נתוני צפיות ב${PF[S.ipf].name} כדי לדרג (${s.reels} רילים בחשבון). לא מוצג ניתוח עד שיהיו נתונים אמיתיים.</div>`;
+  return `
+  <div class="warn"><b>איך לקרוא את העמוד:</b> אלה <b>מתאמים, לא סיבות</b>. נבדקו ${s.tests} השוואות, ולכן כ-${s.expectedFalse} מהן צפויות לצאת "מובהקות" במקרה. מאפייני התוכן נגזרו <b>מהתסריט ומהוראות האנימציה, לא מצפייה בסרטונים</b>; נושא, סוג סיפור ורגש סווגו בידי המודל. רק ניסוי מבוקר מוכיח סיבה.</div>
+  <div class="grid kpis">
+    ${tile('רילים מדורגים', s.scored, `מתוך ${s.reels} · ${s.analyzed} עם מאפייני תוכן`)}
+    ${tile('הצלחות', s.hits, 'פי 2 ומעלה מהעמוד באותה תקופה')}
+    ${tile('חלשים', s.weak, 'חצי ומטה מהעמוד באותה תקופה')}
+    ${tile('חציון צפיות', nf(s.medianViews), 'רילים בני 7 ימים ומעלה')}
+    ${tile('תובנות', solid.length, `${ins.filter(i => i.confidence === 'high').length} בביטחון גבוה · ${ins.filter(i => i.confidence === 'medium').length} בינוני · ${ins.length - solid.length} רמזים`)}
+    ${tile('ממתינים לציון', s.provisional, 'צעירים מ-7 ימים או בלי מספיק שכנים')}
+  </div>
+  <div class="card" style="margin-bottom:14px"><h2>Generate Winning Content</h2>
+    <p class="note">מכין בקשה מבוססת-נתונים להדבקה ב-Claude Code: שם נכתבים הרעיונות, הפתיחים והתסריט, עם אימות עובדתי. שום דבר לא נבנה ולא מתפרסם בלי אישור שלך.</p>
+    ${S.gen ? `<textarea id="req" readonly rows="9">${esc(requestText(A))}</textarea><div style="margin-top:8px"><button class="btn" id="copy">העתק</button></div>` : `<button class="btn" id="gen">הכן בקשה</button>`}</div>
+  <div class="grid two">
+    <div class="card"><h2>הרילים החזקים</h2><p class="note">ציון 0–100 יחסית ל-20 הרילים שפורסמו סמוך. 50 = כמו העמוד. לחיצה פותחת פירוט.</p>${rank(scored.slice(0, 10), 1)}</div>
+    <div class="card"><h2>הרילים החלשים</h2><p class="note">אותו ציון, מהסוף.</p>${rank(scored.slice(-10).reverse(), scored.length, -1)}</div>
+  </div>
+  ${S.reel ? reelDetail(A, S.reel) : ''}
+  <div class="card" style="margin-bottom:14px"><h2>תובנות</h2>
+    <p class="note">כל שורה: כמה רילים מאחוריה, מה הסיכוי שזה מקרי (p), ומתי עודכנה. ${seg('low', [['0', 'בינוני ומעלה'], ['1', 'כולל רמזים חלשים']], 'להציג')}</p>
+    ${insightTable(ins)}</div>
+  <h2 style="margin:18px 0 4px">ספריית דפוסים — לפי מאפיין</h2>
+  <p class="note">כל פס: חציון הציון של הרילים עם המאפיין מול כל השאר. ימינה מהקו = מעל העמוד, שמאלה = מתחת. פס חיוור = ביטחון נמוך. מוצגים רק ערכים עם 5 רילים ומעלה.</p>
+  <div class="legend"><span><i class="dot" style="background:var(--div-up)"></i>מעל שאר הרילים</span><span><i class="dot" style="background:var(--div-down)"></i>מתחת</span></div>
+  <div class="grid three">${DIM_ORDER.map(d => dimCard(ins, d)).join('') || '<div class="card empty">אין עדיין מספיק רילים בכל קבוצה</div>'}</div>
+  <div class="card" style="margin-bottom:14px"><h2>ניסויים</h2><p class="note">ניסוי משנה דבר אחד בלבד ומשווה רילים באותו גיל (7 ימים+). זו הדרך היחידה להפוך מתאם לסיבה.</p>${experiments(A)}</div>
+  <div class="card"><h2>כל הרילים לפי ציון</h2><p class="note">לחיצה על שורה פותחת פירוט. "זמני" = ריל צעיר שהושווה לאחרים באותו גיל.</p><div class="tablebox">${reelTable(A.reels)}</div></div>`;
+}
+
+function rank(list, start, step = 1) {
+  return `<div class="rk">${list.map((r, i) => `<a href="#" class="row" data-reel="${esc(r.key)}"><span class="no">${start + i * step}</span>
+    <span class="tx">${esc(hookOf(r).slice(0, 86))}<small>${esc(r.slug || '—')} · ${nf(r.views)} צפיות · פי ${r.ratio} מהעמוד</small></span>
+    <span class="sc" data-tip="ציון <b>${r.score}</b> מתוך 100<br>קו בסיס: ${nf(r.baseline)} צפיות (${r.n} רילים שכנים)"><i style="width:${r.score}%"></i><b>${r.score}</b></span></a>`).join('')}</div>`;
+}
+
+function insightTable(ins) {
+  const rk = { high: 2, medium: 1, low: 0 };
+  const rows = ins.filter(i => S.low === '1' || i.confidence !== 'low').sort((a, b) => rk[b.confidence] - rk[a.confidence] || Math.abs(b.diff) - Math.abs(a.diff));
+  if (!rows.length) return '<div class="empty">אין כרגע תובנה בביטחון בינוני ומעלה. זה תקין כשהמדגם קטן.</div>';
+  return `<div class="tablebox"><table><thead><tr><th>מאפיין</th><th>מול השאר</th><th>רילים</th><th>p</th><th>ביטחון</th><th>מצב</th><th>עודכן</th><th>דוגמאות</th></tr></thead><tbody>${rows.map(i => `<tr>
+    <td>${esc(i.label)}: <b>${esc(i.value)}</b>${TIMING.includes(i.dim) ? ' <span class="pill" title="תזמון אינו תכונה של התוכן, ומושפע ממה שפורסם באותו יום">תזמון</span>' : ''}</td>
+    <td class="${i.direction === 'up' ? 'up' : 'down'}" style="white-space:nowrap">${i.direction === 'up' ? '▲' : '▼'} ${liftTxt(i.lift)}</td>
+    <td style="white-space:nowrap">${i.n} מול ${i.nRest}</td><td class="n">${i.p}</td><td>${confPill(i.confidence)}</td>
+    <td>${STAT[i.status] || ''}${i.firstSeen && i.firstSeen !== i.updated ? `<br><small style="color:var(--text-dim)">מאז ${esc(i.firstSeen)}</small>` : ''}</td><td class="n">${esc(i.updated || '')}</td>
+    <td style="font-size:12px;color:var(--text-secondary);direction:ltr;text-align:right">${esc((i.direction === 'up' ? i.best : i.worst).join(' · '))}</td></tr>`).join('')}</tbody></table></div>
+    <p class="note" style="margin:8px 0 0">מתאם בלבד. ביטחון גבוה = 12+ רילים בכל צד, פער פי 1.4+, p&lt;0.05 · בינוני = 8+ רילים, p&lt;0.15.</p>`;
+}
+
+function dimCard(ins, dim) {
+  const rows = ins.filter(i => i.dim === dim).sort((a, b) => b.diff - a.diff);
+  if (!rows.length) return '';
+  const span = Math.max(1, ...rows.map(r => Math.abs(r.diff)));
+  return `<div class="card"><h2>${esc(rows[0].label)}</h2><p class="note">${TIMING.includes(dim) ? 'תזמון — לא תכונה של התוכן' : 'פי כמה מהשאר · מספר הרילים בסוגריים'}</p><div class="dv">${rows.map(r => {
+    const w = Math.max(1.5, Math.abs(r.diff) / span * 50), up = r.diff >= 0;
+    return `<div class="row" data-tip="${esc(r.label)}: ${esc(r.value)}<br><b>${liftTxt(r.lift)}</b> מהשאר<br>${r.n} רילים מול ${r.nRest} · p=${r.p}<br>ביטחון ${CONF[r.confidence]} · מתאם בלבד">
+      <div class="lab">${esc(r.value)}</div><div class="track"><div class="mid"></div><div class="fill ${up ? 'u' : 'd'}" style="width:${w}%;${up ? 'left:50%' : `right:50%`};${r.confidence === 'low' ? 'opacity:.38' : ''}"></div></div>
+      <div class="val">פי ${r.lift} <span style="color:var(--text-dim)">(${r.n})</span></div></div>`; }).join('')}</div></div>`;
+}
+
+function reelDetail(A, key) {
+  const r = A.reels.find(x => x.key === key); if (!r) return '';
+  const f = r.slug ? D.feats?.[r.slug] : null, ck = D.checks?.[key] || {};
+  const post = D.posts.find(p => `${p.p}:${p.id}` === key);
+  const m = (k, v) => `<div><small>${k}</small><b>${v}</b></div>`;
+  const PART = { views: 'צפיות', shares: 'שיתופים לחשיפה', saves: 'שמירות לחשיפה', watch: 'זמן צפייה יחסי לאורך' };
+  const mine = (A.insights || []).filter(i => i.status !== 'gone' && i.confidence !== 'low' && f && [].concat(f[i.dim] ?? []).map(String).includes(i.value));
+  const AGE = { h24: '24 שעות', d3: '3 ימים', d7: '7 ימים', d30: '30 ימים' };
+  return `<div class="card" id="reel-detail" style="margin-bottom:14px;border-color:var(--accent)">
+    <h2>${esc(hookOf(r))}</h2>
+    <p class="note"><a href="${esc(r.url)}" target="_blank" rel="noopener">פתח ב${PF[S.ipf].name}</a> · ${esc(r.slug || 'לא משויך')}${r.guess ? ' · <span class="pill">שיוך משוער — לא נכנס לדפוסים</span>' : ''} · פורסם ${dfmt(r.ts)} · בן ${r.ageD} ימים</p>
+    <div class="mt">${m('ציון', r.index == null ? '—' : r.score + (r.provisional ? ' (זמני)' : ''))}${m('מול העמוד', r.ratio ? 'פי ' + r.ratio : '—')}${m('צפיות', nf(r.views))}${m('חשיפה', nf(r.reach))}${m('שיתופים', nf(r.shares))}${m('שמירות', nf(r.saves))}${m('לייקים', nf(r.likes))}${m('זמן צפייה ממוצע', r.watch != null ? r.watch + ' שנ׳' : '—')}${m('דילוג', r.skip != null ? r.skip + '%' : '—')}${m('שיתופים חוזרים', nf(post?.reposts))}</div>
+    ${r.index == null ? `<p class="note">אין ציון: ${esc(r.reason || 'אין מספיק נתונים')}.</p>` : `<p class="note">קו הבסיס: ${nf(r.baseline)} צפיות, חציון של ${r.n} רילים שפורסמו סמוך (${r.basis === 'mature' ? 'בני 7 ימים+' : 'באותו גיל מדידה'}). רכיבי הציון, כל אחד יחסית לשכנים: ${Object.entries(r.parts || {}).map(([k, v]) => `${PART[k] || k} <b style="direction:ltr;display:inline-block">${v > 0 ? '+' : ''}${v}</b>`).join(' · ')} <span style="color:var(--text-dim)">(0 = כמו השכנים, +1 = פי 2)</span></p>`}
+    <h2 style="margin-top:12px">מדידות בגילים קבועים</h2>
+    <p class="note">${Object.keys(AGE).map(a => `${AGE[a]}: <b>${ck[a]?.views != null ? nf(ck[a].views) + ' צפיות' : 'לא נמדד'}</b>`).join(' · ')}<br>מדידה נרשמת רק אם האיסוף רץ בחלון הגיל הזה. מדידה שהוחמצה נשארת ריקה ולא מושלמת בדיעבד.</p>
+    ${f ? `<h2 style="margin-top:12px">מאפייני התוכן <span class="pill">מהתסריט, לא מהווידאו</span></h2><div class="ft">${Object.entries(FEAT_LABEL).filter(([k]) => f[k] != null && f[k] !== '').map(([k, l]) => `<span class="pill">${l}: ${esc([].concat(f[k]).join(' · '))}</span>`).join(' ')}</div>
+      ${f.annotatedBy ? `<p class="note" style="margin-top:6px">נושא, סוג סיפור ורגש סווגו בידי ${f.annotatedBy === 'roei' ? 'רועי' : 'המודל'}.</p>` : ''}` : '<p class="note">אין מאפייני תוכן: הריל לא שויך לקובץ מקור.</p>'}
+    ${mine.length ? `<h2 style="margin-top:12px">תובנות שחלות על הריל</h2><ul class="ins">${mine.map(i => `<li><span class="${i.direction === 'up' ? 'up' : 'down'}">${i.direction === 'up' ? '▲' : '▼'}</span> ${esc(i.label)}: ${esc(i.value)} — ${liftTxt(i.lift)}, ${i.n} רילים, ${confPill(i.confidence)}</li>`).join('')}</ul>` : ''}
+  </div>`;
+}
+
+function experiments(A) {
+  const list = A.experiments || [];
+  if (!list.length) return `<div class="empty">אין עדיין ניסויים. רמז חלש מרשימת התובנות הוא מועמד טוב.<br>פתיחת ניסוי: בקש מ-Claude Code "פתח ניסוי על …", או <span style="direction:ltr;display:inline-block">node tools/vi/cli.mjs exp new</span></div>`;
+  return list.map(e => { const st = e.state || {}; return `<div class="ex"><b>${esc(e.id)} · ${esc(e.question)}</b> <span class="pill">${e.status === 'open' ? 'פתוח' : 'סגור'}</span> <span class="pill">משתנה: ${esc(e.variable)}</span>
+    <div class="note" style="margin:6px 0 0">${(st.variants || e.variants.map(v => ({ name: v.name, slugs: v.slugs.length }))).map(v => `${esc(v.name)}: ${v.slugs} רילים${v.ready != null ? `, ${v.ready} בשלים${v.median != null ? `, חציון ${v.median > 0 ? '+' : ''}${v.median}` : ''}` : ''}`).join(' · ')}</div>
+    <div style="margin-top:4px">${esc(st.verdict || '')}${st.detail ? ' — ' + esc(st.detail) : ''}${st.conclusion ? `<br>מסקנה: ${esc(st.conclusion)}` : ''}</div><small style="color:var(--text-dim)">נפתח ${esc(e.created || '')}</small></div>`; }).join('');
+}
+
+function reelTable(reels) {
+  const T = { hit: 'הצלחה', weak: 'חלש', mid: 'רגיל' };
+  return `<table><thead><tr><th>#</th><th>ריל</th><th>ציון</th><th>מול העמוד</th><th>צפיות</th><th>שיתופים</th><th>שמירות</th><th>זמן צפייה</th><th>גיל</th><th>סוג הפתיח</th><th>נושא</th></tr></thead><tbody>${reels.map((r, i) => { const f = r.slug ? D.feats?.[r.slug] : null; return `<tr data-reel="${esc(r.key)}" style="cursor:pointer">
+    <td class="n">${i + 1}</td><td class="hk">${esc(hookOf(r).slice(0, 70))}${r.guess ? ' <span class="pill">משוער</span>' : ''}</td>
+    <td class="n">${r.index == null ? '—' : `<b>${r.score}</b>${r.provisional ? ' <span class="pill">זמני</span>' : r.tier && r.tier !== 'mid' ? ` <span class="pill">${T[r.tier] || ''}</span>` : ''}`}</td>
+    <td class="n">${r.ratio ? '×' + r.ratio : '—'}</td><td class="n">${nf(r.views)}</td><td class="n">${nf(r.shares)}</td><td class="n">${nf(r.saves)}</td><td class="n">${r.watch != null ? r.watch + 's' : '—'}</td><td class="n">${r.ageD}d</td>
+    <td>${esc(f?.hookType || '—')}</td><td>${esc(f?.subject || '—')}</td></tr>`; }).join('')}</tbody></table>`;
+}
+
+function requestText(A) {
+  const ok = (A.insights || []).filter(i => i.status !== 'gone' && i.confidence !== 'low' && !TIMING.includes(i.dim));
+  const top = A.reels.filter(r => r.index != null && !r.provisional && r.slug).slice(0, 5);
+  return [`השתמש בסקיל viral-intelligence והצע 3 רילים חדשים לעמוד העברי.`,
+    `קודם הרץ node tools/vi/cli.mjs sync וקרא את content/intel/he/BRIEF.md.`,
+    `התובנות שבתוקף היום (מתאמים, לא סיבות):`,
+    ...ok.map(i => `- ${i.label}: ${i.value} · ${i.direction === 'up' ? 'חיובי' : 'שלילי'} · פי ${i.lift} · ${i.n} רילים · ביטחון ${CONF[i.confidence]}`),
+    `הרילים החזקים שמהם לומדים (לא להעתיק): ${top.map(r => r.slug).join(', ')}.`,
+    `לכל הצעה: נושא, 3 פתיחים, שלד תסריט, מצלמה, סאונד וקצב — וציין אילו תובנות ואילו רילים השפיעו עליה.`,
+    `אחת מההצעות היא ניסוי: רעיון מתוך "מה עוד לא נבדק מספיק". כל נושא עובר topic-check ואימות עובדתי לפני הכול, ולא בונים ריל לפני שאישרתי הוק.`].join('\n');
 }
 
 boot();
