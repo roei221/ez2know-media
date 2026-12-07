@@ -108,9 +108,12 @@
     "slug": "captain-midnight-hbo",
     "kind": "reel",
     "at": "2026-12-07T15:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-04T17:06:35.167Z",
-    "startedAt": "2026-12-07T15:01:24.004Z"
+    "startedAt": "2026-12-07T15:01:24.004Z",
+    "publishedAt": "2026-12-07T15:02:11.727Z",
+    "mediaId": "18100967192445199",
+    "permalink": "https://www.instagram.com/reel/DgptBDHhsE_/"
   },
   {
     "slug": "qin-tomb-unopened",
