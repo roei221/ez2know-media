@@ -420,5 +420,12 @@
     "at": "2026-12-17T15:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-07T17:12:00.801Z"
+  },
+  {
+    "slug": "crane-climbs-itself",
+    "kind": "reel",
+    "at": "2026-12-18T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-07T17:17:28.313Z"
   }
 ]
