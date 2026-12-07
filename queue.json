@@ -82,9 +82,12 @@
     "slug": "london-fire-1666",
     "kind": "reel",
     "at": "2026-12-07T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-04T17:06:34.171Z",
-    "startedAt": "2026-12-07T07:02:12.954Z"
+    "startedAt": "2026-12-07T07:02:12.954Z",
+    "publishedAt": "2026-12-07T07:03:00.292Z",
+    "mediaId": "18501676375107568",
+    "permalink": "https://www.instagram.com/reel/Dgo2LQyNF4F/"
   },
   {
     "slug": "flannan-isles-keepers",
