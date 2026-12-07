@@ -24,6 +24,8 @@ import { execFileSync } from 'node:child_process';
 import { webcrypto as crypto } from 'node:crypto';
 import { recordChecks } from './vi/checkpoints.mjs';
 import { analyze } from './vi/analyze.mjs';
+import { mergeInsights } from './vi/patterns.mjs';
+import { evaluate } from './vi/experiments.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const IN_REPO = basename(HERE) === 'runner';
@@ -184,7 +186,7 @@ function match(posts, meta, queue) {
 
 // ── איסוף ────────────────────────────────────────────────────────────────
 /** ממזג איסוף טרי לתוך הקובץ הקודם. טהור (חוץ מהשעון שמועבר פנימה). */
-export function build(prev, { ig, tt, errs = [] }, meta, queue, now = Date.now()) {
+export function build(prev, { ig, tt, errs = [] }, meta, queue, now = Date.now(), extras = {}) {
   prev ||= {};
   const posts = [...(ig?.posts || prev.posts?.filter(p => p.p === 'ig') || []), ...(tt?.posts || prev.posts?.filter(p => p.p === 'tt') || [])].map(p => ({ ...p }));
   match(posts, meta, queue);
@@ -202,13 +204,18 @@ export function build(prev, { ig, tt, errs = [] }, meta, queue, now = Date.now()
   const added = recordChecks(checks, fresh, now, { ig: ig?.acct.followers ?? null, tt: tt?.acct.followers ?? null });
 
   const slim = Object.fromEntries(Object.entries(meta).map(([k, m]) => [k, { kind: m.kind, lang: m.lang, pillar: m.pillar, date: m.date, format: m.format, len: m.len, hook: m.hook }]));
-  const feats = Object.fromEntries(Object.entries(meta).filter(([, m]) => m.f).map(([k, m]) => [k, m.f]));
+  const live = new Set(posts.map(p => p.slug).filter(Boolean));                     // רק מה שפורסם — הקובץ נדחף כל 3 שעות
+  const feats = Object.fromEntries(Object.entries(meta).filter(([k, m]) => m.f && live.has(k)).map(([k, m]) => [k, m.f]));
   const data = { updated: now, ig: ig?.acct || prev.ig || null, tt: tt?.acct || prev.tt || null, errors: errs, history: history.slice(-800), snaps, checks, posts, meta: slim };
   // הניתוח: עמוד עברי בלבד בשלב זה, אינסטגרם וטיקטוק בנפרד
   // המאפיינים נשמרים פעם אחת (data.feats) ולא משוכפלים בתוך כל שורת ריל — הקובץ נדחף כל 3 שעות
-  const lean = a => ({ ...a, reels: a.reels.map(({ f, ...r }) => r) });
+  // כל תובנה נושאת את ההיסטוריה שלה (מתי נראתה לראשונה, התחזקה/נחלשה/התהפכה) — ממוזגת מול הריצה הקודמת
+  const run = pf => { const a = analyze(data, feats, { lang: 'he', platform: pf, now });
+    const insights = mergeInsights(prev.intel?.he?.[pf]?.insights || [], a.insights, day).map(i => ({ ...i, history: (i.history || []).slice(-12) }));
+    const experiments = pf === 'ig' ? (extras.experiments?.he || []).map(e => ({ ...e, state: e.status === 'open' ? evaluate(e, a.reels, day) : e.result })) : undefined;
+    return { ...a, insights, experiments, reels: a.reels.map(({ f, ...r }) => r) }; };
   data.feats = feats;
-  try { data.intel = { he: { ig: lean(analyze(data, feats, { lang: 'he', platform: 'ig', now })), tt: lean(analyze(data, feats, { lang: 'he', platform: 'tt', now })) } }; }
+  try { data.intel = { he: { ig: run('ig'), tt: run('tt') } }; }
   catch (e) { data.intel = prev.intel || null; errs.push('ניתוח: ' + e.message); }
   return { data, added };
 }
@@ -221,6 +228,8 @@ async function collect(force) {
   const meta = existsSync(META) ? JSON.parse(readFileSync(META, 'utf8')) : (IN_REPO ? {} : await buildMeta());
   const queue = existsSync(join(MEDIA, 'queue.json')) ? JSON.parse(readFileSync(join(MEDIA, 'queue.json'), 'utf8')) : [];
 
+  const EXP = join(MEDIA, 'runner', 'experiments.json');
+  let experiments = {}; try { experiments = JSON.parse(readFileSync(EXP, 'utf8')); } catch {}
   const errs = [];
   const ig = await instagram().catch(e => { errs.push('אינסטגרם: ' + e.message); return null; });
   const tt = await tiktok().catch(e => { errs.push('טיקטוק: ' + e.message); return null; });
@@ -230,7 +239,7 @@ async function collect(force) {
   for (let i = 0; i < 4; i++) {
     let prev = null;
     if (existsSync(OUT)) { prev = await readStats(pass); if (!prev) console.log('⚠ לא הצלחתי לפענח את הקובץ הקודם — מתחילים היסטוריה חדשה'); }
-    const { data, added } = build(prev, { ig, tt, errs: [...errs] }, meta, queue);
+    const { data, added } = build(prev, { ig, tt, errs: [...errs] }, meta, queue, Date.now(), { experiments });
     mkdirSync(dirname(OUT), { recursive: true });
     writeFileSync(OUT, await encrypt(data, pass));
     writeFileSync(STAMP, JSON.stringify({ t: data.updated }) + '\n');
