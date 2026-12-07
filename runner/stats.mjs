@@ -241,7 +241,7 @@ export function build(prev, { ig, tt, errs = [] }, meta, queue, now = Date.now()
   // הניתוח: עמוד עברי בלבד בשלב זה, אינסטגרם וטיקטוק בנפרד
   // המאפיינים נשמרים פעם אחת (data.feats) ולא משוכפלים בתוך כל שורת ריל — הקובץ נדחף כל 3 שעות
   // כל תובנה נושאת את ההיסטוריה שלה (מתי נראתה לראשונה, התחזקה/נחלשה/התהפכה) — ממוזגת מול הריצה הקודמת
-  const run = pf => { const a = analyze(data, feats, { lang: 'he', platform: pf, now });
+  const run = pf => { const a = analyze(data, feats, { lang: 'he', platform: pf, now, since: Date.parse(extras.experiments?._config?.he?.since || '') || null });
     const insights = mergeInsights(prev.intel?.he?.[pf]?.insights || [], a.insights, day).map(i => ({ ...i, history: (i.history || []).slice(-12) }));
     const experiments = pf === 'ig' ? (extras.experiments?.he || []).map(e => ({ ...e, state: e.status === 'open' ? evaluate(e, a.reels, day) : e.result })) : undefined;
     return { ...a, insights, experiments, reels: a.reels.map(({ f, ...r }) => r) }; };

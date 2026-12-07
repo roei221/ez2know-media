@@ -183,7 +183,8 @@ function syncRunner() {
   copyFileSync(join(ROOT, 'tools', 'stats.mjs'), join(rd, 'stats.mjs'));           // עמוד הניהול
   mkdirSync(join(rd, 'vi'), { recursive: true });                                  // מנוע הלמידה — stats.mjs מייבא אותם
   for (const f of ['checkpoints', 'score', 'patterns', 'analyze', 'experiments', 'diagnose']) copyFileSync(join(ROOT, 'tools', 'vi', f + '.mjs'), join(rd, 'vi', f + '.mjs'));
-  { const ex = {}; for (const l of ['he', 'en']) { const f = join(ROOT, 'content', 'intel', l, 'experiments.json'); if (existsSync(f)) ex[l] = JSON.parse(readFileSync(f, 'utf8')); }
+  { const ex = {}; for (const l of ['he', 'en']) { const f = join(ROOT, 'content', 'intel', l, 'experiments.json'); if (existsSync(f)) ex[l] = JSON.parse(readFileSync(f, 'utf8'));
+      const c = join(ROOT, 'content', 'intel', l, 'config.json'); if (existsSync(c)) (ex._config ||= {})[l] = JSON.parse(readFileSync(c, 'utf8')); }   // הגדרות הניתוח (since)
     writeFileSync(join(rd, 'experiments.json'), JSON.stringify(ex) + '\n'); }                       // הניסויים — כדי שעמוד הניהול יראה אותם
   try { execFileSync(process.execPath, [join(ROOT, 'tools', 'stats.mjs'), 'meta'], { stdio: 'ignore' }); } catch {}
   copyFileSync(CONF, join(rd, 'publish-config.json'));

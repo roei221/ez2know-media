@@ -50,10 +50,11 @@ export function when(ts) {
 /**
  * data: { posts, checks }  ·  features: { slug → features }  ·  opts: { lang, platform, now }
  */
-export function analyze(data, features = {}, { lang = 'he', platform = 'ig', now = Date.now() } = {}) {
+export function analyze(data, features = {}, { lang = 'he', platform = 'ig', now = Date.now(), since = null } = {}) {
+  // since: מנתחים רק רילים שפורסמו מהתאריך הזה והלאה (דרישת רועי, 7.12.2026: רק מעידן התלת-ממד). גם קו הבסיס נבנה רק מהם.
   const isLang = slug => (String(slug).startsWith('en-') ? 'en' : 'he') === lang;
   // חשבון אחד = פלטפורמה אחת + שפה אחת. פוסט בלי slug שייך לחשבון הזה (נאסף ממנו) אבל אין לו מאפיינים.
-  const reels = (data.posts || []).filter(p => p.p === platform && p.kind === 'reel' && (!p.slug || isLang(p.slug)));
+  const reels = (data.posts || []).filter(p => p.p === platform && p.kind === 'reel' && (!p.slug || isLang(p.slug)) && (!since || p.ts >= since));
   const seen = new Set(), uniq = reels.filter(p => !seen.has(postKey(p)) && seen.add(postKey(p)));   // כפילויות מה-API
   const lens = Object.fromEntries(uniq.filter(p => p.slug && features[p.slug]?.len).map(p => [postKey(p), features[p.slug].len]));
   const scores = scorePosts(uniq, { checks: data.checks || {}, now, lens });
@@ -100,7 +101,7 @@ export function analyze(data, features = {}, { lang = 'he', platform = 'ig', now
       unmatched: uniq.filter(p => !p.slug).length, provisional: table.filter(r => r.provisional).length,
       medianViews: median(scored.map(r => r.views)),
       hits: scored.filter(r => r.tier === 'hit').length, weak: scored.filter(r => r.tier === 'weak').length,
-      tests, expectedFalse, funnel: funnelSummary(table),
+      tests, expectedFalse, funnel: funnelSummary(table), since,
     },
     reels: table, insights,
   };
