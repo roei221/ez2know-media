@@ -6,7 +6,7 @@
  * אוסף מאינסטגרם ומטיקטוק: עוקבים, וכל פוסט עם צפיות/לייקים/תגובות/שיתופים, מצמיד לכל פוסט
  * את ה-slug שלו בפרויקט (עמוד תוכן, סוג, פורמט, הוק, אורך) ושומר היסטוריית עוקבים יומית.
  *
- * הפלט: docs/data/stats.enc בריפו המדיה — מוצפן (AES-GCM, מפתח מ-DASH_KEY), כי הריפו
+ * הפלט: stats.enc בענף data של ריפו המדיה (commit יחיד שנדרס) — מוצפן (AES-GCM, מפתח מ-DASH_KEY), כי הריפו
  * והאתר ציבוריים. העמוד docs/dash/ מפענח בדפדפן עם המפתח שבקישור (#k=…, לא נשלח לשרת).
  *
  * רץ בענן בתוך לולאת הפרסום (publish.yml), לכל היותר פעם ב-3 שעות.
@@ -32,7 +32,7 @@ const IN_REPO = basename(HERE) === 'runner';
 const ROOT = resolve(HERE, '..');
 const MEDIA = IN_REPO ? ROOT : join(ROOT, '.ig-media');
 const OUT = join(MEDIA, 'docs', 'data', 'stats.enc');
-const STAMP = join(MEDIA, 'docs', 'data', 'updated.json');
+const BRANCH = 'data';                                   // הנתונים חיים בענף נפרד עם commit יחיד שנדרס (7.12.2026)
 const META = join(MEDIA, 'runner', 'meta.json');
 const EVERY_H = 3;
 
@@ -42,7 +42,7 @@ if (!IN_REPO && existsSync(join(ROOT, '.env')))
   }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const git = (...a) => execFileSync('git', a, { cwd: MEDIA, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+const git = (...a) => execFileSync('git', a, { cwd: MEDIA, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 256 * 1024 * 1024 }).trim();
 const norm = s => (s || '').replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}]+/gu, '').slice(0, 28);
 
 // ── הצפנה (תואם ל-WebCrypto בדפדפן) ─────────────────────────────────────
@@ -63,14 +63,45 @@ export async function decrypt(txt, pass) {
   return JSON.parse(new TextDecoder().decode(pt));
 }
 
-/** קורא את הקובץ המוצפן. אם נכנסו אליו סימני התנגשות של git — לוקח את הגרסה התקינה העדכנית ביותר. */
-export async function readStats(pass = process.env.DASH_KEY, file = OUT) {
-  if (!existsSync(file)) return null;
-  const txt = readFileSync(file, 'utf8');
+/** מפענח; אם נכנסו לקובץ סימני התנגשות של git — לוקח את הגרסה התקינה העדכנית ביותר. */
+async function parseEnc(txt, pass) {
   try { return await decrypt(txt, pass); } catch {}
   let best = null;
   for (const l of txt.split(/\r?\n/).filter(l => l.startsWith('{'))) try { const d = await decrypt(l, pass); if (!best || d.updated > best.updated) best = d; } catch {}
   return best;
+}
+
+/**
+ * קובץ הנתונים נדחף כל 3 שעות והוא מוצפן, כך ש-git לא יכול לדחוס אותו: על main הוא ניפח את הריפו ב-~6MB ביום.
+ * לכן הוא חי בענף data, שמחזיק תמיד commit יחיד בלי הורה ונדרס בכל עדכון. עמוד הניהול קורא אותו מ-raw.githubusercontent.
+ * remote() מחזיר { sha, enc, t }: sha=null כשהענף עוד לא קיים. כשל רשת נזרק החוצה — לא דוחפים על עיוור.
+ */
+function remote({ offlineOk = false } = {}) {
+  const ref = `refs/remotes/origin/${BRANCH}`;
+  try {
+    if (!git('ls-remote', 'origin', `refs/heads/${BRANCH}`)) return { sha: null, enc: null, t: 0 };
+    git('fetch', '-q', '--depth', '1', 'origin', `+refs/heads/${BRANCH}:${ref}`);
+  } catch (e) { if (!offlineOk) throw e; }
+  let sha; try { sha = git('rev-parse', '--verify', '-q', ref); } catch { return { sha: null, enc: null, t: 0 }; }
+  let enc = null, t = 0;
+  try { enc = git('show', `${sha}:stats.enc`); } catch {}
+  try { t = JSON.parse(git('show', `${sha}:updated.json`)).t || 0; } catch {}
+  return { sha, enc, t };
+}
+/** commit יחיד בלי הורה, נדחף עם lease: אם מישהו עדכן בינתיים הדחיפה נכשלת, ואנחנו ממזגים מחדש. לא נוגע בעץ העבודה. */
+function publish(enc, t, lease) {
+  const blob = txt => execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd: MEDIA, input: txt, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }).trim();
+  const tree = execFileSync('git', ['mktree'], { cwd: MEDIA, encoding: 'utf8', input: `100644 blob ${blob(enc)}\tstats.enc\n100644 blob ${blob(JSON.stringify({ t }) + '\n')}\tupdated.json\n` }).trim();
+  const who = { GIT_AUTHOR_NAME: 'ez2know-stats', GIT_AUTHOR_EMAIL: 'stats@users.noreply.github.com', GIT_COMMITTER_NAME: 'ez2know-stats', GIT_COMMITTER_EMAIL: 'stats@users.noreply.github.com' };
+  const commit = execFileSync('git', ['commit-tree', tree, '-m', 'stats: update'], { cwd: MEDIA, encoding: 'utf8', env: { ...process.env, ...who } }).trim();
+  git('push', '-q', `--force-with-lease=refs/heads/${BRANCH}:${lease || ''}`, 'origin', `${commit}:refs/heads/${BRANCH}`);
+}
+
+/** קורא את הנתונים: מקובץ שניתן במפורש, אחרת מענף data (ובלי רשת — מהעותק האחרון שנמשך), ואחרון: הקובץ הישן שעל main. */
+export async function readStats(pass = process.env.DASH_KEY, file = null) {
+  if (!file) { const r = remote({ offlineOk: true }); if (r.enc) return parseEnc(r.enc, pass); file = OUT; }
+  if (!existsSync(file)) return null;
+  return parseEnc(readFileSync(file, 'utf8'), pass);
 }
 
 // ── מטא-דאטה מהפרויקט (מקומית בלבד) ──────────────────────────────────────
@@ -223,8 +254,9 @@ export function build(prev, { ig, tt, errs = [] }, meta, queue, now = Date.now()
 async function collect(force) {
   const pass = process.env.DASH_KEY;
   if (!pass) { console.log('אין DASH_KEY — לא אוסף'); return; }
-  try { git('pull', '--rebase', '--autostash', '-q'); } catch {}          // לפני שקוראים: שהקובץ הקודם יהיה העדכני
-  if (!force && existsSync(STAMP)) try { if (Date.now() - JSON.parse(readFileSync(STAMP, 'utf8')).t < EVERY_H * 36e5) return; } catch {}
+  try { git('pull', '--rebase', '--autostash', '-q'); } catch {}          // meta.json ו-queue.json עדכניים
+  let cur = remote();                                                     // כשל רשת כאן עוצר את האיסוף — עדיף מלדחוף על עיוור
+  if (!force && cur.t && Date.now() - cur.t < EVERY_H * 36e5) return;
   const meta = existsSync(META) ? JSON.parse(readFileSync(META, 'utf8')) : (IN_REPO ? {} : await buildMeta());
   const queue = existsSync(join(MEDIA, 'queue.json')) ? JSON.parse(readFileSync(join(MEDIA, 'queue.json'), 'utf8')) : [];
 
@@ -234,28 +266,19 @@ async function collect(force) {
   const ig = await instagram().catch(e => { errs.push('אינסטגרם: ' + e.message); return null; });
   const tt = await tiktok().catch(e => { errs.push('טיקטוק: ' + e.message); return null; });
 
-  // כותבים → commit → push. אם מישהו דחף בינתיים: מבטלים, מושכים, ממזגים מחדש מול הקובץ העדכני.
-  // כך המחשב והענן לא יכולים להשאיר סימני התנגשות בתוך הקובץ (קרה ב-6.12.2026).
+  // ממזגים מול הגרסה שבענף → דוחפים עם lease. אם מישהו עדכן בינתיים (המחשב מול הענן): מושכים וממזגים מחדש.
   for (let i = 0; i < 4; i++) {
     let prev = null;
-    if (existsSync(OUT)) { prev = await readStats(pass); if (!prev) console.log('⚠ לא הצלחתי לפענח את הקובץ הקודם — מתחילים היסטוריה חדשה'); }
+    if (cur.enc) { prev = await parseEnc(cur.enc, pass); if (!prev) console.log('⚠ לא הצלחתי לפענח את הקובץ הקודם — מתחילים היסטוריה חדשה'); }
+    else if (!cur.sha && existsSync(OUT)) prev = await parseEnc(readFileSync(OUT, 'utf8'), pass);   // מעבר חד-פעמי מהקובץ שעל main
     const { data, added } = build(prev, { ig, tt, errs: [...errs] }, meta, queue, Date.now(), { experiments });
-    mkdirSync(dirname(OUT), { recursive: true });
-    writeFileSync(OUT, await encrypt(data, pass));
-    writeFileSync(STAMP, JSON.stringify({ t: data.updated }) + '\n');
     if (i === 0) {
       const it = data.intel?.he?.ig?.summary;
       console.log(`✓ נתונים: אינסטגרם ${ig ? ig.acct.followers + ' עוקבים, ' + ig.posts.length + ' פוסטים' + (ig.acct.insights ? '' : ' (בלי צפיות — חסרה הרשאת insights)') : '✗'} · טיקטוק ${tt ? tt.acct.followers + ' עוקבים, ' + tt.posts.length + ' סרטונים' : '✗'} · שויכו ${data.posts.filter(p => p.slug).length}/${data.posts.length} · מדידות חדשות ${added}${it ? ` · ניתוח: ${it.scored} רילים מדורגים, ${data.intel.he.ig.insights.length} תובנות` : ''}`);
       for (const e of data.errors) console.log('⚠', e);
     }
-    git('add', 'docs/data');
-    try { git('commit', '-q', '-m', 'stats: update'); } catch { return; }
-    try { git('push', '-q', 'origin', 'HEAD'); return; }
-    catch {
-      git('reset', '-q', '--soft', 'HEAD~1'); git('reset', '-q', 'HEAD', '--', 'docs/data'); git('checkout', '-q', '--', 'docs/data');
-      try { git('pull', '--rebase', '--autostash', '-q'); } catch {}
-      await sleep(3000);
-    }
+    try { publish(await encrypt(data, pass), data.updated, cur.sha); return; }
+    catch { await sleep(3000); try { cur = remote(); } catch {} }
   }
   console.log('⚠ לא הצלחתי לדחוף את הנתונים אחרי 4 ניסיונות');
 }
