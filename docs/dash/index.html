@@ -111,6 +111,47 @@ textarea{width:100%;background:var(--bg);color:var(--text-primary);border:1px so
 .ft{display:flex;flex-wrap:wrap;gap:6px}
 .ex{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px} .ex:last-child{border-bottom:0}
 @media (max-width:600px){.rk .row{grid-template-columns:20px 1fr 70px}.filters{position:static}.kpis{grid-template-columns:1fr 1fr}.kpi .v{font-size:24px}.card{padding:13px}.bars .row{grid-template-columns:minmax(70px,34%) 1fr auto}}
+/* ── עיצוב מחדש (7.12.2026): שתי לשוניות, כרטיסים נקיים, כל הפירוט מקופל ── */
+body{font-size:16px}
+.wrap{max-width:1040px;padding:22px 18px 72px}
+header{margin-bottom:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 20px;position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0}
+.tabs button{background:var(--surface-1);border:1px solid var(--line);color:var(--text-secondary);font:inherit;font-weight:700;font-size:15px;padding:12px 8px;border-radius:12px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#000;border-color:var(--accent)}
+.tabs button:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
+.sp{margin-bottom:14px}
+.card{padding:18px;border-radius:16px}
+.fold{background:var(--surface-1);border:1px solid var(--line);border-radius:16px;margin-bottom:14px}
+.fold>summary{list-style:none;cursor:pointer;padding:15px 18px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"‹";margin-inline-start:auto;color:var(--text-dim);font-size:22px;line-height:1;transition:transform .15s}
+.fold[open]>summary::after{transform:rotate(-90deg)}
+.fold>summary small{font-weight:400;color:var(--text-dim);font-size:13px}
+.fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:16px}
+.fold-b{padding:0 18px 18px}
+.fold-b .card{background:var(--surface-2);border-color:transparent}
+.fold-b th{background:var(--surface-2)}
+.fold .filters{position:static;border:0;padding:0;margin:0;background:none;gap:8px 10px}
+.fold-b .seg{background:var(--bg)}
+.lead{color:var(--text-secondary);font-size:14.5px;margin:0 2px 16px;line-height:1.7}
+.ic{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex:none}
+.ic.sm{width:20px;height:20px;font-size:11px;vertical-align:-4px}
+.ic.y{background:rgba(63,184,165,.16);color:var(--div-up)} .ic.n{background:rgba(224,112,138,.16);color:var(--div-down)}
+h3{margin:0 0 8px;font-size:13px;color:var(--accent);font-weight:700}
+.hero{border-color:var(--accent)}
+.fall{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.fall:first-of-type{border-top:0}
+.fall b{font-size:30px;font-weight:900;line-height:1;direction:rtl;white-space:nowrap} .fall b small{font-size:12.5px;font-weight:400;color:var(--text-secondary)}
+.fall span{font-size:15.5px;line-height:1.45}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-bottom:14px;align-items:start}
+.pb-item{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:start}
+.pb-item:first-of-type{border-top:0}
+.pb-item b{display:block;font-size:15.5px;font-weight:700;line-height:1.4}
+.pb-item small{color:var(--text-secondary);font-size:12.5px}
+.copybar{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.copybar b{display:block} .copybar small{color:var(--text-secondary);font-size:12.5px;line-height:1.5;display:block}
+.copybar .btn{flex:none;padding:11px 24px}
+@media (max-width:600px){.wrap{padding:14px 12px 60px}.tabs button{font-size:14px;padding:11px 6px}.card{padding:15px}.fold>summary{padding:14px 15px}.fold-b{padding:0 12px 14px}.fall{grid-template-columns:74px 1fr}.fall b{font-size:26px}h1{font-size:20px}}
 </style>
 </head>
 <body>
@@ -189,39 +230,32 @@ function render() {
   const upd = new Intl.DateTimeFormat('he-IL', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(D.updated);
   const igNoViews = D.ig && !D.ig.insights;
   const dropped = all.length - posts.length;
-  app.innerHTML = `<div class="wrap">
-  <header><div class="badge">EZ2K</div><div><h1>EZ2.know · ניהול העמודים</h1><div class="sub">עודכן ${upd} · מתעדכן לבד כל 3 שעות</div></div></header>
-  ${igNoViews ? `<div class="warn">אינסטגרם עוד לא מעביר צפיות, שמירות ושיתופים: לטוקן חסרה ההרשאה <b>instagram_manage_insights</b>. עד שתתווסף, מאינסטגרם רואים עוקבים, לייקים ותגובות.</div>` : ''}
-  ${(D.errors || []).map(e => `<div class="warn">⚠ ${esc(e)}</div>`).join('')}
-  <div class="filters">
-    ${seg('view', [['stats', 'נתונים'], ['intel', 'Content Intelligence']], 'תצוגה')}
+  const RANGE = { 7: '7 ימים', 30: '30 ימים', 90: '90 ימים', all: 'כל הזמן' }, KIND = { all: 'הכול', reel: 'רילים', carousel: 'קרוסלות' };
+  const filt = `<div class="filters">
+    ${seg('range', [['7', '7 ימים'], ['30', '30 ימים'], ['90', '90 ימים'], ['all', 'הכול']], 'טווח')}
     ${seg('pf', [['all', 'הכול'], ['ig', 'אינסטגרם'], ['tt', 'טיקטוק']], 'פלטפורמה')}
     ${seg('kind', [['all', 'הכול'], ['reel', 'רילים'], ['carousel', 'קרוסלות']], 'סוג')}
-    ${seg('range', [['7', '7 ימים'], ['30', '30 ימים'], ['90', '90 ימים'], ['all', 'הכול']], 'טווח')}
-    ${seg('metric', [['views', 'צפיות'], ['likes', 'לייקים'], ['eng', 'מעורבות']], 'מדד')}
-  </div>
+    ${seg('metric', [['views', 'צפיות'], ['likes', 'לייקים'], ['eng', 'מעורבות']], 'מדד')}</div>`;
+  app.innerHTML = `<div class="wrap">${head()}
+  ${igNoViews ? `<div class="warn">אינסטגרם עוד לא מעביר צפיות, שמירות ושיתופים: לטוקן חסרה ההרשאה <b>instagram_manage_insights</b>. עד שתתווסף, מאינסטגרם רואים עוקבים, לייקים ותגובות.</div>` : ''}
+  ${fold('filt', 'סינון', filt, `${RANGE[S.range]} · ${S.pf === 'all' ? 'שתי הפלטפורמות' : PF[S.pf].name} · ${KIND[S.kind]} · ${M.name}`)}
   <div class="grid kpis">${kpis(all)}</div>
-  ${dropped ? `<p class="note">${dropped} פוסטים בטווח בלי נתון ${M.name} (${igNoViews && S.metric !== 'likes' ? 'בעיקר אינסטגרם — ראה למעלה' : 'עוד לא נאסף'}) לא נכללים בניתוח.</p>` : ''}
-  <div class="grid two">
-    <div class="card"><h2>עוקבים לאורך זמן</h2><p class="note">נקודה ליום. ההיסטוריה התחילה ב-${dfmt(Date.parse(D.history[0].d))}, והגרף מתמלא מיום ליום.</p>${followersChart()}</div>
-    <div class="card"><h2>${M.name} לכל פוסט</h2><p class="note">כל נקודה היא פוסט. רחף לפרטים, לחץ לפתיחה.</p>${scatter(posts)}</div>
-  </div>
-  <div class="grid three">
-    <div class="card"><h2>מה עובד — תובנות</h2><p class="note">על ${posts.length} פוסטים בטווח, לפי חציון ${M.name}.</p>${insights(posts)}</div>
-    <div class="card"><h2>לפי עמוד תוכן</h2><p class="note">חציון ${M.name} · מספר הפוסטים בסוגריים</p>${bars(posts, p => p.pillar)}</div>
-    <div class="card"><h2>לפי פורמט</h2><p class="note">חציון ${M.name}</p>${bars(posts, p => p.format)}</div>
-    <div class="card"><h2>לפי שעת פרסום</h2><p class="note">שעון ישראל · חציון ${M.name}</p>${bars(posts, p => { const h = hourOf(p.ts); const b = Math.floor(h / 3) * 3; return `${String(b).padStart(2, '0')}:00–${String(b + 3).padStart(2, '0')}:00`; }, true)}</div>
-    <div class="card"><h2>לפי אורך ריל</h2><p class="note">שניות · חציון ${M.name}</p>${bars(posts.filter(p => p.kind === 'reel' && p.len), p => p.len < 25 ? '1 · עד 25' : p.len < 30 ? '2 · 25–30' : p.len < 35 ? '3 · 30–35' : p.len <= 40 ? '4 · 35–40' : '5 · מעל 40', true)}</div>
-    <div class="card"><h2>לפי יום בשבוע</h2><p class="note">חציון ${M.name}</p>${bars(posts, p => ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'][new Date(new Date(p.ts).toLocaleString('en-US', { timeZone: TZ })).getDay()], 'week')}</div>
-  </div>
-  <div class="card" style="margin-bottom:14px"><h2>הפוסטים המובילים</h2><p class="note">10 הראשונים לפי ${M.name} בטווח</p>${top(posts)}</div>
-  <div class="card"><h2>כל הפוסטים</h2><p class="note">לחיצה על כותרת עמודה ממיינת.</p><div class="tablebox">${table(all)}</div></div>
+  ${dropped ? `<p class="note">${dropped} פוסטים בטווח בלי נתון ${M.name} (${igNoViews && S.metric !== 'likes' ? 'בעיקר אינסטגרם — ראה למעלה' : 'עוד לא נאסף'}) לא נכללים.</p>` : ''}
+  <div class="card sp"><h2>עוקבים לאורך זמן</h2><p class="note">נקודה ליום, מאז ${dfmt(Date.parse(D.history[0].d))}.</p>${followersChart()}</div>
+  <div class="card sp"><h2>הפוסטים המובילים</h2><p class="note">10 הראשונים לפי ${M.name}, ${RANGE[S.range]}</p>${top(posts)}</div>
+  ${fold('charts', 'גרפים נוספים', `
+    <div class="card sp"><h2>${M.name} לכל פוסט</h2><p class="note">כל נקודה היא פוסט. רחף לפרטים, לחץ לפתיחה.</p>${scatter(posts)}</div>
+    <div class="grid three">
+      <div class="card"><h2>מה עובד</h2><p class="note">על ${posts.length} פוסטים, לפי חציון ${M.name}.</p>${insights(posts)}</div>
+      <div class="card"><h2>לפי עמוד תוכן</h2><p class="note">חציון ${M.name} · מספר הפוסטים בסוגריים</p>${bars(posts, p => p.pillar)}</div>
+      <div class="card"><h2>לפי פורמט</h2><p class="note">חציון ${M.name}</p>${bars(posts, p => p.format)}</div>
+      <div class="card"><h2>לפי שעת פרסום</h2><p class="note">שעון ישראל · חציון ${M.name}</p>${bars(posts, p => { const h = hourOf(p.ts); const b = Math.floor(h / 3) * 3; return `${String(b).padStart(2, '0')}:00–${String(b + 3).padStart(2, '0')}:00`; }, true)}</div>
+      <div class="card"><h2>לפי אורך ריל</h2><p class="note">שניות · חציון ${M.name}</p>${bars(posts.filter(p => p.kind === 'reel' && p.len), p => p.len < 25 ? '1 · עד 25' : p.len < 30 ? '2 · 25–30' : p.len < 35 ? '3 · 30–35' : p.len <= 40 ? '4 · 35–40' : '5 · מעל 40', true)}</div>
+      <div class="card"><h2>לפי יום בשבוע</h2><p class="note">חציון ${M.name}</p>${bars(posts, p => ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'][new Date(new Date(p.ts).toLocaleString('en-US', { timeZone: TZ })).getDay()], 'week')}</div>
+    </div>`, 'לפי שעה, יום, אורך, פורמט ועמוד תוכן')}
+  ${fold('posts', 'כל הפוסטים', `<p class="note">לחיצה על כותרת עמודה ממיינת.</p><div class="tablebox">${table(all)}</div>`, `${all.length} פוסטים`)}
   </div>`;
-  app.querySelectorAll('.seg button').forEach(b => b.onclick = () => { S[b.dataset.k] = b.dataset.v; render(); });
-  app.querySelectorAll('[data-tip]').forEach(el => {
-    el.addEventListener('mousemove', e => { tip.innerHTML = el.dataset.tip; tip.style.display = 'block'; const r = tip.getBoundingClientRect(); tip.style.left = Math.min(innerWidth - r.width - 8, e.clientX + 14) + 'px'; tip.style.top = Math.min(innerHeight - r.height - 8, e.clientY + 14) + 'px'; });
-    el.addEventListener('mouseleave', () => tip.style.display = 'none');
-  });
+  wire();
   app.querySelectorAll('th[data-sort]').forEach(th => th.onclick = () => { S.sort = th.dataset.sort; render(); });
 }
 
@@ -359,27 +393,6 @@ const STAGE_PILL = { hook: 'פתיח', hold: 'החזקה', share: 'שיתוף' }
 const STEP_TXT = { distribution: 'הפצה — כל אותם ימים היו חלשים', hook: 'פתיח — דילגו בשניות הראשונות', hold: 'החזקה — עזבו באמצע', share: 'שיתוף — צפו ולא שלחו', none: 'לא נראה בנתונים' };
 const DX_ICON = { worse: '❌', better: '✅', same: '➖', skipped: '·', unknown: '?' };
 /** "מה לעשות בריל הבא" — המסקנות בשפה פשוטה, מקובצות לפי שלבי הייצור. eff = פונקציה שמנסחת את גודל האפקט. */
-function playbookText(ins, funnel, eff, date) {
-  const SEC = [['נושא וסיפור', ['subject', 'story', 'emotion', 'pillar', 'door']],
-    ['הפתיח — מה רואים בשנייה הראשונה', ['hookVisual', 'hookMotionBucket', 'hookCamera', 'hookWorld']],
-    ['קצב ואורך', ['lenBucket', 'sceneBucket', 'cutBucket', 'paceBucket', 'maxSceneBucket', 'numBucket']],
-    ['אנימציה ותנועה', ['motionBucket', 'deadBucket', 'cutsBucket', 'format']],
-    ['סאונד וסיום', ['sfxBucket', 'endType']]];
-  const CF = { high: 'ביטחון גבוה', medium: 'ביטחון בינוני' }, rk = { high: 2, medium: 1 }, best = {};
-  for (const i of ins) { if (i.status === 'gone' || !rk[i.confidence] || i.dim === 'hour' || i.dim === 'weekday' || ['hookType', 'hookTraits', 'hookLenBucket', 'hookSecBucket', 'hookCheckBucket'].includes(i.dim)) continue;
-    const k = i.dim + '=' + i.value; if (!best[k] || rk[i.confidence] > rk[best[k].confidence]) best[k] = i; }
-  const all = Object.values(best), L = ['מסקנות מנתוני העמוד EZ2.know' + (date ? ' (עודכן ' + date + ')' : '') + ' — להשתמש בהן בריל הבא:'];
-  const w = funnel && funnel.weak;
-  if (w && w.n) { const NAME = { hook: 'בפתיח (מדלגים בשניות הראשונות)', share: 'בשיתוף (צופים עד הסוף ולא שולחים לחבר)', hold: 'באמצע (עוזבים לפני הסוף)', distribution: 'בגלל ימים חלשים, לא בגלל התוכן' };
-    const top = Object.keys(NAME).filter(k => w[k]).sort((a, b) => w[b] - w[a]).slice(0, 2);
-    if (top.length) L.push('', 'איפה רילים חלשים נופלים: ' + top.map(k => NAME[k] + ' — ' + w[k] + ' מתוך ' + w.n).join(' · ') + '. שם להשקיע.'); }
-  for (const [title, dims] of SEC) { const xs = all.filter(i => dims.includes(i.dim)).sort((a, b) => (a.direction === 'up' ? 0 : 1) - (b.direction === 'up' ? 0 : 1) || rk[b.confidence] - rk[a.confidence]);
-    if (!xs.length) continue; L.push('', title + ':');
-    for (const i of xs) L.push((i.direction === 'up' ? '✅ לעשות — ' : '❌ להימנע — ') + i.label + ': ' + i.value + ' (' + eff(i) + ' · ' + i.n + ' רילים · ' + CF[i.confidence] + ')'); }
-  L.push('', 'מילות ההוק: הנתונים לא נוגעים בהן. ההוק נבחר כמו תמיד — הכי מוגזם, לפי כללים 13 ו-15, ובאישור רועי בלבד.');
-  L.push('', 'איך להשתמש: אלה מתאמים ממדגם קטן, לא חוקים. כללי CLAUDE.md, אימות עובדתי והוק שרועי אישר גוברים. בערך ריל אחד מכל ארבעה מנסה משהו שעוד לא נבדק.');
-  return L.join('\n');
-}
 function funnelCard(fu) {
   if (!fu?.weak?.n) return '';
   const bars = (c, cls) => ['distribution', 'hook', 'hold', 'share', 'none'].filter(k => c[k]).map(k => `<div class="row" style="grid-template-columns:minmax(120px,54%) 1fr auto"><div class="lab" style="white-space:normal">${STEP_TXT[k]}</div><div class="track"><div class="fill ${cls}" style="right:0;width:${Math.round(c[k] / c.n * 100)}%"></div></div><div class="val">${c[k]} מתוך ${c.n}</div></div>`).join('');
@@ -389,73 +402,117 @@ const liftTxt = l => l >= 1 ? `פי ${l}` : `פי ${l} (${Math.round((1 - l) * 1
 const hookOf = r => (r.slug && (D.feats?.[r.slug]?.hook || D.meta?.[r.slug]?.hook)) || 'ריל ישן שלא שויך לקובץ מקור';
 const confPill = c => `<span class="pill c-${c}">ביטחון ${CONF[c]}</span>`;
 
-function renderIntel() {
+// ── מעטפת משותפת: כותרת, שתי לשוניות, קיפולים ─────────────────────────────
+function head() {
   const upd = new Intl.DateTimeFormat('he-IL', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(D.updated);
-  const A = S.acct === 'he' ? D.intel?.he?.[S.ipf] : null;
-  let body;
-  if (S.acct !== 'he') body = `<div class="card empty">העמוד האנגלי (G2.Know) עוד לא מחובר לאיסוף הנתונים, ולכן אין מה להציג.<br>נתוני העמוד העברי לא מוצגים כאן במקומו — שני החשבונות מנותחים בנפרד.</div>`;
-  else if (!A) body = `<div class="card empty">הניתוח עוד לא נאסף. הוא יופיע אחרי האיסוף הבא (כל 3 שעות).</div>`;
-  else body = intelBody(A);
-  app.innerHTML = `<div class="wrap">
-  <header><div class="badge">EZ2K</div><div><h1>Content Intelligence · מה עובד בעמוד</h1><div class="sub">עודכן ${upd} · מתעדכן לבד כל 3 שעות</div></div></header>
-  ${(D.errors || []).map(e => `<div class="warn">⚠ ${esc(e)}</div>`).join('')}
-  <div class="filters">
-    ${seg('view', [['stats', 'נתונים'], ['intel', 'Content Intelligence']], 'תצוגה')}
-    ${seg('acct', [['he', 'EZ2.know · עברית'], ['en', 'G2.Know · אנגלית']], 'חשבון')}
-    ${seg('ipf', [['ig', 'אינסטגרם'], ['tt', 'טיקטוק']], 'פלטפורמה')}
-  </div>${body}</div>`;
-  app.querySelectorAll('.seg button').forEach(b => b.onclick = () => { S[b.dataset.k] = b.dataset.v; if (b.dataset.k !== 'low') S.reel = null; render(); });
+  const tab = (v, t) => `<button data-k="view" data-v="${v}" aria-pressed="${S.view === v}">${t}</button>`;
+  return `<header><div class="badge">EZ2K</div><div><h1>EZ2.know</h1><div class="sub">עודכן ${upd}</div></div></header>
+  <nav class="tabs">${tab('stats', 'המספרים')}${tab('intel', 'מה לעשות בריל הבא')}</nav>
+  ${(D.errors || []).map(e => `<div class="warn">⚠ ${esc(e)}</div>`).join('')}`;
+}
+function fold(key, title, body, hint = '') {
+  return `<details class="fold" data-fold="${key}" ${(S.folds ||= {})[key] ? 'open' : ''}><summary><span>${title}</span>${hint ? `<small>${hint}</small>` : ''}</summary><div class="fold-b">${body}</div></details>`;
+}
+function wire() {
+  app.querySelectorAll('.seg button, .tabs button').forEach(b => b.onclick = () => { S[b.dataset.k] = b.dataset.v; if (b.dataset.k !== 'low') S.reel = null; render(); if (b.dataset.k === 'view') scrollTo(0, 0); });
+  app.querySelectorAll('details[data-fold]').forEach(d => d.ontoggle = () => { (S.folds ||= {})[d.dataset.fold] = d.open; });
   app.querySelectorAll('[data-tip]').forEach(el => {
     el.addEventListener('mousemove', e => { tip.innerHTML = el.dataset.tip; tip.style.display = 'block'; const r = tip.getBoundingClientRect(); tip.style.left = Math.min(innerWidth - r.width - 8, e.clientX + 14) + 'px'; tip.style.top = Math.min(innerHeight - r.height - 8, e.clientY + 14) + 'px'; });
     el.addEventListener('mouseleave', () => tip.style.display = 'none');
   });
-  app.querySelectorAll('[data-reel]').forEach(el => el.onclick = e => { e.preventDefault(); S.reel = el.dataset.reel; render(); $('#reel-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  const full = $('#full'); if (full) full.ontoggle = () => { S.full = full.open; };
-  const cp2 = $('#copy2'); if (cp2) cp2.onclick = async () => { try { await navigator.clipboard.writeText($('#pb').textContent); cp2.textContent = 'הועתק ✓'; } catch { cp2.textContent = 'סמן את הטקסט והעתק ידנית'; } };
+}
+
+// ── "מה לעשות בריל הבא": המסקנות ככרטיסים, בשפה פשוטה ──────────────────────
+const HOOK_WORDS = ['hookType', 'hookTraits', 'hookLenBucket', 'hookSecBucket', 'hookCheckBucket'];   // מחוץ להמלצות — דרישת רועי (7.12.2026)
+const PB_SEC = [['נושא וסיפור', ['subject', 'story', 'emotion', 'pillar', 'door']],
+  ['מה רואים בשנייה הראשונה', ['hookVisual', 'hookMotionBucket', 'hookCamera', 'hookWorld']],
+  ['אנימציה ותנועה', ['motionBucket', 'deadBucket', 'cutsBucket', 'format']],
+  ['קצב ואורך', ['lenBucket', 'sceneBucket', 'cutBucket', 'paceBucket', 'maxSceneBucket', 'numBucket']],
+  ['סאונד וסיום', ['sfxBucket', 'endType']]];
+const PLAIN_EXACT = {
+  'motionBucket=תנועה גבוהה (>7)': 'הרבה תנועה על המסך, לאורך כל הריל', 'motionBucket=תנועה בינונית (2.5–7)': 'תנועה בינונית על המסך',
+  'cutsBucket=מעט קפיצות חדות (<3.5 לדקה)': 'תנועה רציפה, כמעט בלי חיתוכים חדים', 'cutsBucket=הרבה קפיצות חדות (>7.5 לדקה)': 'הרבה חיתוכים חדים',
+  'sfxBucket=הרבה אפקטים (>0.9/שנ׳)': 'הרבה אפקטים קוליים', 'hookMotionBucket=פתיחה סוערת (>8)': 'הרבה תנועה כבר ב-3 השניות הראשונות',
+  'maxSceneBucket=הסצנה הארוכה מעל 8 שנ׳': 'סצנה שנמשכת יותר מ-8 שניות', 'cutBucket=סצנה כל >5 שנ׳': 'סצנות שמתחלפות לאט (כל 5 שניות ומעלה)',
+  'deadBucket=אין רגעים מתים': 'אף רגע בלי תנועה',
+};
+const PLAIN_DIM = { story: v => `סיפור מסוג "${v}"`, subject: v => `נושא: ${v}`, emotion: v => `רגש: ${v}`, pillar: v => `עמוד תוכן: ${v}`, format: v => `פורמט ${v}`, hookVisual: v => `פריים ראשון: ${v}`, lenBucket: v => `אורך ${v}`, endType: v => `סיום ב${v}`, door: v => `דלת ${v}` };
+const plain = i => PLAIN_EXACT[i.dim + '=' + i.value] || (PLAIN_DIM[i.dim] ? PLAIN_DIM[i.dim](i.value) : i.value);
+const STAGE_WORD = { hook: ['פחות מדלגים בהתחלה', 'יותר מדלגים בהתחלה'], hold: ['צופים יותר עד הסוף', 'עוזבים מוקדם יותר'], share: ['משתפים יותר', 'משתפים פחות'] };
+const because = i => (i.stage ? STAGE_WORD[i.stage][i.direction === 'up' ? 0 : 1] : i.lift >= 1 ? `פי ${i.lift} צפיות` : `${Math.round((1 - i.lift) * 100)}% פחות צפיות`) + ` · ${i.n} רילים` + (i.confidence === 'high' ? ' · ממצא חזק' : '');
+function playbook(ins, funnel) {
+  const rk = { high: 2, medium: 1 }, best = {};
+  for (const i of ins) { if (i.status === 'gone' || !rk[i.confidence] || TIMING.includes(i.dim) || HOOK_WORDS.includes(i.dim)) continue;
+    const k = i.dim + '=' + i.value; if (!best[k] || rk[i.confidence] > rk[best[k].confidence]) best[k] = i; }
+  const all = Object.values(best), w = funnel?.weak;
+  const NAME = { hook: 'בפתיח — מדלגים בשניות הראשונות', share: 'בשיתוף — צופים עד הסוף ולא שולחים לחבר', hold: 'באמצע — עוזבים לפני הסוף', distribution: 'בגלל ימים חלשים, לא בגלל התוכן' };
+  const falls = w?.n ? Object.keys(NAME).filter(k => w[k]).sort((a, b) => w[b] - w[a]).slice(0, 2).map(k => ({ text: NAME[k], n: w[k], of: w.n })) : [];
+  const sections = PB_SEC.map(([title, dims]) => ({ title, items: all.filter(i => dims.includes(i.dim)).sort((a, b) => (a.direction === 'up' ? 0 : 1) - (b.direction === 'up' ? 0 : 1) || rk[b.confidence] - rk[a.confidence])
+    .map(i => ({ up: i.direction === 'up', text: plain(i), sub: because(i) })) })).filter(x => x.items.length);
+  return { falls, sections };
+}
+function playbookText(P, since) {
+  const L = ['מסקנות מנתוני העמוד EZ2.know (עודכן ' + dfmt(D.updated) + (since ? ', רילים מ-' + dfmt(since) + ' והלאה' : '') + ') — להשתמש בהן בריל הבא:'];
+  if (P.falls.length) L.push('', 'איפה רילים חלשים נופלים: ' + P.falls.map(f => `${f.text} (${f.n} מתוך ${f.of})`).join(' · ') + '. שם להשקיע.');
+  for (const s of P.sections) { L.push('', s.title + ':'); for (const i of s.items) L.push(`${i.up ? '✅ לעשות' : '❌ להימנע'} — ${i.text} (${i.sub})`); }
+  L.push('', 'מילות ההוק: הנתונים לא נוגעים בהן. ההוק נבחר כמו תמיד — הכי מוגזם, לפי כללים 13 ו-15, ובאישור רועי בלבד.',
+    '', 'איך להשתמש: אלה מתאמים ממדגם קטן, לא חוקים. כללי CLAUDE.md, אימות עובדתי והוק שרועי אישר גוברים. בערך ריל אחד מכל ארבעה מנסה משהו שעוד לא נבדק.');
+  return L.join('\n');
+}
+
+function renderIntel() {
+  const A = S.acct === 'he' ? D.intel?.he?.[S.ipf] : null;
+  const pick = `<div class="filters">${seg('acct', [['he', 'EZ2.know · עברית'], ['en', 'G2.Know · אנגלית']], 'חשבון')}${seg('ipf', [['ig', 'אינסטגרם'], ['tt', 'טיקטוק']], 'פלטפורמה')}</div>`;
+  let body;
+  if (S.acct !== 'he') body = `<div class="card empty">העמוד האנגלי (G2.Know) עוד לא מחובר לאיסוף הנתונים, ולכן אין מה להציג.<br>נתוני העמוד העברי לא מוצגים כאן במקומו — שני החשבונות מנותחים בנפרד.</div>`;
+  else if (!A) body = `<div class="card empty">הניתוח עוד לא נאסף. הוא יופיע אחרי האיסוף הבא (כל 3 שעות).</div>`;
+  else body = intelBody(A);
+  app.innerHTML = `<div class="wrap">${head()}${body}${fold('pick', 'חשבון ופלטפורמה', pick, S.acct === 'he' ? `EZ2.know · ${PF[S.ipf].name}` : 'G2.Know')}</div>`;
+  wire();
+  app.querySelectorAll('[data-reel]').forEach(el => el.onclick = e => { e.preventDefault(); S.reel = el.dataset.reel; (S.folds ||= {}).rank = true; render(); $('#reel-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const cp2 = $('#copy2'); if (cp2) cp2.onclick = async () => { try { await navigator.clipboard.writeText(cp2.dataset.text); cp2.textContent = 'הועתק ✓'; } catch { cp2.textContent = 'ההעתקה נכשלה — נסה שוב'; } };
   const gen = $('#gen'); if (gen) gen.onclick = () => { S.gen = true; render(); $('#req')?.focus(); };
   const cp = $('#copy'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText($('#req').value); cp.textContent = 'הועתק ✓'; } catch { $('#req').select(); cp.textContent = 'סמן והעתק ידנית'; } };
 }
 
 function intelBody(A) {
-  const HW = ['hookType', 'hookTraits', 'hookLenBucket', 'hookSecBucket', 'hookCheckBucket'];   // מילות ההוק מחוץ להמלצות — דרישת רועי (7.12.2026)
-  const s = A.summary, ins = (A.insights || []).filter(i => i.status !== 'gone' && !HW.includes(i.dim));
+  const s = A.summary, ins = (A.insights || []).filter(i => i.status !== 'gone' && !HOOK_WORDS.includes(i.dim));
   const scored = A.reels.filter(r => r.index != null && !r.provisional);
   const solid = ins.filter(i => i.confidence !== 'low');
   const tile = (k, v, d) => `<div class="card kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
   if (!scored.length) return `<div class="card empty">אין עדיין מספיק רילים עם נתוני צפיות ב${PF[S.ipf].name} כדי לדרג (${s.reels} רילים בחשבון). לא מוצג ניתוח עד שיהיו נתונים אמיתיים.</div>`;
+  const P = playbook(ins, s.funnel);
+  const item = i => `<div class="pb-item"><span class="ic ${i.up ? 'y' : 'n'}">${i.up ? '✓' : '✕'}</span><div><b>${esc(i.text)}</b><small>${esc(i.sub)}</small></div></div>`;
   return `
-  <div class="card" style="margin-bottom:14px;border-color:var(--accent)"><h2>מה לעשות בריל הבא</h2>
-    <p class="note">זה כל מה שצריך מהעמוד הזה: המסקנות מהנתונים, לפי שלבי הייצור. ✅ = הלך יחד עם רילים חזקים · ❌ = הלך יחד עם רילים חלשים. לוחצים "העתק" ומדביקים לקלוד. (קלוד גם קורא את זה לבד לפני כל ריל.)${s.since ? ` <b>מנותחים רק רילים מ-${dfmt(s.since)} והלאה — עידן התלת-ממד.</b>` : ''}</p>
-    <div id="pb" style="white-space:pre-wrap;line-height:1.75;font-size:14px">${esc(playbookText(ins, s.funnel, effTxt, new Intl.DateTimeFormat('he-IL', { timeZone: TZ, day: 'numeric', month: 'numeric', year: 'numeric' }).format(D.updated)))}</div>
-    <div style="margin-top:10px"><button class="btn" id="copy2">העתק לקלוד</button></div></div>
-  <details id="full" ${S.full ? 'open' : ''}><summary style="cursor:pointer;padding:10px 2px;font-weight:700">הפירוט המלא — דירוג הרילים, טבלאות וניסויים (לא חובה)</summary>
-  <div class="warn"><b>איך לקרוא את העמוד:</b> אלה <b>מתאמים, לא סיבות</b>. נבדקו ${s.tests} השוואות, ולכן כ-${s.expectedFalse} מהן צפויות לצאת "מובהקות" במקרה. רוב המאפיינים נגזרו <b>מהתסריט ומהוראות האנימציה</b>; נושא, סוג סיפור, רגש והפריים הראשון סווגו בידי המודל. "תנועה על המסך" נמדדה מהסרטון — היא מודדת <b>שינוי בפיקסלים, לא עניין</b>. רק ניסוי מבוקר מוכיח סיבה.</div>
-  <div class="grid kpis">
-    ${tile('רילים מדורגים', s.scored, `מתוך ${s.reels} · ${s.analyzed} עם מאפייני תוכן`)}
-    ${tile('הצלחות', s.hits, 'פי 2 ומעלה מהעמוד באותה תקופה')}
-    ${tile('חלשים', s.weak, 'חצי ומטה מהעמוד באותה תקופה')}
-    ${tile('חציון צפיות', nf(s.medianViews), 'רילים בני 7 ימים ומעלה')}
-    ${tile('תובנות', solid.length, `${ins.filter(i => i.confidence === 'high').length} בביטחון גבוה · ${ins.filter(i => i.confidence === 'medium').length} בינוני · ${ins.length - solid.length} רמזים`)}
-    ${tile('ממתינים לציון', s.provisional, 'צעירים מ-7 ימים או בלי מספיק שכנים')}
-  </div>
-  <div class="card" style="margin-bottom:14px"><h2>Generate Winning Content</h2>
-    <p class="note">מכין בקשה מבוססת-נתונים להדבקה ב-Claude Code: שם נכתבים הרעיונות, הפתיחים והתסריט, עם אימות עובדתי. שום דבר לא נבנה ולא מתפרסם בלי אישור שלך.</p>
-    ${S.gen ? `<textarea id="req" readonly rows="9">${esc(requestText(A))}</textarea><div style="margin-top:8px"><button class="btn" id="copy">העתק</button></div>` : `<button class="btn" id="gen">הכן בקשה</button>`}</div>
-  <div class="grid two">
-    <div class="card"><h2>הרילים החזקים</h2><p class="note">ציון 0–100 יחסית ל-20 הרילים שפורסמו סמוך. 50 = כמו העמוד. לחיצה פותחת פירוט.</p>${rank(scored.slice(0, 10), 1)}</div>
-    <div class="card"><h2>הרילים החלשים</h2><p class="note">אותו ציון, מהסוף.</p>${rank(scored.slice(-10).reverse(), scored.length, -1)}</div>
-  </div>
-  ${S.reel ? reelDetail(A, S.reel) : ''}
-  ${funnelCard(s.funnel)}
-  <div class="card" style="margin-bottom:14px"><h2>תובנות</h2>
-    <p class="note">כל שורה: כמה רילים מאחוריה, מה הסיכוי שזה מקרי (p), ומתי עודכנה. ${seg('low', [['0', 'בינוני ומעלה'], ['1', 'כולל רמזים חלשים']], 'להציג')}</p>
-    ${insightTable(ins)}</div>
-  <h2 style="margin:18px 0 4px">ספריית דפוסים — לפי מאפיין</h2>
-  <p class="note">כל פס: חציון הציון של הרילים עם המאפיין מול כל השאר. ימינה מהקו = מעל העמוד, שמאלה = מתחת. פס חיוור = ביטחון נמוך. מוצגים רק ערכים עם 5 רילים ומעלה.</p>
-  <div class="legend"><span><i class="dot" style="background:var(--div-up)"></i>מעל שאר הרילים</span><span><i class="dot" style="background:var(--div-down)"></i>מתחת</span></div>
-  <div class="grid three">${DIM_ORDER.map(d => dimCard(ins, d)).join('') || '<div class="card empty">אין עדיין מספיק רילים בכל קבוצה</div>'}</div>
-  <div class="card" style="margin-bottom:14px"><h2>ניסויים</h2><p class="note">ניסוי משנה דבר אחד בלבד ומשווה רילים באותו גיל (7 ימים+). זו הדרך היחידה להפוך מתאם לסיבה.</p>${experiments(A)}</div>
-  <div class="card"><h2>כל הרילים לפי ציון</h2><p class="note">לחיצה על שורה פותחת פירוט. "זמני" = ריל צעיר שהושווה לאחרים באותו גיל.</p><div class="tablebox">${reelTable(A.reels)}</div></div></details>`;
+  <p class="lead">מה הלך יחד עם רילים חזקים <span class="ic y sm">✓</span> ומה עם חלשים <span class="ic n sm">✕</span> — מתוך ${s.analyzed} רילים${s.since ? ` מ-${dfmt(s.since)} והלאה (תלת-ממד)` : ''}.</p>
+  ${P.falls.length ? `<div class="card hero sp"><h3>איפה רילים חלשים נופלים</h3>${P.falls.map(f => `<div class="fall"><b>${f.n}<small> מתוך ${f.of}</small></b><span>${esc(f.text)}</span></div>`).join('')}</div>` : ''}
+  <div class="pb">${P.sections.map(x => `<div class="card"><h3>${x.title}</h3>${x.items.map(item).join('')}</div>`).join('') || '<div class="card empty">אין כרגע מסקנה מבוססת מספיק. זה תקין כשיש מעט רילים.</div>'}</div>
+  <div class="card sp copybar"><div><b>להדביק לקלוד</b><small>קלוד קורא את המסקנות האלה לבד לפני כל ריל. הכפתור הוא למקרה שרוצים להדביק בשיחה אחרת. מילות ההוק לא מושפעות מהנתונים.</small></div><button class="btn" id="copy2" data-text="${esc(playbookText(P, s.since))}">העתק</button></div>
+  <p class="note" style="margin:0 2px 18px">אלה דפוסים, לא חוקים: הם אומרים מה הלך יחד עם הצלחה, לא מה גרם לה.</p>
+  ${fold('rank', 'דירוג הרילים', `<div class="grid two">
+      <div><h2>החזקים</h2>${rank(scored.slice(0, 10), 1)}</div>
+      <div><h2>החלשים</h2>${rank(scored.slice(-10).reverse(), scored.length, -1)}</div></div>
+    <p class="note">ציון 0–100 מול הרילים שפורסמו סמוך; 50 = כמו העמוד. לחיצה על ריל פותחת פירוט.</p>
+    ${S.reel ? reelDetail(A, S.reel) : ''}`, 'החזקים והחלשים, ופירוט לכל ריל')}
+  ${fold('more', 'כל הפירוט', `
+    <div class="warn"><b>איך לקרוא:</b> אלה <b>מתאמים, לא סיבות</b>. נבדקו ${s.tests} השוואות, ולכן כ-${s.expectedFalse} מהן צפויות לצאת "מובהקות" במקרה. רוב המאפיינים נגזרו מהתסריט; נושא, סוג סיפור, רגש והפריים הראשון סווגו בידי המודל. "תנועה על המסך" נמדדה מהסרטון — שינוי בפיקסלים, לא עניין.</div>
+    <div class="grid kpis">
+      ${tile('רילים מדורגים', s.scored, `מתוך ${s.reels} · ${s.analyzed} עם מאפייני תוכן`)}
+      ${tile('הצלחות', s.hits, 'פי 2 ומעלה מהעמוד')}
+      ${tile('חלשים', s.weak, 'חצי ומטה מהעמוד')}
+      ${tile('חציון צפיות', nf(s.medianViews), 'רילים בני 7 ימים ומעלה')}
+      ${tile('תובנות', solid.length, `${ins.filter(i => i.confidence === 'high').length} חזקות · ${ins.filter(i => i.confidence === 'medium').length} בינוניות`)}
+      ${tile('ממתינים לציון', s.provisional, 'צעירים מ-7 ימים')}
+    </div>
+    ${funnelCard(s.funnel)}
+    <div class="card sp"><h2>תובנות</h2><p class="note">כמה רילים מאחורי כל שורה, והסיכוי שזה מקרי (p). ${seg('low', [['0', 'בינוני ומעלה'], ['1', 'כולל רמזים חלשים']], 'להציג')}</p>${insightTable(ins)}</div>
+    <h2 style="margin:18px 0 4px">לפי מאפיין</h2>
+    <p class="note">ימינה מהקו = מעל שאר הרילים, שמאלה = מתחת. פס חיוור = ביטחון נמוך.</p>
+    <div class="grid three">${DIM_ORDER.filter(d => !HOOK_WORDS.includes(d)).map(d => dimCard(ins, d)).join('')}</div>
+    <div class="card sp"><h2>ניסויים</h2><p class="note">ניסוי משנה דבר אחד בלבד. זו הדרך היחידה להפוך מתאם לסיבה.</p>${experiments(A)}</div>
+    <div class="card sp"><h2>בקשת רעיונות לרילים</h2><p class="note">מכין בקשה מבוססת-נתונים להדבקה ב-Claude Code. שום דבר לא נבנה ולא מתפרסם בלי אישור שלך.</p>
+      ${S.gen ? `<textarea id="req" readonly rows="9">${esc(requestText(A))}</textarea><div style="margin-top:8px"><button class="btn" id="copy">העתק</button></div>` : `<button class="btn" id="gen">הכן בקשה</button>`}</div>
+    <div class="card"><h2>כל הרילים לפי ציון</h2><div class="tablebox">${reelTable(A.reels)}</div></div>`, 'טבלאות, ניסויים וכל הרילים — לא חובה')}`;
 }
 
 function rank(list, start, step = 1) {
