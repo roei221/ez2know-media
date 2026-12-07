@@ -181,6 +181,8 @@ function syncRunner() {
   copyFileSync(join(ROOT, 'tools', 'telegram.mjs'), join(rd, 'telegram.mjs'));
   copyFileSync(join(ROOT, 'tools', 'tiktok.mjs'), join(rd, 'tiktok.mjs'));
   copyFileSync(join(ROOT, 'tools', 'stats.mjs'), join(rd, 'stats.mjs'));           // עמוד הניהול
+  mkdirSync(join(rd, 'vi'), { recursive: true });                                  // מנוע הלמידה — stats.mjs מייבא אותם
+  for (const f of ['checkpoints', 'score', 'patterns', 'analyze']) copyFileSync(join(ROOT, 'tools', 'vi', f + '.mjs'), join(rd, 'vi', f + '.mjs'));
   try { execFileSync(process.execPath, [join(ROOT, 'tools', 'stats.mjs'), 'meta'], { stdio: 'ignore' }); } catch {}
   copyFileSync(CONF, join(rd, 'publish-config.json'));
   return push('runner: sync', ['runner']);

@@ -13,12 +13,17 @@
  *
  *   node tools/stats.mjs collect [--force]   אוסף ומעלה (מקומית: --force לדלג על ההשהיה)
  *   node tools/stats.mjs meta                כותב runner/meta.json מתוך content/ (רץ גם ב-sync-runner)
+ *
+ * Viral Intelligence (7.12.2026): באותה ריצה נשמרות נקודות מדידה בגילים קבועים (tools/vi/checkpoints.mjs)
+ * ומחושב הניתוח לעמוד הניהול (tools/vi/analyze.mjs) — data.checks ו-data.intel בתוך הקובץ המוצפן.
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { webcrypto as crypto } from 'node:crypto';
+import { recordChecks } from './vi/checkpoints.mjs';
+import { analyze } from './vi/analyze.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const IN_REPO = basename(HERE) === 'runner';
@@ -50,14 +55,26 @@ async function encrypt(obj, pass) {
   const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await keyFrom(pass, salt), new TextEncoder().encode(JSON.stringify(obj)));
   return JSON.stringify({ v: 1, salt: b64(salt), iv: b64(iv), ct: b64(new Uint8Array(ct)) });
 }
-async function decrypt(txt, pass) {
+export async function decrypt(txt, pass) {
   const e = JSON.parse(txt);
   const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(e.iv) }, await keyFrom(pass, unb64(e.salt)), unb64(e.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
 
+/** קורא את הקובץ המוצפן. אם נכנסו אליו סימני התנגשות של git — לוקח את הגרסה התקינה העדכנית ביותר. */
+export async function readStats(pass = process.env.DASH_KEY, file = OUT) {
+  if (!existsSync(file)) return null;
+  const txt = readFileSync(file, 'utf8');
+  try { return await decrypt(txt, pass); } catch {}
+  let best = null;
+  for (const l of txt.split(/\r?\n/).filter(l => l.startsWith('{'))) try { const d = await decrypt(l, pass); if (!best || d.updated > best.updated) best = d; } catch {}
+  return best;
+}
+
 // ── מטא-דאטה מהפרויקט (מקומית בלבד) ──────────────────────────────────────
-export function buildMeta() {
+export async function buildMeta() {
+  const { loadFeatures } = await import('./vi/features.mjs');
+  const feats = { ...loadFeatures(ROOT, 'he'), ...loadFeatures(ROOT, 'en') };
   const C = join(ROOT, 'content');
   const arch = Object.fromEntries((JSON.parse(readFileSync(join(C, 'archive.json'), 'utf8')).posts || []).map(p => [p.slug, p]));
   const meta = {};
@@ -70,7 +87,7 @@ export function buildMeta() {
     const a = arch[slug] || {};
     const fmt = j.engine === '3d' ? (/reel3D/.test(a.topic || '') ? '3D מלא' : '3D') : '2D';
     meta[slug] = { kind: 'reel', lang: slug.startsWith('en-') ? 'en' : 'he', pillar: a.pillar || j.pillar || '', date: a.date || '', format: fmt, len,
-      hook: strip((j.scenes?.[0]?.lines || []).join(' ')).slice(0, 140), caps: [norm(j.igCaption), norm(j.sheetCaption), norm(strip((j.scenes?.[0]?.lines || []).join(' ')))].filter(Boolean) };
+      hook: strip((j.scenes?.[0]?.lines || []).join(' ')).slice(0, 140), caps: [norm(j.igCaption), norm(j.sheetCaption), norm(strip((j.scenes?.[0]?.lines || []).join(' ')))].filter(Boolean), f: feats[slug] || null };
   }
   for (const f of readdirSync(join(C, 'posts')).filter(f => f.endsWith('.json'))) {
     let j; try { j = JSON.parse(readFileSync(join(C, 'posts', f), 'utf8')); } catch { continue; }
@@ -98,16 +115,23 @@ async function instagram() {
   let insights = true;
   for (const m of posts) {
     if (!insights) break;
-    const metric = m.media_product_type === 'REELS' ? 'views,reach,saved,shares,ig_reels_avg_watch_time' : 'views,reach,saved,shares';
-    try { const j = await get(`${m.id}/insights`, { metric }); m.ins = Object.fromEntries((j.data || []).map(x => [x.name, x.values?.[0]?.value ?? x.total_value?.value])); }
-    catch (e) { if (e.code === 10 || e.code === 190) insights = false; }   // אין הרשאת instagram_manage_insights
+    const basic = m.media_product_type === 'REELS' ? 'views,reach,saved,shares,ig_reels_avg_watch_time' : 'views,reach,saved,shares';
+    const full = m.media_product_type === 'REELS' ? basic + ',reposts,reels_skip_rate,ig_reels_video_view_total_time' : basic;
+    const ask = async metric => { const j = await get(`${m.id}/insights`, { metric }); m.ins = Object.fromEntries((j.data || []).map(x => [x.name, x.values?.[0]?.value ?? x.total_value?.value])); };
+    try { await ask(full); }
+    catch (e) {
+      if (e.code === 10 || e.code === 190) insights = false;               // אין הרשאת instagram_manage_insights
+      else if (full !== basic) try { await ask(basic); } catch {}          // מדד חדש שלא נתמך בפוסט הזה — חוזרים לבסיס
+    }
   }
   return {
     acct: { username: acct.username, followers: acct.followers_count, media: acct.media_count, insights },
     posts: posts.map(m => ({ p: 'ig', id: m.id, ts: Date.parse(m.timestamp), url: m.permalink, thumb: m.thumbnail_url || (m.media_type === 'IMAGE' || m.media_type === 'CAROUSEL_ALBUM' ? m.media_url : null),
       kind: m.media_product_type === 'REELS' || m.media_type === 'VIDEO' ? 'reel' : 'carousel', caption: (m.caption || '').slice(0, 300),
       likes: m.like_count ?? null, comments: m.comments_count ?? null, views: m.ins?.views ?? null, reach: m.ins?.reach ?? null, saves: m.ins?.saved ?? null, shares: m.ins?.shares ?? null,
-      watch: m.ins?.ig_reels_avg_watch_time != null ? Math.round(m.ins.ig_reels_avg_watch_time / 100) / 10 : null })),
+      watch: m.ins?.ig_reels_avg_watch_time != null ? Math.round(m.ins.ig_reels_avg_watch_time / 100) / 10 : null,
+      reposts: m.ins?.reposts ?? null, skip: m.ins?.reels_skip_rate ?? null,
+      viewTime: m.ins?.ig_reels_video_view_total_time != null ? Math.round(m.ins.ig_reels_video_view_total_time / 1000) : null })),
   };
 }
 
@@ -159,50 +183,78 @@ function match(posts, meta, queue) {
 }
 
 // ── איסוף ────────────────────────────────────────────────────────────────
-async function collect(force) {
-  const pass = process.env.DASH_KEY;
-  if (!pass) { console.log('אין DASH_KEY — לא אוסף'); return; }
-  if (!force && existsSync(STAMP) && Date.now() - JSON.parse(readFileSync(STAMP, 'utf8')).t < EVERY_H * 36e5) return;
-  const meta = existsSync(META) ? JSON.parse(readFileSync(META, 'utf8')) : (IN_REPO ? {} : buildMeta());
-  const queue = existsSync(join(MEDIA, 'queue.json')) ? JSON.parse(readFileSync(join(MEDIA, 'queue.json'), 'utf8')) : [];
-  let prev = { history: [] };
-  if (existsSync(OUT)) try { prev = await decrypt(readFileSync(OUT, 'utf8'), pass); } catch { console.log('⚠ לא הצלחתי לפענח את הקובץ הקודם — מתחילים היסטוריה חדשה'); }
-
-  const errs = [];
-  const ig = await instagram().catch(e => { errs.push('אינסטגרם: ' + e.message); return null; });
-  const tt = await tiktok().catch(e => { errs.push('טיקטוק: ' + e.message); return null; });
-  const posts = [...(ig?.posts || prev.posts?.filter(p => p.p === 'ig') || []), ...(tt?.posts || prev.posts?.filter(p => p.p === 'tt') || [])];
+/** ממזג איסוף טרי לתוך הקובץ הקודם. טהור (חוץ מהשעון שמועבר פנימה). */
+export function build(prev, { ig, tt, errs = [] }, meta, queue, now = Date.now()) {
+  prev ||= {};
+  const posts = [...(ig?.posts || prev.posts?.filter(p => p.p === 'ig') || []), ...(tt?.posts || prev.posts?.filter(p => p.p === 'tt') || [])].map(p => ({ ...p }));
   match(posts, meta, queue);
 
-  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(Date.now());
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(now);
   const history = (prev.history || []).filter(h => h.d !== day);
   history.push({ d: day, ig: ig?.acct.followers ?? prev.ig?.followers ?? null, tt: tt?.acct.followers ?? prev.tt?.followers ?? null,
     igPosts: ig?.acct.media ?? null, ttLikes: tt?.acct.likes ?? null });
   // סנאפשוט צפיות יומי לכל פוסט — מאפשר "כמה צפיות נוספו השבוע"
-  const snaps = prev.snaps || {};
-  for (const p of posts) if (p.views != null) { const k = `${p.p}:${p.id}`; (snaps[k] ||= {})[day] = p.views; }
+  const snaps = { ...(prev.snaps || {}) };
+  for (const p of posts) if (p.views != null) { const k = `${p.p}:${p.id}`; snaps[k] = { ...snaps[k], [day]: p.views }; }
+  // נקודות מדידה בגילים קבועים — רק מאיסוף טרי (לא מנתונים שנשארו מהריצה הקודמת)
+  const checks = JSON.parse(JSON.stringify(prev.checks || {}));
+  const fresh = posts.filter(p => (p.p === 'ig' && ig) || (p.p === 'tt' && tt));
+  const added = recordChecks(checks, fresh, now, { ig: ig?.acct.followers ?? null, tt: tt?.acct.followers ?? null });
 
   const slim = Object.fromEntries(Object.entries(meta).map(([k, m]) => [k, { kind: m.kind, lang: m.lang, pillar: m.pillar, date: m.date, format: m.format, len: m.len, hook: m.hook }]));
-  const data = { updated: Date.now(), ig: ig?.acct || prev.ig || null, tt: tt?.acct || prev.tt || null, errors: errs, history: history.slice(-800), snaps, posts, meta: slim };
+  const feats = Object.fromEntries(Object.entries(meta).filter(([, m]) => m.f).map(([k, m]) => [k, m.f]));
+  const data = { updated: now, ig: ig?.acct || prev.ig || null, tt: tt?.acct || prev.tt || null, errors: errs, history: history.slice(-800), snaps, checks, posts, meta: slim };
+  // הניתוח: עמוד עברי בלבד בשלב זה, אינסטגרם וטיקטוק בנפרד
+  // המאפיינים נשמרים פעם אחת (data.feats) ולא משוכפלים בתוך כל שורת ריל — הקובץ נדחף כל 3 שעות
+  const lean = a => ({ ...a, reels: a.reels.map(({ f, ...r }) => r) });
+  data.feats = feats;
+  try { data.intel = { he: { ig: lean(analyze(data, feats, { lang: 'he', platform: 'ig', now })), tt: lean(analyze(data, feats, { lang: 'he', platform: 'tt', now })) } }; }
+  catch (e) { data.intel = prev.intel || null; errs.push('ניתוח: ' + e.message); }
+  return { data, added };
+}
 
-  mkdirSync(dirname(OUT), { recursive: true });
-  writeFileSync(OUT, await encrypt(data, pass));
-  writeFileSync(STAMP, JSON.stringify({ t: Date.now() }) + '\n');
-  console.log(`✓ נתונים: אינסטגרם ${ig ? ig.acct.followers + ' עוקבים, ' + ig.posts.length + ' פוסטים' + (ig.acct.insights ? '' : ' (בלי צפיות — חסרה הרשאת insights)') : '✗'} · טיקטוק ${tt ? tt.acct.followers + ' עוקבים, ' + tt.posts.length + ' סרטונים' : '✗'} · שויכו ${posts.filter(p => p.slug).length}/${posts.length}`);
-  for (const e of errs) console.log('⚠', e);
+async function collect(force) {
+  const pass = process.env.DASH_KEY;
+  if (!pass) { console.log('אין DASH_KEY — לא אוסף'); return; }
+  try { git('pull', '--rebase', '--autostash', '-q'); } catch {}          // לפני שקוראים: שהקובץ הקודם יהיה העדכני
+  if (!force && existsSync(STAMP)) try { if (Date.now() - JSON.parse(readFileSync(STAMP, 'utf8')).t < EVERY_H * 36e5) return; } catch {}
+  const meta = existsSync(META) ? JSON.parse(readFileSync(META, 'utf8')) : (IN_REPO ? {} : await buildMeta());
+  const queue = existsSync(join(MEDIA, 'queue.json')) ? JSON.parse(readFileSync(join(MEDIA, 'queue.json'), 'utf8')) : [];
 
+  const errs = [];
+  const ig = await instagram().catch(e => { errs.push('אינסטגרם: ' + e.message); return null; });
+  const tt = await tiktok().catch(e => { errs.push('טיקטוק: ' + e.message); return null; });
+
+  // כותבים → commit → push. אם מישהו דחף בינתיים: מבטלים, מושכים, ממזגים מחדש מול הקובץ העדכני.
+  // כך המחשב והענן לא יכולים להשאיר סימני התנגשות בתוך הקובץ (קרה ב-6.12.2026).
   for (let i = 0; i < 4; i++) {
-    try { git('pull', '--rebase', '--autostash', '-q'); } catch {}
+    let prev = null;
+    if (existsSync(OUT)) { prev = await readStats(pass); if (!prev) console.log('⚠ לא הצלחתי לפענח את הקובץ הקודם — מתחילים היסטוריה חדשה'); }
+    const { data, added } = build(prev, { ig, tt, errs: [...errs] }, meta, queue);
+    mkdirSync(dirname(OUT), { recursive: true });
+    writeFileSync(OUT, await encrypt(data, pass));
+    writeFileSync(STAMP, JSON.stringify({ t: data.updated }) + '\n');
+    if (i === 0) {
+      const it = data.intel?.he?.ig?.summary;
+      console.log(`✓ נתונים: אינסטגרם ${ig ? ig.acct.followers + ' עוקבים, ' + ig.posts.length + ' פוסטים' + (ig.acct.insights ? '' : ' (בלי צפיות — חסרה הרשאת insights)') : '✗'} · טיקטוק ${tt ? tt.acct.followers + ' עוקבים, ' + tt.posts.length + ' סרטונים' : '✗'} · שויכו ${data.posts.filter(p => p.slug).length}/${data.posts.length} · מדידות חדשות ${added}${it ? ` · ניתוח: ${it.scored} רילים מדורגים, ${data.intel.he.ig.insights.length} תובנות` : ''}`);
+      for (const e of data.errors) console.log('⚠', e);
+    }
     git('add', 'docs/data');
     try { git('commit', '-q', '-m', 'stats: update'); } catch { return; }
-    try { git('push', '-q', 'origin', 'HEAD'); return; } catch { git('reset', '-q', '--soft', 'HEAD~1'); await sleep(3000); }
+    try { git('push', '-q', 'origin', 'HEAD'); return; }
+    catch {
+      git('reset', '-q', '--soft', 'HEAD~1'); git('reset', '-q', 'HEAD', '--', 'docs/data'); git('checkout', '-q', '--', 'docs/data');
+      try { git('pull', '--rebase', '--autostash', '-q'); } catch {}
+      await sleep(3000);
+    }
   }
+  console.log('⚠ לא הצלחתי לדחוף את הנתונים אחרי 4 ניסיונות');
 }
 
 // ── CLI ───────────────────────────────────────────────────────────────────
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd] = process.argv.slice(2);
   if (cmd === 'collect') await collect(process.argv.includes('--force'));
-  else if (cmd === 'meta') { const m = buildMeta(); mkdirSync(dirname(META), { recursive: true }); writeFileSync(META, JSON.stringify(m) + '\n'); console.log(`✓ meta: ${Object.keys(m).length} פוסטים`); }
+  else if (cmd === 'meta') { const m = await buildMeta(); mkdirSync(dirname(META), { recursive: true }); writeFileSync(META, JSON.stringify(m) + '\n'); console.log(`✓ meta: ${Object.keys(m).length} פוסטים`); }
   else console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0]);
 }
