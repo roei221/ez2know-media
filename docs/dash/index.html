@@ -377,7 +377,7 @@ function playbookText(ins, funnel, eff, date) {
   for (const [title, dims] of SEC) { const xs = all.filter(i => dims.includes(i.dim)).sort((a, b) => (a.direction === 'up' ? 0 : 1) - (b.direction === 'up' ? 0 : 1) || rk[b.confidence] - rk[a.confidence]);
     if (!xs.length) continue; L.push('', title + ':');
     for (const i of xs) L.push((i.direction === 'up' ? '✅ לעשות — ' : '❌ להימנע — ') + i.label + ': ' + i.value + ' (' + eff(i) + ' · ' + i.n + ' רילים · ' + CF[i.confidence] + ')'); }
-  L.push('', 'איך להשתמש: אלה מתאמים מכ-80 רילים, לא חוקים. כללי CLAUDE.md, אימות עובדתי והוק שרועי אישר גוברים. בערך ריל אחד מכל ארבעה מנסה משהו שעוד לא נבדק.');
+  L.push('', 'איך להשתמש: אלה מתאמים ממדגם קטן, לא חוקים. כללי CLAUDE.md, אימות עובדתי והוק שרועי אישר גוברים. בערך ריל אחד מכל ארבעה מנסה משהו שעוד לא נבדק.');
   return L.join('\n');
 }
 function funnelCard(fu) {
@@ -424,7 +424,7 @@ function intelBody(A) {
   if (!scored.length) return `<div class="card empty">אין עדיין מספיק רילים עם נתוני צפיות ב${PF[S.ipf].name} כדי לדרג (${s.reels} רילים בחשבון). לא מוצג ניתוח עד שיהיו נתונים אמיתיים.</div>`;
   return `
   <div class="card" style="margin-bottom:14px;border-color:var(--accent)"><h2>מה לעשות בריל הבא</h2>
-    <p class="note">זה כל מה שצריך מהעמוד הזה: המסקנות מהנתונים, לפי שלבי הייצור. ✅ = הלך יחד עם רילים חזקים · ❌ = הלך יחד עם רילים חלשים. לוחצים "העתק" ומדביקים לקלוד. (קלוד גם קורא את זה לבד לפני כל ריל.)</p>
+    <p class="note">זה כל מה שצריך מהעמוד הזה: המסקנות מהנתונים, לפי שלבי הייצור. ✅ = הלך יחד עם רילים חזקים · ❌ = הלך יחד עם רילים חלשים. לוחצים "העתק" ומדביקים לקלוד. (קלוד גם קורא את זה לבד לפני כל ריל.)${s.since ? ` <b>מנותחים רק רילים מ-${dfmt(s.since)} והלאה — עידן התלת-ממד.</b>` : ''}</p>
     <div id="pb" style="white-space:pre-wrap;line-height:1.75;font-size:14px">${esc(playbookText(ins, s.funnel, effTxt, new Intl.DateTimeFormat('he-IL', { timeZone: TZ, day: 'numeric', month: 'numeric', year: 'numeric' }).format(D.updated)))}</div>
     <div style="margin-top:10px"><button class="btn" id="copy2">העתק לקלוד</button></div></div>
   <details id="full" ${S.full ? 'open' : ''}><summary style="cursor:pointer;padding:10px 2px;font-weight:700">הפירוט המלא — דירוג הרילים, טבלאות וניסויים (לא חובה)</summary>
