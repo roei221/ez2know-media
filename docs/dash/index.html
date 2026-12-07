@@ -360,7 +360,7 @@ const STEP_TXT = { distribution: 'הפצה — כל אותם ימים היו ח�
 const DX_ICON = { worse: '❌', better: '✅', same: '➖', skipped: '·', unknown: '?' };
 function funnelCard(fu) {
   if (!fu?.weak?.n) return '';
-  const bars = (c, cls) => ['distribution', 'hook', 'hold', 'share', 'none'].filter(k => c[k]).map(k => `<div class="row"><div class="lab" style="flex:0 0 46%">${STEP_TXT[k]}</div><div class="track"><div class="fill ${cls}" style="right:0;width:${Math.round(c[k] / c.n * 100)}%"></div></div><div class="val">${c[k]} מתוך ${c.n}</div></div>`).join('');
+  const bars = (c, cls) => ['distribution', 'hook', 'hold', 'share', 'none'].filter(k => c[k]).map(k => `<div class="row" style="grid-template-columns:minmax(120px,54%) 1fr auto"><div class="lab" style="white-space:normal">${STEP_TXT[k]}</div><div class="track"><div class="fill ${cls}" style="right:0;width:${Math.round(c[k] / c.n * 100)}%"></div></div><div class="val">${c[k]} מתוך ${c.n}</div></div>`).join('');
   return `<div class="card" style="margin-bottom:14px"><h2>איפה רילים נופלים</h2><p class="note">לכל ריל חלש בודקים לפי הסדר: הפצה ← פתיח ← החזקה ← שיתוף, ועוצרים בשלב הראשון שגרוע מהרילים שפורסמו סמוך. הספים הם שיקול דעת, לא סטטיסטיקה. עוקבים חדשים לא נשפטים — ה-API לא מוסר אותם.</p><div class="grid two"><div><b>${fu.weak.n} רילים חלשים — השלב הראשון שנכשל</b><div class="dv" style="margin-top:6px">${bars(fu.weak, 'd')}</div></div><div><b>${fu.strong.n} רילים חזקים — השלב שבו ניצחו</b><div class="dv" style="margin-top:6px">${bars(fu.strong, 'u')}</div></div></div></div>`;
 }
 const liftTxt = l => l >= 1 ? `פי ${l}` : `פי ${l} (${Math.round((1 - l) * 100)}% פחות)`;
