@@ -141,7 +141,10 @@ async function boot() {
   if (!pass) return lock();
   app.innerHTML = '<div class="empty">טוען…</div>';
   let enc;
-  try { enc = await (await fetch('../data/stats.enc?t=' + Date.now())).json(); } catch { return lock('לא הצלחתי לטעון את הנתונים. נסה לרענן.'); }
+  // הנתונים בענף data (commit יחיד שנדרס), לא על main — כדי שהריפו לא יתנפח. raw מחזיק מטמון של עד 5 דקות.
+  const SRC = ['https://raw.githubusercontent.com/roei221/ez2know-media/data/stats.enc', '../data/stats.enc?t=' + Date.now()];
+  for (const u of SRC) { try { const r = await fetch(u, { cache: 'no-store' }); if (r.ok) { enc = JSON.parse(await r.text()); break; } } catch {} }
+  if (!enc) return lock('לא הצלחתי לטעון את הנתונים. נסה לרענן.');
   try { D = await decrypt(enc, pass); } catch { localStorage.removeItem('ez2k-dash'); return lock('המפתח לא נכון.'); }
   prep(); render();
 }
