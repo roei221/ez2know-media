@@ -82,8 +82,9 @@
     "slug": "london-fire-1666",
     "kind": "reel",
     "at": "2026-12-07T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:34.171Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:34.171Z",
+    "startedAt": "2026-12-07T07:02:12.954Z"
   },
   {
     "slug": "flannan-isles-keepers",
