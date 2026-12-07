@@ -361,13 +361,12 @@ const DX_ICON = { worse: '❌', better: '✅', same: '➖', skipped: '·', unkno
 /** "מה לעשות בריל הבא" — המסקנות בשפה פשוטה, מקובצות לפי שלבי הייצור. eff = פונקציה שמנסחת את גודל האפקט. */
 function playbookText(ins, funnel, eff, date) {
   const SEC = [['נושא וסיפור', ['subject', 'story', 'emotion', 'pillar', 'door']],
-    ['הפתיח — המילים', ['hookType', 'hookTraits', 'hookLenBucket', 'hookSecBucket']],
     ['הפתיח — מה רואים בשנייה הראשונה', ['hookVisual', 'hookMotionBucket', 'hookCamera', 'hookWorld']],
     ['קצב ואורך', ['lenBucket', 'sceneBucket', 'cutBucket', 'paceBucket', 'maxSceneBucket', 'numBucket']],
     ['אנימציה ותנועה', ['motionBucket', 'deadBucket', 'cutsBucket', 'format']],
     ['סאונד וסיום', ['sfxBucket', 'endType']]];
   const CF = { high: 'ביטחון גבוה', medium: 'ביטחון בינוני' }, rk = { high: 2, medium: 1 }, best = {};
-  for (const i of ins) { if (i.status === 'gone' || !rk[i.confidence] || i.dim === 'hour' || i.dim === 'weekday') continue;
+  for (const i of ins) { if (i.status === 'gone' || !rk[i.confidence] || i.dim === 'hour' || i.dim === 'weekday' || ['hookType', 'hookTraits', 'hookLenBucket', 'hookSecBucket', 'hookCheckBucket'].includes(i.dim)) continue;
     const k = i.dim + '=' + i.value; if (!best[k] || rk[i.confidence] > rk[best[k].confidence]) best[k] = i; }
   const all = Object.values(best), L = ['מסקנות מנתוני העמוד EZ2.know' + (date ? ' (עודכן ' + date + ')' : '') + ' — להשתמש בהן בריל הבא:'];
   const w = funnel && funnel.weak;
@@ -377,6 +376,7 @@ function playbookText(ins, funnel, eff, date) {
   for (const [title, dims] of SEC) { const xs = all.filter(i => dims.includes(i.dim)).sort((a, b) => (a.direction === 'up' ? 0 : 1) - (b.direction === 'up' ? 0 : 1) || rk[b.confidence] - rk[a.confidence]);
     if (!xs.length) continue; L.push('', title + ':');
     for (const i of xs) L.push((i.direction === 'up' ? '✅ לעשות — ' : '❌ להימנע — ') + i.label + ': ' + i.value + ' (' + eff(i) + ' · ' + i.n + ' רילים · ' + CF[i.confidence] + ')'); }
+  L.push('', 'מילות ההוק: הנתונים לא נוגעים בהן. ההוק נבחר כמו תמיד — הכי מוגזם, לפי כללים 13 ו-15, ובאישור רועי בלבד.');
   L.push('', 'איך להשתמש: אלה מתאמים ממדגם קטן, לא חוקים. כללי CLAUDE.md, אימות עובדתי והוק שרועי אישר גוברים. בערך ריל אחד מכל ארבעה מנסה משהו שעוד לא נבדק.');
   return L.join('\n');
 }
@@ -417,7 +417,8 @@ function renderIntel() {
 }
 
 function intelBody(A) {
-  const s = A.summary, ins = (A.insights || []).filter(i => i.status !== 'gone');
+  const HW = ['hookType', 'hookTraits', 'hookLenBucket', 'hookSecBucket', 'hookCheckBucket'];   // מילות ההוק מחוץ להמלצות — דרישת רועי (7.12.2026)
+  const s = A.summary, ins = (A.insights || []).filter(i => i.status !== 'gone' && !HW.includes(i.dim));
   const scored = A.reels.filter(r => r.index != null && !r.provisional);
   const solid = ins.filter(i => i.confidence !== 'low');
   const tile = (k, v, d) => `<div class="card kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
@@ -493,7 +494,7 @@ function reelDetail(A, key) {
   const post = D.posts.find(p => `${p.p}:${p.id}` === key);
   const m = (k, v) => `<div><small>${k}</small><b>${v}</b></div>`;
   const PART = { views: 'צפיות', shares: 'שיתופים לחשיפה', saves: 'שמירות לחשיפה', watch: 'זמן צפייה יחסי לאורך' };
-  const mine = (A.insights || []).filter(i => i.status !== 'gone' && i.confidence !== 'low' && f && [].concat(f[i.dim] ?? []).map(String).includes(i.value));
+  const mine = (A.insights || []).filter(i => i.status !== 'gone' && i.confidence !== 'low' && !['hookType', 'hookTraits', 'hookLenBucket', 'hookSecBucket', 'hookCheckBucket'].includes(i.dim) && f && [].concat(f[i.dim] ?? []).map(String).includes(i.value));
   const AGE = { h24: '24 שעות', d3: '3 ימים', d7: '7 ימים', d30: '30 ימים' };
   return `<div class="card" id="reel-detail" style="margin-bottom:14px;border-color:var(--accent)">
     <h2>${esc(hookOf(r))}</h2>
@@ -527,10 +528,11 @@ function reelTable(reels) {
 }
 
 function requestText(A) {
-  const ok = (A.insights || []).filter(i => i.status !== 'gone' && i.confidence !== 'low' && !TIMING.includes(i.dim));
+  const ok = (A.insights || []).filter(i => i.status !== 'gone' && i.confidence !== 'low' && !TIMING.includes(i.dim) && !['hookType', 'hookTraits', 'hookLenBucket', 'hookSecBucket', 'hookCheckBucket'].includes(i.dim));
   const top = A.reels.filter(r => r.index != null && !r.provisional && r.slug).slice(0, 5);
   return [`השתמש בסקיל viral-intelligence והצע 3 רילים חדשים לעמוד העברי.`,
     `קודם הרץ node tools/vi/cli.mjs sync וקרא את content/intel/he/BRIEF.md.`,
+    `מילות ההוק נבחרות לפי כללים 13 ו-15 בלבד — הנתונים לא משפיעים עליהן.`,
     `התובנות שבתוקף היום (מתאמים, לא סיבות):`,
     ...ok.map(i => `- ${i.label}: ${i.value} · ${i.direction === 'up' ? 'חיובי' : 'שלילי'} · ${i.stage ? STAGE_PILL[i.stage] + ' — ' : ''}${effTxt(i)} · ${i.n} רילים · ביטחון ${CONF[i.confidence]}`),
     `הרילים החזקים שמהם לומדים (לא להעתיק): ${top.map(r => r.slug).join(', ')}.`,
