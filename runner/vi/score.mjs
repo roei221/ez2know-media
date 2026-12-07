@@ -38,6 +38,7 @@ function at(post, checks, age) {
     shareRate: reach > 0 && src.shares != null ? src.shares / reach : null,
     saveRate: reach > 0 && src.saves != null ? src.saves / reach : null,
     watch: src.watch ?? null,
+    skip: src.skip ?? null,
   };
 }
 
@@ -67,7 +68,14 @@ export function scorePosts(posts, { checks = {}, now = Date.now(), lens = {} } =
       shares: median(peers.map(x => x.m.shareRate)),
       saves: median(peers.map(x => x.m.saveRate)),
       watch: median(peers.map(x => x.m.watch != null && x.len > 0 ? x.m.watch / x.len : null)),
+      skip: median(peers.map(x => x.m.skip)),
     };
+    const r1 = v => v == null ? null : Math.round(v * 10) / 10;
+    // המשפך בערכים גולמיים, לאבחון (diagnose.mjs): דילוג %, אחוז צפייה, שיתופים ושמירות ל-1,000 חשיפות — לי ולשכנים
+    const funnel = { skip: r1(me.skip), skipBase: r1(base.skip),
+      watchPct: me.watch != null && len > 0 ? r1(Math.min(100, me.watch / len * 100)) : null, watchPctBase: base.watch != null ? r1(Math.min(100, base.watch * 100)) : null,
+      shares1k: me.shareRate != null ? r1(me.shareRate * 1000) : null, shares1kBase: base.shares != null ? r1(base.shares * 1000) : null,
+      saves1k: me.saveRate != null ? r1(me.saveRate * 1000) : null, saves1kBase: base.saves != null ? r1(base.saves * 1000) : null };
     const parts = {
       views: log2ratio(me.views, base.views),
       shares: log2ratio(me.shareRate, base.shares),
@@ -86,6 +94,7 @@ export function scorePosts(posts, { checks = {}, now = Date.now(), lens = {} } =
       baseline: Math.round(base.views), n: peers.length,
       basis: age || 'mature', provisional: !mature,
       parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, v == null ? null : Math.round(v * 100) / 100])),
+      funnel,
     };
   }
   return out;

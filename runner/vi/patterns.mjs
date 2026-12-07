@@ -46,8 +46,13 @@ export function confidence(n, nRest, diff, p) {
  * dims: שמות המאפיינים לבדוק. ערך null/undefined = "לא ידוע" ואינו נכנס לאף קבוצה.
  * מחזיר { insights, tests } — insights ממוינות לפי ביטחון וגודל האפקט.
  */
-export function findPatterns(rows, dims) {
+export function findPatterns(rows, dims, stage = null) {
+  // stage: בדיקה מול שלב אחד במשפך במקום הציון הכולל — { id, label, get(r) → ערך יחסי לשכנים (גבוה = טוב), raw(r) → הערך הגולמי, unit }.
+  // גודל האפקט נמדד אז ביחידות של פיזור (סטיית תקן חסינה), כי אחוזי דילוג ואחוזי צפייה אינם ביחידות log2 של הציון.
   const insights = []; let tests = 0;
+  const val = stage ? stage.get : r => r.index;
+  if (stage) rows = rows.filter(r => Number.isFinite(val(r)));
+  const mAll = median(rows.map(val)), sd = stage ? 1.4826 * median(rows.map(r => Math.abs(val(r) - mAll))) || 1 : 1;
   const overallHit = rows.filter(r => r.tier === 'hit').length / (rows.length || 1);
   for (const dim of dims) {
     const known = rows.filter(r => r.f?.[dim] != null && !(Array.isArray(r.f[dim]) && !r.f[dim].length));
@@ -57,14 +62,15 @@ export function findPatterns(rows, dims) {
       const g = known.filter(has), rest = known.filter(r => !has(r));
       if (g.length < MIN_GROUP || rest.length < MIN_GROUP) continue;
       tests++;
-      const mg = median(g.map(r => r.index)), mr = median(rest.map(r => r.index)), diff = mg - mr;
-      const p = permutationP(g.map(r => r.index), rest.map(r => r.index), hash(`${dim}=${value}`));
-      const sorted = [...g].sort((a, b) => b.index - a.index);
+      const mg = median(g.map(val)), mr = median(rest.map(val)), diff = (mg - mr) / sd;
+      const p = permutationP(g.map(val), rest.map(val), hash(`${dim}=${value}${stage ? '@' + stage.id : ''}`));
+      const sorted = [...g].sort((a, b) => val(b) - val(a));
       insights.push({
-        id: `${dim}=${value}`, dim, value: String(value),
+        id: `${dim}=${value}${stage ? '@' + stage.id : ''}`, dim, value: String(value),
+        ...(stage ? { stage: stage.id, stageLabel: stage.label, unit: stage.unit, raw: Math.round(median(g.map(stage.raw)) * 10) / 10, rawRest: Math.round(median(rest.map(stage.raw)) * 10) / 10 } : {}),
         n: g.length, nRest: rest.length,
         median: Math.round(mg * 100) / 100, restMedian: Math.round(mr * 100) / 100,
-        diff: Math.round(diff * 100) / 100, lift: Math.round(2 ** diff * 100) / 100,
+        diff: Math.round(diff * 100) / 100, lift: stage ? null : Math.round(2 ** diff * 100) / 100,
         p: Math.round(p * 1000) / 1000, confidence: confidence(g.length, rest.length, diff, p),
         direction: diff > 0 ? 'up' : 'down',
         hitRate: Math.round(g.filter(r => r.tier === 'hit').length / g.length * 100) / 100,
