@@ -352,8 +352,17 @@ function table(all) {
 const CONF = { high: 'גבוה', medium: 'בינוני', low: 'נמוך' };
 const STAT = { new: 'חדש', stable: 'יציב', strengthened: 'התחזק ↑', weakened: 'נחלש ↓', reversed: 'התהפך ⚠', gone: 'ירד — אין מספיק נתונים' };
 const TIMING = ['hour', 'weekday'];
-const DIM_ORDER = ['subject', 'story', 'hookType', 'hookTraits', 'emotion', 'lenBucket', 'cutBucket', 'paceBucket', 'sceneBucket', 'numBucket', 'format', 'pillar', 'hookLenBucket', 'sfxBucket', 'endType', 'camera', 'door', 'hour', 'weekday'];
-const FEAT_LABEL = { format: 'פורמט', pillar: 'עמוד תוכן', subject: 'סוג הנושא', story: 'סוג הסיפור', emotion: 'הרגש', hookType: 'סוג הפתיח', hookTraits: 'מה יש בפתיח', len: 'אורך (שנ׳)', scenes: 'סצנות', wps: 'מילים לשנייה', numbers: 'מספרים בתסריט', camera: 'תנועות מצלמה', sfxCount: 'אפקטים קוליים', endType: 'סיום', door: 'דלת (כלל 26)' };
+const DIM_ORDER = ['subject', 'story', 'hookType', 'hookTraits', 'emotion', 'lenBucket', 'cutBucket', 'paceBucket', 'sceneBucket', 'numBucket', 'format', 'pillar', 'hookLenBucket', 'sfxBucket', 'endType', 'door', 'hookVisual', 'hookCheckBucket', 'hookSecBucket', 'maxSceneBucket', 'motionBucket', 'hookMotionBucket', 'deadBucket', 'cutsBucket', 'hookCamera', 'hookWorld', 'hour', 'weekday'];
+const FEAT_LABEL = { format: 'פורמט', pillar: 'עמוד תוכן', subject: 'סוג הנושא', story: 'סוג הסיפור', emotion: 'הרגש', hookType: 'סוג הפתיח', hookTraits: 'מה יש בפתיח', len: 'אורך (שנ׳)', scenes: 'סצנות', wps: 'מילים לשנייה', numbers: 'מספרים בתסריט', camera: 'תנועות מצלמה', sfxCount: 'אפקטים קוליים', endType: 'סיום', door: 'דלת (כלל 26)', hookVisual: 'הפריים הראשון (סיווג המודל)', hookSec: 'משפט הפתיחה (שנ׳)', maxScene: 'הסצנה הארוכה (שנ׳)', motion: 'תנועה על המסך (נמדד)', hookMotion: 'תנועה ב-3 השניות הראשונות (נמדד)', dead: 'רגעים בלי שינוי (נמדד)', cuts: 'קפיצות חדות (נמדד)', hookCamera: 'מצלמה בפתיח', hookWorld: 'אירוע בפתיח' };
+const effTxt = i => i.stage ? (i.fx || `${i.raw} מול ${i.rawRest} ${i.unit}`) : liftTxt(i.lift);
+const STAGE_PILL = { hook: 'פתיח', hold: 'החזקה', share: 'שיתוף' };
+const STEP_TXT = { distribution: 'הפצה — כל אותם ימים היו חלשים', hook: 'פתיח — דילגו בשניות הראשונות', hold: 'החזקה — עזבו באמצע', share: 'שיתוף — צפו ולא שלחו', none: 'לא נראה בנתונים' };
+const DX_ICON = { worse: '❌', better: '✅', same: '➖', skipped: '·', unknown: '?' };
+function funnelCard(fu) {
+  if (!fu?.weak?.n) return '';
+  const bars = (c, cls) => ['distribution', 'hook', 'hold', 'share', 'none'].filter(k => c[k]).map(k => `<div class="row"><div class="lab" style="flex:0 0 46%">${STEP_TXT[k]}</div><div class="track"><div class="fill ${cls}" style="right:0;width:${Math.round(c[k] / c.n * 100)}%"></div></div><div class="val">${c[k]} מתוך ${c.n}</div></div>`).join('');
+  return `<div class="card" style="margin-bottom:14px"><h2>איפה רילים נופלים</h2><p class="note">לכל ריל חלש בודקים לפי הסדר: הפצה ← פתיח ← החזקה ← שיתוף, ועוצרים בשלב הראשון שגרוע מהרילים שפורסמו סמוך. הספים הם שיקול דעת, לא סטטיסטיקה. עוקבים חדשים לא נשפטים — ה-API לא מוסר אותם.</p><div class="grid two"><div><b>${fu.weak.n} רילים חלשים — השלב הראשון שנכשל</b><div class="dv" style="margin-top:6px">${bars(fu.weak, 'd')}</div></div><div><b>${fu.strong.n} רילים חזקים — השלב שבו ניצחו</b><div class="dv" style="margin-top:6px">${bars(fu.strong, 'u')}</div></div></div></div>`;
+}
 const liftTxt = l => l >= 1 ? `פי ${l}` : `פי ${l} (${Math.round((1 - l) * 100)}% פחות)`;
 const hookOf = r => (r.slug && (D.feats?.[r.slug]?.hook || D.meta?.[r.slug]?.hook)) || 'ריל ישן שלא שויך לקובץ מקור';
 const confPill = c => `<span class="pill c-${c}">ביטחון ${CONF[c]}</span>`;
@@ -390,7 +399,7 @@ function intelBody(A) {
   const tile = (k, v, d) => `<div class="card kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
   if (!scored.length) return `<div class="card empty">אין עדיין מספיק רילים עם נתוני צפיות ב${PF[S.ipf].name} כדי לדרג (${s.reels} רילים בחשבון). לא מוצג ניתוח עד שיהיו נתונים אמיתיים.</div>`;
   return `
-  <div class="warn"><b>איך לקרוא את העמוד:</b> אלה <b>מתאמים, לא סיבות</b>. נבדקו ${s.tests} השוואות, ולכן כ-${s.expectedFalse} מהן צפויות לצאת "מובהקות" במקרה. מאפייני התוכן נגזרו <b>מהתסריט ומהוראות האנימציה, לא מצפייה בסרטונים</b>; נושא, סוג סיפור ורגש סווגו בידי המודל. רק ניסוי מבוקר מוכיח סיבה.</div>
+  <div class="warn"><b>איך לקרוא את העמוד:</b> אלה <b>מתאמים, לא סיבות</b>. נבדקו ${s.tests} השוואות, ולכן כ-${s.expectedFalse} מהן צפויות לצאת "מובהקות" במקרה. רוב המאפיינים נגזרו <b>מהתסריט ומהוראות האנימציה</b>; נושא, סוג סיפור, רגש והפריים הראשון סווגו בידי המודל. "תנועה על המסך" נמדדה מהסרטון — היא מודדת <b>שינוי בפיקסלים, לא עניין</b>. רק ניסוי מבוקר מוכיח סיבה.</div>
   <div class="grid kpis">
     ${tile('רילים מדורגים', s.scored, `מתוך ${s.reels} · ${s.analyzed} עם מאפייני תוכן`)}
     ${tile('הצלחות', s.hits, 'פי 2 ומעלה מהעמוד באותה תקופה')}
@@ -407,6 +416,7 @@ function intelBody(A) {
     <div class="card"><h2>הרילים החלשים</h2><p class="note">אותו ציון, מהסוף.</p>${rank(scored.slice(-10).reverse(), scored.length, -1)}</div>
   </div>
   ${S.reel ? reelDetail(A, S.reel) : ''}
+  ${funnelCard(s.funnel)}
   <div class="card" style="margin-bottom:14px"><h2>תובנות</h2>
     <p class="note">כל שורה: כמה רילים מאחוריה, מה הסיכוי שזה מקרי (p), ומתי עודכנה. ${seg('low', [['0', 'בינוני ומעלה'], ['1', 'כולל רמזים חלשים']], 'להציג')}</p>
     ${insightTable(ins)}</div>
@@ -429,8 +439,8 @@ function insightTable(ins) {
   const rows = ins.filter(i => S.low === '1' || i.confidence !== 'low').sort((a, b) => rk[b.confidence] - rk[a.confidence] || Math.abs(b.diff) - Math.abs(a.diff));
   if (!rows.length) return '<div class="empty">אין כרגע תובנה בביטחון בינוני ומעלה. זה תקין כשהמדגם קטן.</div>';
   return `<div class="tablebox"><table><thead><tr><th>מאפיין</th><th>מול השאר</th><th>רילים</th><th>p</th><th>ביטחון</th><th>מצב</th><th>עודכן</th><th>דוגמאות</th></tr></thead><tbody>${rows.map(i => `<tr>
-    <td>${esc(i.label)}: <b>${esc(i.value)}</b>${TIMING.includes(i.dim) ? ' <span class="pill" title="תזמון אינו תכונה של התוכן, ומושפע ממה שפורסם באותו יום">תזמון</span>' : ''}</td>
-    <td class="${i.direction === 'up' ? 'up' : 'down'}" style="white-space:nowrap">${i.direction === 'up' ? '▲' : '▼'} ${liftTxt(i.lift)}</td>
+    <td>${esc(i.label)}: <b>${esc(i.value)}</b>${i.stage ? ` <span class="pill" title="נבדק מול השלב הזה במשפך, לא מול הציון הכולל">${STAGE_PILL[i.stage]}</span>` : ''}${TIMING.includes(i.dim) ? ' <span class="pill" title="תזמון אינו תכונה של התוכן, ומושפע ממה שפורסם באותו יום">תזמון</span>' : ''}</td>
+    <td class="${i.direction === 'up' ? 'up' : 'down'}" style="${i.stage ? 'min-width:190px' : 'white-space:nowrap'}">${i.direction === 'up' ? '▲' : '▼'} ${esc(effTxt(i))}</td>
     <td style="white-space:nowrap">${i.n} מול ${i.nRest}</td><td class="n">${i.p}</td><td>${confPill(i.confidence)}</td>
     <td>${STAT[i.status] || ''}${i.firstSeen && i.firstSeen !== i.updated ? `<br><small style="color:var(--text-dim)">מאז ${esc(i.firstSeen)}</small>` : ''}</td><td class="n">${esc(i.updated || '')}</td>
     <td style="font-size:12px;color:var(--text-secondary);direction:ltr;text-align:right">${esc((i.direction === 'up' ? i.best : i.worst).join(' · '))}</td></tr>`).join('')}</tbody></table></div>
@@ -438,7 +448,7 @@ function insightTable(ins) {
 }
 
 function dimCard(ins, dim) {
-  const rows = ins.filter(i => i.dim === dim).sort((a, b) => b.diff - a.diff);
+  const rows = ins.filter(i => i.dim === dim && !i.stage).sort((a, b) => b.diff - a.diff);
   if (!rows.length) return '';
   const span = Math.max(1, ...rows.map(r => Math.abs(r.diff)));
   return `<div class="card"><h2>${esc(rows[0].label)}</h2><p class="note">${TIMING.includes(dim) ? 'תזמון — לא תכונה של התוכן' : 'פי כמה מהשאר · מספר הרילים בסוגריים'}</p><div class="dv">${rows.map(r => {
@@ -461,11 +471,12 @@ function reelDetail(A, key) {
     <p class="note"><a href="${esc(r.url)}" target="_blank" rel="noopener">פתח ב${PF[S.ipf].name}</a> · ${esc(r.slug || 'לא משויך')}${r.guess ? ' · <span class="pill">שיוך משוער — לא נכנס לדפוסים</span>' : ''} · פורסם ${dfmt(r.ts)} · בן ${r.ageD} ימים</p>
     <div class="mt">${m('ציון', r.index == null ? '—' : r.score + (r.provisional ? ' (זמני)' : ''))}${m('מול העמוד', r.ratio ? 'פי ' + r.ratio : '—')}${m('צפיות', nf(r.views))}${m('חשיפה', nf(r.reach))}${m('שיתופים', nf(r.shares))}${m('שמירות', nf(r.saves))}${m('לייקים', nf(r.likes))}${m('זמן צפייה ממוצע', r.watch != null ? r.watch + ' שנ׳' : '—')}${m('דילוג', r.skip != null ? r.skip + '%' : '—')}${m('שיתופים חוזרים', nf(post?.reposts))}</div>
     ${r.index == null ? `<p class="note">אין ציון: ${esc(r.reason || 'אין מספיק נתונים')}.</p>` : `<p class="note">קו הבסיס: ${nf(r.baseline)} צפיות, חציון של ${r.n} רילים שפורסמו סמוך (${r.basis === 'mature' ? 'בני 7 ימים+' : 'באותו גיל מדידה'}). רכיבי הציון, כל אחד יחסית לשכנים: ${Object.entries(r.parts || {}).map(([k, v]) => `${PART[k] || k} <b style="direction:ltr;display:inline-block">${v > 0 ? '+' : ''}${v}</b>`).join(' · ')} <span style="color:var(--text-dim)">(0 = כמו השכנים, +1 = פי 2)</span></p>`}
+    ${r.dx && r.dx.kind !== 'none' ? `<h2 style="margin-top:12px">אבחון — באיזה שלב</h2><p class="note"><b>${esc(r.dx.verdict)}</b></p><ul class="ins">${r.dx.steps.map(st => `<li>${DX_ICON[st.status] || ''} ${esc(st.label)}${st.me != null ? `: <b>${st.me}</b> מול ${st.base} ${esc(st.unit)}` : ''}${st.status === 'skipped' ? ' <small style="color:var(--text-dim)">(לא נשפט — שלב קודם כבר מסביר)</small>' : ''}${st.note ? ` <small style="color:var(--text-dim)">${esc(st.note)}</small>` : ''}</li>`).join('')}</ul><p class="note">${esc(r.dx.caveat)} "מול" = חציון הרילים שפורסמו סמוך.</p>` : ''}
     <h2 style="margin-top:12px">מדידות בגילים קבועים</h2>
     <p class="note">${Object.keys(AGE).map(a => `${AGE[a]}: <b>${ck[a]?.views != null ? nf(ck[a].views) + ' צפיות' : 'לא נמדד'}</b>`).join(' · ')}<br>מדידה נרשמת רק אם האיסוף רץ בחלון הגיל הזה. מדידה שהוחמצה נשארת ריקה ולא מושלמת בדיעבד.</p>
-    ${f ? `<h2 style="margin-top:12px">מאפייני התוכן <span class="pill">מהתסריט, לא מהווידאו</span></h2><div class="ft">${Object.entries(FEAT_LABEL).filter(([k]) => f[k] != null && f[k] !== '').map(([k, l]) => `<span class="pill">${l}: ${esc([].concat(f[k]).join(' · '))}</span>`).join(' ')}</div>
+    ${f ? `<h2 style="margin-top:12px">מאפייני התוכן <span class="pill">מהתסריט · "נמדד" = מהסרטון עצמו</span></h2><div class="ft">${Object.entries(FEAT_LABEL).filter(([k]) => f[k] != null && f[k] !== '').map(([k, l]) => `<span class="pill">${l}: ${esc([].concat(f[k]).join(' · '))}</span>`).join(' ')}</div>
       ${f.annotatedBy ? `<p class="note" style="margin-top:6px">נושא, סוג סיפור ורגש סווגו בידי ${f.annotatedBy === 'roei' ? 'רועי' : 'המודל'}.</p>` : ''}` : '<p class="note">אין מאפייני תוכן: הריל לא שויך לקובץ מקור.</p>'}
-    ${mine.length ? `<h2 style="margin-top:12px">תובנות שחלות על הריל</h2><ul class="ins">${mine.map(i => `<li><span class="${i.direction === 'up' ? 'up' : 'down'}">${i.direction === 'up' ? '▲' : '▼'}</span> ${esc(i.label)}: ${esc(i.value)} — ${liftTxt(i.lift)}, ${i.n} רילים, ${confPill(i.confidence)}</li>`).join('')}</ul>` : ''}
+    ${mine.length ? `<h2 style="margin-top:12px">תובנות שחלות על הריל</h2><ul class="ins">${mine.map(i => `<li><span class="${i.direction === 'up' ? 'up' : 'down'}">${i.direction === 'up' ? '▲' : '▼'}</span> ${esc(i.label)}: ${esc(i.value)} — ${i.stage ? STAGE_PILL[i.stage] + ': ' : ''}${esc(effTxt(i))}, ${i.n} רילים, ${confPill(i.confidence)}</li>`).join('')}</ul>` : ''}
   </div>`;
 }
 
@@ -492,7 +503,7 @@ function requestText(A) {
   return [`השתמש בסקיל viral-intelligence והצע 3 רילים חדשים לעמוד העברי.`,
     `קודם הרץ node tools/vi/cli.mjs sync וקרא את content/intel/he/BRIEF.md.`,
     `התובנות שבתוקף היום (מתאמים, לא סיבות):`,
-    ...ok.map(i => `- ${i.label}: ${i.value} · ${i.direction === 'up' ? 'חיובי' : 'שלילי'} · פי ${i.lift} · ${i.n} רילים · ביטחון ${CONF[i.confidence]}`),
+    ...ok.map(i => `- ${i.label}: ${i.value} · ${i.direction === 'up' ? 'חיובי' : 'שלילי'} · ${i.stage ? STAGE_PILL[i.stage] + ' — ' : ''}${effTxt(i)} · ${i.n} רילים · ביטחון ${CONF[i.confidence]}`),
     `הרילים החזקים שמהם לומדים (לא להעתיק): ${top.map(r => r.slug).join(', ')}.`,
     `לכל הצעה: נושא, 3 פתיחים, שלד תסריט, מצלמה, סאונד וקצב — וציין אילו תובנות ואילו רילים השפיעו עליה.`,
     `אחת מההצעות היא ניסוי: רעיון מתוך "מה עוד לא נבדק מספיק". כל נושא עובר topic-check ואימות עובדתי לפני הכול, ולא בונים ריל לפני שאישרתי הוק.`].join('\n');
