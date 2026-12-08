@@ -445,5 +445,12 @@
     "at": "2026-12-18T07:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-07T17:17:28.313Z"
+  },
+  {
+    "slug": "gimli-glider",
+    "kind": "reel",
+    "at": "2026-12-18T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-08T12:03:02.055Z"
   }
 ]
