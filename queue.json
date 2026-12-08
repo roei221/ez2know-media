@@ -452,5 +452,12 @@
     "at": "2026-12-18T11:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-08T12:03:02.055Z"
+  },
+  {
+    "slug": "drip-irrigation-blass",
+    "kind": "reel",
+    "at": "2026-12-18T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-08T13:50:33.954Z"
   }
 ]
