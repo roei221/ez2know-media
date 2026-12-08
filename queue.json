@@ -121,8 +121,9 @@
     "slug": "qin-tomb-unopened",
     "kind": "reel",
     "at": "2026-12-08T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:35.765Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:35.765Z",
+    "startedAt": "2026-12-08T07:01:55.744Z"
   },
   {
     "slug": "domus-aurea-grotesque",
