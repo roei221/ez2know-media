@@ -281,8 +281,9 @@
     "slug": "dagen-h-1967",
     "kind": "carousel",
     "at": "2026-12-08T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T10:33:21.863Z"
+    "status": "publishing",
+    "addedAt": "2026-12-05T10:33:21.863Z",
+    "startedAt": "2026-12-08T18:30:58.509Z"
   },
   {
     "slug": "four-pests-sparrows",
