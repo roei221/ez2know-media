@@ -147,8 +147,9 @@
     "slug": "dancing-plague-1518",
     "kind": "reel",
     "at": "2026-12-08T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:36.833Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:36.833Z",
+    "startedAt": "2026-12-08T15:02:51.290Z"
   },
   {
     "slug": "vulovic-fall-survived",
