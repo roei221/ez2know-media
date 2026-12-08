@@ -121,9 +121,12 @@
     "slug": "qin-tomb-unopened",
     "kind": "reel",
     "at": "2026-12-08T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-04T17:06:35.765Z",
-    "startedAt": "2026-12-08T07:01:55.744Z"
+    "startedAt": "2026-12-08T07:01:55.744Z",
+    "publishedAt": "2026-12-08T07:03:14.932Z",
+    "mediaId": "18083739770393448",
+    "permalink": "https://www.instagram.com/reel/DgrbAAjtc9a/"
   },
   {
     "slug": "domus-aurea-grotesque",
