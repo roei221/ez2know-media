@@ -134,8 +134,9 @@
     "slug": "domus-aurea-grotesque",
     "kind": "reel",
     "at": "2026-12-08T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:36.326Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:36.326Z",
+    "startedAt": "2026-12-08T11:00:48.422Z"
   },
   {
     "slug": "dancing-plague-1518",
