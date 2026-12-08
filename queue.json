@@ -147,9 +147,12 @@
     "slug": "dancing-plague-1518",
     "kind": "reel",
     "at": "2026-12-08T15:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-04T17:06:36.833Z",
-    "startedAt": "2026-12-08T15:02:51.290Z"
+    "startedAt": "2026-12-08T15:02:51.290Z",
+    "publishedAt": "2026-12-08T15:04:03.560Z",
+    "mediaId": "18118640768177629",
+    "permalink": "https://www.instagram.com/reel/DgsR_UbyH5G/"
   },
   {
     "slug": "vulovic-fall-survived",
