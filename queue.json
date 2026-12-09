@@ -300,50 +300,57 @@
     "slug": "four-pests-sparrows",
     "kind": "carousel",
     "at": "2026-12-09T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T10:33:49.882Z"
+    "status": "held",
+    "addedAt": "2026-12-05T10:33:49.882Z",
+    "heldAt": "2026-12-09T10:11:34.756Z"
   },
   {
     "slug": "olbers-dark-night",
     "kind": "carousel",
     "at": "2026-12-10T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T10:34:16.509Z"
+    "status": "held",
+    "addedAt": "2026-12-05T10:34:16.509Z",
+    "heldAt": "2026-12-09T10:11:34.768Z"
   },
   {
     "slug": "pratfall-effect",
     "kind": "carousel",
     "at": "2026-12-11T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T10:34:43.592Z"
+    "status": "held",
+    "addedAt": "2026-12-05T10:34:43.592Z",
+    "heldAt": "2026-12-09T10:11:34.768Z"
   },
   {
     "slug": "ratner-crap-speech",
     "kind": "carousel",
     "at": "2026-12-12T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T10:35:12.784Z"
+    "status": "held",
+    "addedAt": "2026-12-05T10:35:12.784Z",
+    "heldAt": "2026-12-09T10:11:34.768Z"
   },
   {
     "slug": "toyota-andon-cord",
     "kind": "carousel",
     "at": "2026-12-13T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T10:35:40.861Z"
+    "status": "held",
+    "addedAt": "2026-12-05T10:35:40.861Z",
+    "heldAt": "2026-12-09T10:11:34.768Z"
   },
   {
     "slug": "cialdini-reciprocity",
     "kind": "carousel",
     "at": "2026-12-14T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T10:38:51.604Z"
+    "status": "held",
+    "addedAt": "2026-12-05T10:38:51.604Z",
+    "heldAt": "2026-12-09T10:11:34.768Z"
   },
   {
     "slug": "mom-test",
     "kind": "carousel",
     "at": "2026-12-15T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T10:39:17.298Z"
+    "status": "held",
+    "addedAt": "2026-12-05T10:39:17.298Z",
+    "heldAt": "2026-12-09T10:11:34.769Z"
   },
   {
     "slug": "moon-landing-hoax",
@@ -356,8 +363,9 @@
     "slug": "deep-work-residue",
     "kind": "carousel",
     "at": "2026-12-16T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T11:31:10.169Z"
+    "status": "held",
+    "addedAt": "2026-12-05T11:31:10.169Z",
+    "heldAt": "2026-12-09T10:11:34.769Z"
   },
   {
     "slug": "dyatlov-pass",
