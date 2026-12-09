@@ -25,6 +25,10 @@
  *   add <slug> [--at "2026-12-04 19:00"] [--now]   מכניס לתור (--now = בלי השהיה, לבדיקה)
  *   list                  התור
  *   cancel <slug>         ביטול (התור מתקדם)
+ *   hold <slug…> | hold --kind carousel   השהיה — יוצא מהתור ונשאר שמור (status: held)
+ *   resume <slug>         מושהה חוזר לתור, במשבצת הפנויה הראשונה
+ *   compact [--kind reel] ממלא משבצות שהתפנו
+ *   (את כל אלה אפשר גם מעמוד הניהול — לשונית "תור ההעלאות", docs/dash/)
  *   run [--dry]           מה שהענן מריץ
  *   sync-runner           מעדכן את הקוד שבענן בלי להוסיף פוסט
  */
@@ -71,6 +75,7 @@ const dayKey = ms => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(m
 function nextSlot(notBefore, items, kind) {
   const live = items.filter(x => ['scheduled', 'publishing', 'published'].includes(x.status)).map(x => ({ t: Date.parse(x.at), kind: x.kind }));
   const cap = conf.perDay?.[kind] ?? conf.slots.length;
+  if (cap === 0) throw new Error(`פרסום ${kind === 'carousel' ? 'קרוסלות' : kind} כבוי כרגע (perDay.${kind} = 0 ב-publish-config.json)`);
   let [y, mo, d] = localDate(notBefore);
   for (let day = 0; day < 400; day++) {
     const dt = new Date(Date.UTC(y, mo - 1, d) + day * 864e5);
@@ -311,7 +316,7 @@ async function afterCancels({ done, moved }) {
 const [cmd, ...args] = process.argv.slice(2);
 const flag = n => args.includes(n);
 const opt = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
-if (!IN_REPO && ['add', 'list', 'cancel', 'run', 'sync-runner', 'restage', 'retry'].includes(cmd)) { ensureMediaRepo(); }
+if (!IN_REPO && ['add', 'list', 'cancel', 'run', 'sync-runner', 'restage', 'retry', 'hold', 'resume', 'compact'].includes(cmd)) { ensureMediaRepo(); }
 
 if (cmd === 'whoami') {
   const fields = HOST().includes('instagram') ? 'user_id,username,account_type' : (IGID() ? 'id,username' : 'id,name');
@@ -382,6 +387,31 @@ if (cmd === 'whoami') {
   });
   console.log('✓ בוטל'); for (const m of moved) console.log('  ⏩', m);
   await tellMoved(moved);
+
+} else if (cmd === 'hold') {                          // מושהה: יוצא מהתור בלי להימחק, אפשר להחזיר (resume). hold --kind carousel = כל הסוג
+  const kind = opt('--kind'); const slugs = kind ? null : args.filter(a => !a.startsWith('--'));
+  const r = await commitQueue(`queue: hold ${kind || slugs.join(' ')}`, q => {
+    const hit = q.filter(x => x.status === 'scheduled' && (kind ? x.kind === kind : slugs.includes(x.slug)));
+    for (const it of hit) Object.assign(it, { status: 'held', heldAt: new Date().toISOString() });
+    const kinds = [...new Set(hit.map(x => x.kind))];
+    return { n: hit.length, moved: kinds.flatMap(k => compact(q, k)) };
+  });
+  console.log(`✓ הושהו ${r.n}`); for (const m of r.moved) console.log('  ⏩', m);
+
+} else if (cmd === 'resume') {                        // מושהה → חוזר לתור במשבצת הפנויה הראשונה (אחרי delayHours)
+  const slug = args[0];
+  const at = await commitQueue(`queue: resume ${slug}`, q => {
+    const it = q.find(x => x.slug === slug && x.status === 'held'); if (!it) throw new Error(`${slug} לא מושהה`);
+    const t = nextSlot(Date.now() + conf.delayHours * 36e5, q, it.kind);
+    Object.assign(it, { status: 'scheduled', at: new Date(t).toISOString(), addedAt: new Date().toISOString() }); delete it.heldAt;
+    return t;
+  });
+  console.log(`✓ ${slug} חזר לתור — ${fmt(at)}`);
+
+} else if (cmd === 'compact') {                       // ממלא משבצות שהתפנו (רק מקדים, לעולם לא מאחר)
+  const kind = opt('--kind') || 'reel';
+  const moved = await commitQueue(`queue: compact ${kind}`, q => compact(q, kind));
+  console.log(moved.length ? moved.map(m => '⏩ ' + m).join('\n') : 'אין מה להקדים');
 
 } else if (cmd === 'run') {
   const dry = flag('--dry');
