@@ -167,6 +167,7 @@ h3{margin:0 0 8px;font-size:13px;color:var(--accent);font-weight:700}
 .qa input[type=datetime-local]{background:var(--bg);color:var(--text-primary);border:1px solid var(--line);border-radius:9px;padding:5px 8px;font:inherit;font-size:13px;direction:ltr}
 .kind{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--text-secondary);margin-inline-start:6px;vertical-align:2px}
 .kind.r{box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.kind.en{background:#2b5cff22;color:#8fb0ff;box-shadow:inset 0 0 0 1px #8fb0ff}
 .qbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
 .qbar small{color:var(--text-secondary)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#000;border:1px solid var(--accent);border-radius:12px;padding:10px 16px;font-size:14px;z-index:60;max-width:90vw}
@@ -219,7 +220,7 @@ async function boot() {
 }
 
 // ── נתונים ─────────────────────────────────────────────────────────────
-let D, S = { pf: 'all', kind: 'all', range: '30', metric: 'views', view: 'stats', acct: 'he', ipf: 'ig', low: '0', reel: null, gen: false };
+let D, S = { pf: 'all', kind: 'all', range: '30', metric: 'views', view: 'stats', acct: 'he', ipf: 'ig', low: '0', reel: null, gen: false, qacct: 'all' };
 function prep() {
   for (const p of D.posts) {
     const m = p.slug ? D.meta[p.slug] : null;
@@ -495,10 +496,14 @@ const hm = ms => new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit
 const dayName = ms => new Intl.DateTimeFormat('he-IL', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'numeric' }).format(ms);
 const toLocalInput = ms => { const [y, m, d] = ymd(ms); return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T${hm(ms)}`; };
 const LIVE = ['scheduled', 'publishing', 'published'];
-function nextFree(q, kind, notBefore) {           // כמו nextSlot בכלי: משבצות לפי סוג + תקרה יומית
-  const C = QS.conf, cap = C.perDay?.[kind] ?? C.slots.length;
+// שני חשבונות: en-… = G2.Know, כל השאר EZ2.know. לכל חשבון משבצות משלו (accounts.en בקונפיג)
+const acctOf = x => x.acct || (String(x.slug).startsWith('en-') ? 'en' : 'he');
+const ACN = { he: 'EZ2.know', en: 'G2.Know' };
+const aconf = a => a === 'en' ? { slots: QS.conf.slots, ...(QS.conf.accounts?.en || {}) } : QS.conf;
+function nextFree(q, kind, notBefore, acct = 'he') {   // כמו nextSlot בכלי: משבצות לפי חשבון וסוג + תקרה יומית
+  const C = aconf(acct), cap = C.perDay?.[kind] ?? C.slots.length;
   if (cap === 0) throw new Error(kind === 'carousel' ? 'פרסום קרוסלות כבוי כרגע — אפשר רק לקבוע לו מועד ידני' : 'הסוג הזה כבוי');
-  const live = q.filter(x => LIVE.includes(x.status)).map(x => ({ t: Date.parse(x.at), kind: x.kind }));
+  const live = q.filter(x => LIVE.includes(x.status) && acctOf(x) === acct).map(x => ({ t: Date.parse(x.at), kind: x.kind }));
   let [y, mo, d] = ymd(notBefore);
   for (let day = 0; day < 400; day++) {
     const dt = new Date(Date.UTC(y, mo - 1, d) + day * 864e5);
@@ -515,23 +520,24 @@ const QACT = {
   hold: (q, slug) => { const it = q.find(x => x.slug === slug && x.status === 'scheduled'); if (!it) throw new Error('הפריט כבר לא מתוזמן'); Object.assign(it, { status: 'held', heldAt: new Date().toISOString() }); return `הושהה: ${slug}`; },
   cancel: (q, slug) => { const it = q.find(x => x.slug === slug && ['scheduled', 'held'].includes(x.status)); if (!it) throw new Error('הפריט כבר לא בתור'); Object.assign(it, { status: 'cancelled', cancelledAt: new Date().toISOString() }); return `בוטל: ${slug}`; },
   resume: (q, slug) => { const it = q.find(x => x.slug === slug && x.status === 'held'); if (!it) throw new Error('הפריט לא מושהה');
-    const t = nextFree(q.filter(x => x !== it), it.kind, Date.now() + (QS.conf.delayHours || 3) * 36e5);
+    const t = nextFree(q.filter(x => x !== it), it.kind, Date.now() + (QS.conf.delayHours || 3) * 36e5, acctOf(it));
     Object.assign(it, { status: 'scheduled', at: new Date(t).toISOString(), addedAt: new Date().toISOString() }); delete it.heldAt; return `חזר לתור: ${slug} — ${dayName(t)} ${hm(t)}`; },
   retry: (q, slug) => { const it = q.find(x => x.slug === slug && x.status === 'failed'); if (!it) throw new Error('הפריט לא במצב נכשל');
     Object.assign(it, { status: 'scheduled', retries: (it.retries || 0) + 1, lastError: it.error, at: new Date(Date.now() + MIN_LEAD).toISOString() }); delete it.error; return `ינסה שוב בעוד ~20 דק׳: ${slug}`; },
   move: (q, slug, dir) => {                        // ↑↓ = החלפת מועד עם השכן בתור
-    const s = q.filter(x => x.status === 'scheduled').sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
-    const i = s.findIndex(x => x.slug === slug), j = i + dir; if (i < 0 || j < 0 || j >= s.length) return false;
+    const me = q.find(x => x.slug === slug && x.status === 'scheduled'); if (!me) throw new Error('הפריט כבר לא מתוזמן');
+    const s = q.filter(x => x.status === 'scheduled' && acctOf(x) === acctOf(me)).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));   // מחליפים רק בתוך אותו חשבון
+    const i = s.indexOf(me), j = i + dir; if (i < 0 || j < 0 || j >= s.length) return false;
     if (Math.min(Date.parse(s[i].at), Date.parse(s[j].at)) < Date.now() + MIN_LEAD) throw new Error('אחד המועדים בעוד פחות מ-20 דקות — לא מזיזים');
     [s[i].at, s[j].at] = [s[j].at, s[i].at]; return `הוחלפו: ${s[i].slug} ↔ ${s[j].slug}`;
   },
   compact: q => {                                  // ממלא משבצות שהתפנו — כמו compact בכלי: רק מקדים, אף פעם לא מאחר
     const moved = [];
-    for (const kind of ['reel', 'carousel']) {
-      if ((QS.conf.perDay?.[kind] ?? 1) === 0) continue;
-      for (const it of q.filter(x => x.status === 'scheduled' && x.kind === kind).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))) {
+    for (const acct of ['he', 'en']) for (const kind of ['reel', 'carousel']) {
+      if ((aconf(acct).perDay?.[kind] ?? 1) === 0) continue;
+      for (const it of q.filter(x => x.status === 'scheduled' && x.kind === kind && acctOf(x) === acct).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))) {
         const nb = Math.max(Date.now() + MIN_LEAD, Date.parse(it.addedAt || 0) + (QS.conf.delayHours || 3) * 36e5);
-        let t; try { t = nextFree(q.filter(x => x !== it), kind, nb); } catch { continue; }
+        let t; try { t = nextFree(q.filter(x => x !== it), kind, nb, acct); } catch { continue; }
         if (t < Date.parse(it.at)) { it.at = new Date(t).toISOString(); moved.push(it.slug); }
       }
     }
@@ -541,7 +547,7 @@ const QACT = {
     const [d, tm] = val.split('T'); const [y, mo, da] = d.split('-').map(Number); const [h, mi] = tm.split(':').map(Number);
     const t = l2ms(y, mo, da, h, mi); if (t < Date.now() + MIN_LEAD) throw new Error('מועד מוקדם מדי — לפחות 20 דקות מעכשיו');
     const it = q.find(x => x.slug === slug && ['scheduled', 'held'].includes(x.status)); if (!it) throw new Error('הפריט כבר לא בתור');
-    const other = q.find(x => x !== it && x.status === 'scheduled' && Math.abs(Date.parse(x.at) - t) < 60e3);
+    const other = q.find(x => x !== it && x.status === 'scheduled' && acctOf(x) === acctOf(it) && Math.abs(Date.parse(x.at) - t) < 60e3);
     if (other) { if (it.status !== 'scheduled') throw new Error(`המועד תפוס על ידי ${other.slug}`); other.at = it.at; }
     Object.assign(it, { status: 'scheduled', at: new Date(t).toISOString() }); delete it.heldAt;
     return `${slug} — ${dayName(t)} ${hm(t)}${other ? ` (הוחלף עם ${other.slug})` : ''}`;
@@ -556,36 +562,40 @@ async function doAct(act, slug, arg) {
 
 function renderQueue() {
   if (!QS.items && !QS.err) { app.innerHTML = `<div class="wrap">${head()}<div class="empty">טוען את התור…</div></div>`; wire(); loadQueue().then(renderQueue); return; }
-  const can = !!ghTok() && !QS.busy, q = QS.items || [];
+  const can = !!ghTok() && !QS.busy, qa = QS.items || [];
+  const QA = S.qacct || 'all', q = QA === 'all' ? qa : qa.filter(x => acctOf(x) === QA);
+  const acTag = x => acctOf(x) === 'en' ? '<span class="kind en">G2K</span>' : '';
   const title = s => esc(D.meta?.[s]?.hook || '');
-  const kindTag = k => `<span class="kind ${k === 'reel' ? 'r' : ''}">${k === 'reel' ? 'ריל' : 'קרוסלה'}</span>`;
+  const kindTag = (k, x) => `<span class="kind ${k === 'reel' ? 'r' : ''}">${k === 'reel' ? 'ריל' : 'קרוסלה'}</span>${x ? acTag(x) : ''}`;
   const sched = q.filter(x => ['scheduled', 'publishing'].includes(x.status)).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   const held = q.filter(x => x.status === 'held'), failed = q.filter(x => x.status === 'failed');
   const pub = q.filter(x => x.status === 'published').sort((a, b) => Date.parse(b.publishedAt || b.at) - Date.parse(a.publishedAt || a.at)).slice(0, 6);
   const days = {}; for (const it of sched) (days[dayKey(Date.parse(it.at))] ||= []).push(it);
   const dis = can ? '' : 'disabled';
+  const same = it => sched.filter(x => x.status === 'scheduled' && acctOf(x) === acctOf(it)), first = it => same(it)[0] === it, last = it => same(it).at(-1) === it;
   const row = (it, k) => { const t = Date.parse(it.at), pubNow = it.status === 'publishing';
     return `<div class="qi"><div class="t">${hm(t)}<small>${pubNow ? 'עולה עכשיו' : ''}</small></div><div>
-      <div class="s">${esc(it.slug)}${kindTag(it.kind)}</div>${title(it.slug) ? `<div class="h">${title(it.slug)}</div>` : ''}
+      <div class="s">${esc(it.slug)}${kindTag(it.kind, it)}</div>${title(it.slug) ? `<div class="h">${title(it.slug)}</div>` : ''}
       ${pubNow ? '' : `<div class="qa">
-        <button data-a="move" data-s="${esc(it.slug)}" data-x="-1" ${dis || (k === 0 ? 'disabled' : '')} aria-label="הקדם">↑ הקדם</button>
-        <button data-a="move" data-s="${esc(it.slug)}" data-x="1" ${dis || (k === sched.length - 1 ? 'disabled' : '')} aria-label="אחר">↓ אחר</button>
+        <button data-a="move" data-s="${esc(it.slug)}" data-x="-1" ${dis || (first(it) ? 'disabled' : '')} aria-label="הקדם">↑ הקדם</button>
+        <button data-a="move" data-s="${esc(it.slug)}" data-x="1" ${dis || (last(it) ? 'disabled' : '')} aria-label="אחר">↓ אחר</button>
         <label>🕐 <input type="datetime-local" data-a="at" data-s="${esc(it.slug)}" value="${toLocalInput(t)}" ${dis}></label>
         <button data-a="hold" data-s="${esc(it.slug)}" ${dis}>⏸ השהה</button>
         <button class="x" data-a="cancel" data-s="${esc(it.slug)}" ${dis}>🛑 בטל</button></div>`}</div></div>`; };
   let k = 0;
   const upcoming = Object.entries(days).map(([d, list]) => `<div class="card qday"><h2>${dayName(Date.parse(list[0].at))} · ${list.length === 1 ? 'פוסט אחד' : list.length + ' פוסטים'}</h2>${list.map(it => row(it, k++)).join('')}</div>`).join('') || `<div class="card empty">אין כרגע שום דבר בתור.</div>`;
   const heldBox = held.length ? `<div class="card qday"><h2>⏸ מושהים · ${held.length} — לא יעלו עד שתחזיר אותם</h2>${held.map(it => `<div class="qi"><div class="t">—</div><div>
-      <div class="s">${esc(it.slug)}${kindTag(it.kind)}</div>${title(it.slug) ? `<div class="h">${title(it.slug)}</div>` : ''}
+      <div class="s">${esc(it.slug)}${kindTag(it.kind, it)}</div>${title(it.slug) ? `<div class="h">${title(it.slug)}</div>` : ''}
       <div class="qa"><button data-a="resume" data-s="${esc(it.slug)}" ${dis}>▶ החזר לתור</button>
       <label>🕐 <input type="datetime-local" data-a="at" data-s="${esc(it.slug)}" ${dis}></label>
       <button class="x" data-a="cancel" data-s="${esc(it.slug)}" ${dis}>🛑 בטל לגמרי</button></div></div></div>`).join('')}</div>` : '';
   const failBox = failed.length ? `<div class="card qday" style="border-color:var(--critical)"><h2>❌ נכשלו · ${failed.length}</h2>${failed.map(it => `<div class="qi"><div class="t">✗</div><div>
-      <div class="s">${esc(it.slug)}${kindTag(it.kind)}</div><div class="h">${esc(it.error || '')}</div>
+      <div class="s">${esc(it.slug)}${kindTag(it.kind, it)}</div><div class="h">${esc(it.error || '')}</div>
       <div class="qa"><button data-a="retry" data-s="${esc(it.slug)}" ${dis}>↻ נסה שוב</button><button class="x" data-a="cancel" data-s="${esc(it.slug)}" ${dis}>🛑 בטל</button></div></div></div>`).join('')}</div>` : '';
-  const pubBox = pub.length ? fold('qpub', 'פורסמו לאחרונה', pub.map(it => `<div class="qi"><div class="t">✓</div><div><div class="s">${it.permalink ? `<a href="${esc(it.permalink)}" target="_blank" rel="noopener">${esc(it.slug)}</a>` : esc(it.slug)}${kindTag(it.kind)}</div>
+  const pubBox = pub.length ? fold('qpub', 'פורסמו לאחרונה', pub.map(it => `<div class="qi"><div class="t">✓</div><div><div class="s">${it.permalink ? `<a href="${esc(it.permalink)}" target="_blank" rel="noopener">${esc(it.slug)}</a>` : esc(it.slug)}${kindTag(it.kind, it)}</div>
       <div class="h">${it.publishedAt ? dayName(Date.parse(it.publishedAt)) + ' ' + hm(Date.parse(it.publishedAt)) : ''}</div></div></div>`).join(''), `${pub.length} אחרונים`) : '';
-  const C = QS.conf, slotsTxt = C ? `רילים: ${(C.kindSlots?.reel || C.slots).join(' · ')}${C.perDay?.carousel === 0 ? ' · קרוסלות: כבויות' : ` · קרוסלות: ${(C.kindSlots?.carousel || []).join(' · ')}`}` : '';
+  const C = QS.conf, en = C && aconf('en'), slotsTxt = C ? `EZ2.know: ${(C.kindSlots?.reel || C.slots).join(' · ')}${C.perDay?.carousel === 0 ? ' (קרוסלות כבויות)' : ''} · G2.Know: ${(en.kindSlots?.reel || en.slots).join(' · ')}` : '';
+  const qseg = `<div class="filters">${seg('qacct', [['all', 'הכל'], ['he', 'EZ2.know'], ['en', 'G2.Know']], 'חשבון')}</div>`;
   const tokBox = fold('qgh', ghTok() ? 'מפתח הניהול — מחובר ✓' : '🔑 כדי לשנות את התור מכאן — חבר מפתח גיטהאב', `<div class="gh">
       ${ghTok() ? `<p class="note">המפתח שמור רק בדפדפן הזה. להחלפה — הדבק מפתח חדש. לניתוק — מחק ושמור ריק.</p>` : `<p class="note">בלי מפתח רואים את התור אבל לא משנים אותו. עושים את זה פעם אחת בכל מכשיר:</p>
       <ol><li>נכנסים ל-<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token חדש</a></li>
@@ -598,7 +608,8 @@ function renderQueue() {
     <div class="qbar"><small>${sched.length} בתור${held.length ? ` · ${held.length} מושהים` : ''} · ${slotsTxt}<br>המפרסם בענן בודק כל 5 דקות. שינוי כאן נכנס לתוקף מיד.</small>
       <span style="display:flex;gap:8px"><button class="btn" id="qfill" ${dis} style="background:var(--surface-2);color:var(--text-primary);border:1px solid var(--line)">⏩ מלא חורים</button>
       <button class="btn" id="qref" ${QS.busy ? 'disabled' : ''}>${QS.busy ? 'שומר…' : '↻ רענן'}</button></span></div>
-    ${ghTok() ? '' : tokBox}${failBox}${upcoming}${heldBox}${pubBox}${ghTok() ? tokBox : ''}</div>`;
+    ${qseg}
+    ${ghTok() ? '' : `<div class="warn">🔒 הכפתורים אפורים כי הדפדפן הזה עוד לא מחובר. פתח את "חבר מפתח גיטהאב" כאן למטה ועשה את 4 השלבים — פעם אחת.</div>` + tokBox}${failBox}${upcoming}${heldBox}${pubBox}${ghTok() ? tokBox : ''}</div>`;
   wire();
   $('#qref').onclick = async () => { QS.busy = true; renderQueue(); await loadQueue(); QS.busy = false; renderQueue(); };
   $('#qfill').onclick = async () => { if (QS.busy) return; QS.busy = true; renderQueue(); let m;
