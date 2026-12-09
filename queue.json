@@ -173,9 +173,12 @@
     "slug": "alcatraz-escape-1962",
     "kind": "reel",
     "at": "2026-12-09T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-04T17:06:38.068Z",
-    "startedAt": "2026-12-09T11:00:33.056Z"
+    "startedAt": "2026-12-09T11:00:33.056Z",
+    "publishedAt": "2026-12-09T11:01:20.545Z",
+    "mediaId": "18122048066611549",
+    "permalink": "https://www.instagram.com/reel/DgubDW8CKI8/"
   },
   {
     "slug": "oklo-natural-reactor",
