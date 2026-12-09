@@ -199,9 +199,12 @@
     "slug": "emus-beat-army-1932",
     "kind": "reel",
     "at": "2026-12-09T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-04T17:06:39.311Z",
-    "startedAt": "2026-12-09T18:31:04.054Z"
+    "startedAt": "2026-12-09T18:31:04.054Z",
+    "publishedAt": "2026-12-09T18:31:54.327Z",
+    "mediaId": "18142352875733787",
+    "permalink": "https://www.instagram.com/reel/DgvOmzIJdbN/"
   },
   {
     "slug": "tulip-mania-bubble",
