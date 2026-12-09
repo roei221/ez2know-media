@@ -173,8 +173,9 @@
     "slug": "alcatraz-escape-1962",
     "kind": "reel",
     "at": "2026-12-09T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:38.068Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:38.068Z",
+    "startedAt": "2026-12-09T11:00:33.056Z"
   },
   {
     "slug": "oklo-natural-reactor",
