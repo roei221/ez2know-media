@@ -484,5 +484,12 @@
     "at": "2026-12-19T07:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-08T14:10:55.627Z"
+  },
+  {
+    "slug": "seward-folly-alaska",
+    "kind": "reel",
+    "at": "2026-12-19T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-09T09:31:43.893Z"
   }
 ]
