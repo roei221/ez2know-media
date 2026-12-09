@@ -186,8 +186,9 @@
     "slug": "oklo-natural-reactor",
     "kind": "reel",
     "at": "2026-12-09T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:38.634Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:38.634Z",
+    "startedAt": "2026-12-09T15:00:54.206Z"
   },
   {
     "slug": "emus-beat-army-1932",
