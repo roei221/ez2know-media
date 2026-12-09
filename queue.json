@@ -519,5 +519,12 @@
     "at": "2026-12-17T11:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-09T11:01:39.621Z"
+  },
+  {
+    "slug": "entebbe-mercedes",
+    "kind": "reel",
+    "at": "2026-12-17T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-09T11:07:36.388Z"
   }
 ]
