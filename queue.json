@@ -160,8 +160,9 @@
     "slug": "vulovic-fall-survived",
     "kind": "reel",
     "at": "2026-12-09T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:37.334Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:37.334Z",
+    "startedAt": "2026-12-09T07:01:41.072Z"
   },
   {
     "slug": "alcatraz-escape-1962",
