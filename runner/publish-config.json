@@ -24,5 +24,22 @@
     "carousel": [
       "20:30"
     ]
+  },
+  "accounts": {
+    "en": {
+      "_": "G2.Know (en-*), ארה\"ב. 02:00 בשעון ישראל = 19:00 בניו יורק בחורף. טוקן: IG_ACCESS_TOKEN_EN (או המשותף) + IG_USER_ID_EN.",
+      "slots": [
+        "02:00"
+      ],
+      "kindSlots": {
+        "reel": [
+          "02:00"
+        ]
+      },
+      "perDay": {
+        "reel": 1,
+        "carousel": 0
+      }
+    }
   }
 }

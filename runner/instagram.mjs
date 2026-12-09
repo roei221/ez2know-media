@@ -21,7 +21,9 @@
  *   IG_ACCESS_TOKEN · IG_USER_ID · TELEGRAM_BOT_TOKEN · TELEGRAM_CHAT_ID
  *
  * פקודות:
- *   whoami                בודק את הטוקן ומדפיס חשבון ומזהה
+ *   whoami [--acct en]    בודק את הטוקן ומדפיס חשבון ומזהה (en = G2.Know)
+ *   שני חשבונות: סלאג en-… עולה ל-G2.Know (IG_USER_ID_EN, IG_ACCESS_TOKEN_EN או המשותף), במשבצות של accounts.en בקונפיג.
+ *   בלי טוקן/מזהה לחשבון — הפריטים שלו מחכים בתור ולא נכשלים. טיקטוק — רק EZ2.know.
  *   add <slug> [--at "2026-12-04 19:00"] [--now]   מכניס לתור (--now = בלי השהיה, לבדיקה)
  *   list                  התור
  *   cancel <slug>         ביטול (התור מתקדם)
@@ -50,8 +52,15 @@ const CANCELS = join(ROOT, '.ig-cancels.json');          // telegram.mjs כות�
 const LOG = IN_REPO ? null : join(ROOT, 'out', 'ig-run.log');
 
 const conf = JSON.parse(readFileSync(CONF, 'utf8'));
-const TOKEN = () => process.env.IG_ACCESS_TOKEN;
-const IGID = () => process.env.IG_USER_ID;
+/* שני חשבונות (9.12.2026): he = EZ2.know, en = G2.Know. החשבון נגזר מהסלאג (en-…), וכל אחד
+   עם טוקן, מזהה ומשבצות משלו. ACCT = החשבון שהפעולה הנוכחית עובדת עליו. */
+const acctOf = slug => (String(slug).startsWith('en-') ? 'en' : 'he');
+const ACCT_NAME = { he: 'EZ2.know', en: 'G2.Know' };
+let ACCT = 'he';
+const useAcct = a => { ACCT = a || 'he'; };
+const TOKEN = (a = ACCT) => a === 'en' ? (process.env.IG_ACCESS_TOKEN_EN || process.env.IG_ACCESS_TOKEN) : process.env.IG_ACCESS_TOKEN;
+const IGID = (a = ACCT) => a === 'en' ? process.env.IG_USER_ID_EN : process.env.IG_USER_ID;
+const aconf = a => (a === 'en' ? { slots: conf.slots, ...(conf.accounts?.en || {}) } : conf);   // משבצות ותקרה לחשבון
 const HOST = () => (TOKEN()?.startsWith('IG') ? 'https://graph.instagram.com' : 'https://graph.facebook.com');
 const V = conf.apiVersion;
 const REPO = conf.mediaRepo;
@@ -72,14 +81,15 @@ function localDate(ms) { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 
 /* משבצת פנויה: פוסט אחד למשבצת, ולכל סוג תקרה יומית (conf.perDay) — כולל מה שכבר פורסם
    באותו יום. תור ארוך לא מציף את הפיד: הוא נמרח על פני הימים הבאים. */
 const dayKey = ms => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(ms);
-function nextSlot(notBefore, items, kind) {
-  const live = items.filter(x => ['scheduled', 'publishing', 'published'].includes(x.status)).map(x => ({ t: Date.parse(x.at), kind: x.kind }));
-  const cap = conf.perDay?.[kind] ?? conf.slots.length;
-  if (cap === 0) throw new Error(`פרסום ${kind === 'carousel' ? 'קרוסלות' : kind} כבוי כרגע (perDay.${kind} = 0 ב-publish-config.json)`);
+function nextSlot(notBefore, items, kind, acct = 'he') {
+  const C = aconf(acct);
+  const live = items.filter(x => ['scheduled', 'publishing', 'published'].includes(x.status) && (x.acct || acctOf(x.slug)) === acct).map(x => ({ t: Date.parse(x.at), kind: x.kind }));
+  const cap = C.perDay?.[kind] ?? C.slots.length;
+  if (cap === 0) throw new Error(`פרסום ${kind === 'carousel' ? 'קרוסלות' : kind} ב-${ACCT_NAME[acct]} כבוי כרגע (perDay.${kind} = 0 ב-publish-config.json)`);
   let [y, mo, d] = localDate(notBefore);
   for (let day = 0; day < 400; day++) {
     const dt = new Date(Date.UTC(y, mo - 1, d) + day * 864e5);
-    const slots = (conf.kindSlots?.[kind] || conf.slots).map(s => { const [h, mi] = s.split(':').map(Number); return localToMs(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), h, mi); });
+    const slots = (C.kindSlots?.[kind] || C.slots).map(s => { const [h, mi] = s.split(':').map(Number); return localToMs(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), h, mi); });
     const k = dayKey(slots[0]);
     if (live.filter(x => x.kind === kind && dayKey(x.t) === k).length >= cap) continue;
     for (const t of slots) if (t >= notBefore && !live.some(x => Math.abs(x.t - t) < 60e3)) return t;
@@ -205,7 +215,7 @@ function loadPost(slug) {
 
 // ── Instagram API ─────────────────────────────────────────────────────────
 async function api(method, path, params = {}) {
-  if (!TOKEN()) throw new Error('חסר IG_ACCESS_TOKEN');
+  if (!TOKEN()) throw new Error(ACCT === 'en' ? 'חסר טוקן ל-G2.Know' : 'חסר IG_ACCESS_TOKEN');
   const url = new URL(`${HOST()}/${V}/${path}`);
   const body = new URLSearchParams({ ...params, access_token: TOKEN() });
   let res;
@@ -271,13 +281,15 @@ async function publishItem(it) {
 
 /* אחרי ביטול: הפריטים מאותו סוג שאחריו מתקדמים, כל אחד למשבצת הפנויה המוקדמת ביותר.
    רק מקדימים, לעולם לא מאחרים — וגם לא לפני שעברו delayHours מההודעה שלו בטלגרם. */
-function compact(q, kind) {
-  const later = q.filter(x => x.status === 'scheduled' && x.kind === kind).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+const itAcct = x => x.acct || acctOf(x.slug);
+function compact(q, kind, acct = null) {             // acct ריק = שני החשבונות, כל אחד בנפרד
+  if (!acct) return ['he', 'en'].flatMap(a => compact(q, kind, a));
+  const later = q.filter(x => x.status === 'scheduled' && x.kind === kind && itAcct(x) === acct).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   const moved = [];
   for (const it of later) {
     const cur = Date.parse(it.at);
     const notBefore = Math.max(Date.now() + 20 * 60e3, Date.parse(it.addedAt || 0) + conf.delayHours * 36e5);
-    let t; try { t = nextSlot(notBefore, q.filter(x => x !== it), kind); } catch { continue; }
+    let t; try { t = nextSlot(notBefore, q.filter(x => x !== it), kind, acct); } catch { continue; }
     if (t < cur) { it.at = new Date(t).toISOString(); moved.push(`${it.slug}: ${fmt(t)}`); }
   }
   return moved;
@@ -319,6 +331,8 @@ const opt = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null
 if (!IN_REPO && ['add', 'list', 'cancel', 'run', 'sync-runner', 'restage', 'retry', 'hold', 'resume', 'compact'].includes(cmd)) { ensureMediaRepo(); }
 
 if (cmd === 'whoami') {
+  useAcct(opt('--acct') || 'he'); console.log('חשבון:', ACCT_NAME[ACCT]);
+  if (!TOKEN()) throw new Error(ACCT === 'en' ? 'אין טוקן ל-G2.Know (IG_ACCESS_TOKEN_EN או IG_ACCESS_TOKEN)' : 'חסר IG_ACCESS_TOKEN');
   const fields = HOST().includes('instagram') ? 'user_id,username,account_type' : (IGID() ? 'id,username' : 'id,name');
   let me = await api('GET', IGID() && !HOST().includes('instagram') ? IGID() : 'me', { fields });
   if (!IGID() && !HOST().includes('instagram')) {
@@ -330,8 +344,9 @@ if (cmd === 'whoami') {
   }
   console.log(me);
   const id = me.user_id || me.id;
-  if (IGID() && IGID() !== id) console.log(`⚠ IG_USER_ID (${IGID()}) שונה מ-${id}`);
-  if (!IGID()) console.log(`הוסף ל-.env:  IG_USER_ID=${id}`);
+  const idVar = ACCT === 'en' ? 'IG_USER_ID_EN' : 'IG_USER_ID';
+  if (IGID() && IGID() !== id) console.log(`⚠ ${idVar} (${IGID()}) שונה מ-${id}`);
+  if (!IGID()) console.log(`הוסף ל-.env:  ${idVar}=${id}`);
   try { const l = await api('GET', `${id}/content_publishing_limit`, { fields: 'quota_usage,config' }); console.log('מכסת פרסום:', JSON.stringify(l.data?.[0])); } catch (e) { console.log('מכסת פרסום: לא נבדקה —', e.message); }
 
 } else if (cmd === 'sync-runner') {
@@ -344,7 +359,8 @@ if (cmd === 'whoami') {
 } else if (cmd === 'add') {
   if (IN_REPO) throw new Error('add רץ רק מהמחשב');
   const slug = args[0]; if (!slug) throw new Error('שימוש: add <slug>');
-  if (!TOKEN() || !IGID()) throw new Error('חסרים IG_ACCESS_TOKEN או IG_USER_ID ב-.env — לא מכניס לתור פוסט שלא יוכל לעלות');
+  const acct = acctOf(slug); useAcct(acct);
+  if (!TOKEN() || !IGID()) throw new Error(acct === 'en' ? 'חסר IG_USER_ID_EN (ואולי IG_ACCESS_TOKEN_EN) ב-.env — G2.Know עוד לא מחובר לאינסטגרם' : 'חסרים IG_ACCESS_TOKEN או IG_USER_ID ב-.env — לא מכניס לתור פוסט שלא יוכל לעלות');
   const d = describe(slug); checkCaption(d.caption);
   pull();
   if (readQ().some(x => x.slug === slug && ['scheduled', 'publishing', 'published'].includes(x.status))) throw new Error(`${slug} כבר בתור או פורסם`);
@@ -356,14 +372,14 @@ if (cmd === 'whoami') {
     let t;
     if (flag('--now')) t = Date.now() + 60e3;
     else if (opt('--at')) { const [dd, tt] = opt('--at').split(' '); const [y, mo, da] = dd.split('-').map(Number); const [h, mi] = tt.split(':').map(Number); t = localToMs(y, mo, da, h, mi); }
-    else t = nextSlot(Date.now() + conf.delayHours * 36e5, q, d.kind);
-    q.push({ slug, kind: d.kind, at: new Date(t).toISOString(), status: 'scheduled', addedAt: new Date().toISOString() });
+    else t = nextSlot(Date.now() + conf.delayHours * 36e5, q, d.kind, acct);
+    q.push({ slug, acct, kind: d.kind, at: new Date(t).toISOString(), status: 'scheduled', addedAt: new Date().toISOString() });
     return t;
   });
   await afterCancels(cancels);
   console.log(`✓ ${slug} (${d.kind}) יעלה ב-${fmt(at)}`);
   const first = d.caption.split('\n')[0].slice(0, 140);
-  await sendButtons(`📅 ${d.kind === 'reel' ? 'ריל' : 'קרוסלה'} בתור לאינסטגרם\n${slug}\nיעלה: ${fmt(at)}\n\n${first}\n\nלא לגעת = עולה אוטומטית.`, [[{ text: '🛑 בטל', data: `cancel:${slug}` }]])
+  await sendButtons(`📅 ${d.kind === 'reel' ? 'ריל' : 'קרוסלה'} בתור לאינסטגרם — ${ACCT_NAME[acct]}\n${slug}\nיעלה: ${fmt(at)}\n\n${first}\n\nלא לגעת = עולה אוטומטית.`, [[{ text: '🛑 בטל', data: `cancel:${slug}` }]])
     .catch(e => console.log('⚠ הודעת טלגרם לא נשלחה:', e.message));
 
 } else if (cmd === 'retry') {                         // פריט שנכשל חוזר לתור ועולה בריצה הבאה (בלי השהיה נוספת — כבר הוכרז)
@@ -376,7 +392,7 @@ if (cmd === 'whoami') {
 
 } else if (cmd === 'list') {
   if (!IN_REPO) pull();
-  for (const x of readQ()) console.log(`${x.status.padEnd(10)} ${fmt(Date.parse(x.at))}  ${x.kind.padEnd(8)} ${x.slug}${x.permalink ? '  ' + x.permalink : ''}${x.error ? '  ✗ ' + x.error : ''}`);
+  for (const x of readQ()) console.log(`${x.status.padEnd(10)} ${fmt(Date.parse(x.at))}  ${itAcct(x)}  ${x.kind.padEnd(8)} ${x.slug}${x.permalink ? '  ' + x.permalink : ''}${x.error ? '  ✗ ' + x.error : ''}`);
 
 } else if (cmd === 'cancel') {
   const moved = await commitQueue(`queue: - ${args[0]}`, q => {
@@ -402,7 +418,7 @@ if (cmd === 'whoami') {
   const slug = args[0];
   const at = await commitQueue(`queue: resume ${slug}`, q => {
     const it = q.find(x => x.slug === slug && x.status === 'held'); if (!it) throw new Error(`${slug} לא מושהה`);
-    const t = nextSlot(Date.now() + conf.delayHours * 36e5, q, it.kind);
+    const t = nextSlot(Date.now() + conf.delayHours * 36e5, q, it.kind, itAcct(it));
     Object.assign(it, { status: 'scheduled', at: new Date(t).toISOString(), addedAt: new Date().toISOString() }); delete it.heldAt;
     return t;
   });
@@ -418,14 +434,16 @@ if (cmd === 'whoami') {
   if (!IN_REPO && !flag('--local')) { console.log('הפרסום רץ בענן (GitHub Actions בריפו המדיה). להרצה מקומית: run --local'); process.exit(0); }
   pull();
   if (!readQ().some(x => ['scheduled', 'publishing'].includes(x.status))) process.exit(0);   // תור ריק — לא פונים לשום שירות
-  if (!TOKEN() || !IGID()) { console.log('⚠ חסרים IG_ACCESS_TOKEN / IG_USER_ID (ב-GitHub Secrets) — לא נוגעים בתור'); process.exit(0); }
+  const ready = a => !!(TOKEN(a) && IGID(a));         // חשבון בלי טוקן/מזהה — הפריטים שלו מחכים, לא נכשלים
+  if (!ready('he') && !ready('en')) { console.log('⚠ אין טוקן/מזהה לאף חשבון (GitHub Secrets) — לא נוגעים בתור'); process.exit(0); }
 
   // ביטולים + פריטים שנתקעו ב-publishing (ריצה שנקטעה). אחרי 20 דק' בודקים באינסטגרם אם
   // הפריט בכל זאת עלה (לפי הכיתוב); אם לא — מחזירים לתור.
   let cancels;
   await commitQueue('queue: cancels/stuck', async q => {
     cancels = await absorbCancels(q);
-    for (const it of q.filter(x => x.status === 'publishing' && Date.now() - Date.parse(x.startedAt || 0) > 20 * 60e3)) {
+    for (const it of q.filter(x => x.status === 'publishing' && Date.now() - Date.parse(x.startedAt || 0) > 20 * 60e3 && ready(itAcct(x)))) {
+      useAcct(itAcct(it));
       try {
         const cap = loadPost(it.slug).caption.trim();
         const { data = [] } = await api('GET', `${IGID()}/media`, { fields: 'caption,permalink,timestamp', limit: '15' });
@@ -437,9 +455,10 @@ if (cmd === 'whoami') {
   });
   await afterCancels(cancels);
 
-  const due = readQ().filter(x => x.status === 'scheduled' && Date.parse(x.at) <= Date.now()).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const due = readQ().filter(x => x.status === 'scheduled' && Date.parse(x.at) <= Date.now() && ready(itAcct(x))).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   if (!due.length) { if (dry) console.log('אין פריטים שהגיע זמנם'); process.exit(0); }
   const slug = due[0].slug;                           // פריט אחד לריצה — לא מציפים את הפיד
+  const acct = itAcct(due[0]); useAcct(acct); const tag = acct === 'en' ? ' (G2.Know)' : '';
   if (dry) { const p = loadPost(slug); checkCaption(p.caption); console.log(`[dry] היה מפרסם ${slug} (${p.kind})`); process.exit(0); }
 
   await commitQueue(`queue: publishing ${slug}`, q => { Object.assign(q.find(x => x.slug === slug && x.status === 'scheduled') || {}, { status: 'publishing', startedAt: new Date().toISOString() }); });
@@ -452,12 +471,12 @@ if (cmd === 'whoami') {
   });
   if (err) {
     log('✗ נכשל:', slug, err.message);
-    await sendMessage(`❌ הפרסום נכשל — ${slug}\n${err.message}\n\nלנסות שוב: node tools/instagram.mjs retry ${slug}`, { mode: null }).catch(() => {});
+    await sendMessage(`❌ הפרסום נכשל${tag} — ${slug}\n${err.message}\n\nלנסות שוב: node tools/instagram.mjs retry ${slug}`, { mode: null }).catch(() => {});
   } else {
     log('✓ פורסם:', slug, res.permalink);
     const p = loadPost(slug);
     let tt = '';
-    if (tiktokReady()) {                               // אותו פוסט → טיוטה בטיקטוק. כישלון לא נוגע באינסטגרם
+    if (acct === 'he' && tiktokReady()) {             // אותו פוסט → טיוטה בטיקטוק (רק EZ2.know). כישלון לא נוגע באינסטגרם
       let tr, te;
       try { tr = await tiktokSend(slug, p, { videoUrl: `https://github.com/${REPO}/releases/download/${RELEASE}/${p.video}` }); } catch (e) { te = e; }
       await commitQueue(`queue: tiktok ${slug}`, q => {
@@ -473,7 +492,7 @@ if (cmd === 'whoami') {
       }
       try { if ((await tiktokAuth()).rotated) tt += '\n\n⚠ טוקן הרענון של טיקטוק התחלף — צריך לעדכן את TIKTOK_REFRESH_TOKEN'; } catch {}
     }
-    await sendMessage(`✅ פורסם באינסטגרם — ${slug}\n${res.permalink}${tt}`, { mode: null }).catch(() => {});
+    await sendMessage(`✅ פורסם באינסטגרם${tag} — ${slug}\n${res.permalink}${tt}`, { mode: null }).catch(() => {});
     if (p.video) try { gh('release', 'delete-asset', RELEASE, p.video, '-y', '-R', REPO); } catch {}   // לא צריך יותר
   }
 
