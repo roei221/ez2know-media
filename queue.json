@@ -212,8 +212,9 @@
     "slug": "tulip-mania-bubble",
     "kind": "reel",
     "at": "2026-12-10T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:39.922Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:39.922Z",
+    "startedAt": "2026-12-10T07:02:53.308Z"
   },
   {
     "slug": "hachiko-shibuya",
