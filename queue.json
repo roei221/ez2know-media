@@ -251,9 +251,12 @@
     "slug": "comet-square-windows",
     "kind": "reel",
     "at": "2026-12-10T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-04T17:06:41.646Z",
-    "startedAt": "2026-12-10T18:33:50.353Z"
+    "startedAt": "2026-12-10T18:33:50.353Z",
+    "publishedAt": "2026-12-10T18:34:39.626Z",
+    "mediaId": "18143180893728729",
+    "permalink": "https://www.instagram.com/reel/DgxztoRB_-Q/"
   },
   {
     "slug": "pied-piper-hamelin",
