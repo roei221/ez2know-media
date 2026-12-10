@@ -212,9 +212,12 @@
     "slug": "tulip-mania-bubble",
     "kind": "reel",
     "at": "2026-12-10T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-04T17:06:39.922Z",
-    "startedAt": "2026-12-10T07:02:53.308Z"
+    "startedAt": "2026-12-10T07:02:53.308Z",
+    "publishedAt": "2026-12-10T07:03:38.772Z",
+    "mediaId": "18055883762619115",
+    "permalink": "https://www.instagram.com/reel/DgwkpaYAv_N/"
   },
   {
     "slug": "hachiko-shibuya",
