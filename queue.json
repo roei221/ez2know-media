@@ -251,8 +251,9 @@
     "slug": "comet-square-windows",
     "kind": "reel",
     "at": "2026-12-10T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:41.646Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:41.646Z",
+    "startedAt": "2026-12-10T18:33:50.353Z"
   },
   {
     "slug": "pied-piper-hamelin",
