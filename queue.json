@@ -238,8 +238,9 @@
     "slug": "coca-cola-medicine",
     "kind": "reel",
     "at": "2026-12-10T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:41.046Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:41.046Z",
+    "startedAt": "2026-12-10T15:03:53.687Z"
   },
   {
     "slug": "comet-square-windows",
