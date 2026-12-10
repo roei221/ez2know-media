@@ -225,8 +225,9 @@
     "slug": "hachiko-shibuya",
     "kind": "reel",
     "at": "2026-12-10T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:40.459Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:40.459Z",
+    "startedAt": "2026-12-10T11:02:00.787Z"
   },
   {
     "slug": "coca-cola-medicine",
