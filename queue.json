@@ -225,9 +225,12 @@
     "slug": "hachiko-shibuya",
     "kind": "reel",
     "at": "2026-12-10T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-04T17:06:40.459Z",
-    "startedAt": "2026-12-10T11:02:00.787Z"
+    "startedAt": "2026-12-10T11:02:00.787Z",
+    "publishedAt": "2026-12-10T11:02:46.910Z",
+    "mediaId": "18115570511232623",
+    "permalink": "https://www.instagram.com/reel/DgxAAMCB8xa/"
   },
   {
     "slug": "coca-cola-medicine",
