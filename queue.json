@@ -303,9 +303,12 @@
     "slug": "wallstreet-stuyvesant-palisade",
     "kind": "reel",
     "at": "2026-12-11T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-05T10:21:43.590Z",
-    "startedAt": "2026-12-11T18:33:31.176Z"
+    "startedAt": "2026-12-11T18:33:31.176Z",
+    "publishedAt": "2026-12-11T18:34:18.911Z",
+    "mediaId": "18213073054369031",
+    "permalink": "https://www.instagram.com/reel/Dg0YeIOBT_3/"
   },
   {
     "slug": "nudge-defaults",
