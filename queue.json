@@ -410,8 +410,9 @@
     "slug": "moon-landing-hoax",
     "kind": "reel",
     "at": "2026-12-12T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T11:30:42.544Z"
+    "status": "cancelled",
+    "addedAt": "2026-12-05T11:30:42.544Z",
+    "cancelledAt": "2026-12-11T13:49:12.171Z"
   },
   {
     "slug": "deep-work-residue",
