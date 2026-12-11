@@ -277,8 +277,9 @@
     "slug": "lego-spill-ocean",
     "kind": "reel",
     "at": "2026-12-11T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:42.886Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:42.886Z",
+    "startedAt": "2026-12-11T11:00:06.438Z"
   },
   {
     "slug": "boiling-river-amazon",
