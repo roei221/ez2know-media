@@ -598,7 +598,7 @@ function renderQueue() {
   const qseg = `<div class="filters">${seg('qacct', [['all', 'הכל'], ['he', 'EZ2.know'], ['en', 'G2.Know']], 'חשבון')}</div>`;
   const tokBox = fold('qgh', ghTok() ? 'מפתח הניהול — מחובר ✓' : '🔑 כדי לשנות את התור מכאן — חבר מפתח גיטהאב', `<div class="gh">
       ${ghTok() ? `<p class="note">המפתח שמור רק בדפדפן הזה. להחלפה — הדבק מפתח חדש. לניתוק — מחק ושמור ריק.</p>` : `<p class="note">בלי מפתח רואים את התור אבל לא משנים אותו. עושים את זה פעם אחת בכל מכשיר:</p>
-      <ol><li>נכנסים ל-<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token חדש</a></li>
+      <ol><li>נכנסים ל-<a href="https://github.com/settings/personal-access-tokens/new?name=ez2k-app&description=EZ2.know+upload+queue&target_name=roei221&expires_in=365&contents=write" target="_blank" rel="noopener">github.com → Fine-grained token חדש</a></li>
       <li>Repository access: <b>Only select repositories</b> → <b>ez2know-media</b> בלבד</li>
       <li>Permissions → Repository → <b>Contents: Read and write</b> (שום הרשאה אחרת)</li>
       <li>תוקף: שנה. Generate → מעתיקים ומדביקים כאן</li></ol>`}
