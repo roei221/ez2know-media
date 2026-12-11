@@ -290,9 +290,12 @@
     "slug": "boiling-river-amazon",
     "kind": "reel",
     "at": "2026-12-11T15:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-04T17:06:43.395Z",
-    "startedAt": "2026-12-11T15:00:24.500Z"
+    "startedAt": "2026-12-11T15:00:24.500Z",
+    "publishedAt": "2026-12-11T15:01:33.978Z",
+    "mediaId": "18151335358603238",
+    "permalink": "https://www.instagram.com/reel/Dg0AFVRT6rQ/"
   },
   {
     "slug": "wallstreet-stuyvesant-palisade",
