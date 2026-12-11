@@ -521,7 +521,7 @@ const QACT = {
   cancel: (q, slug) => { const it = q.find(x => x.slug === slug && ['scheduled', 'held'].includes(x.status)); if (!it) throw new Error('הפריט כבר לא בתור'); Object.assign(it, { status: 'cancelled', cancelledAt: new Date().toISOString() }); return `בוטל: ${slug}`; },
   resume: (q, slug) => { const it = q.find(x => x.slug === slug && x.status === 'held'); if (!it) throw new Error('הפריט לא מושהה');
     const t = nextFree(q.filter(x => x !== it), it.kind, Date.now() + (QS.conf.delayHours || 3) * 36e5, acctOf(it));
-    Object.assign(it, { status: 'scheduled', at: new Date(t).toISOString(), addedAt: new Date().toISOString() }); delete it.heldAt; return `חזר לתור: ${slug} — ${dayName(t)} ${hm(t)}`; },
+    Object.assign(it, { status: 'scheduled', at: new Date(t).toISOString(), addedAt: new Date().toISOString() }); delete it.heldAt; delete it.pin; return `חזר לתור: ${slug} — ${dayName(t)} ${hm(t)}`; },
   retry: (q, slug) => { const it = q.find(x => x.slug === slug && x.status === 'failed'); if (!it) throw new Error('הפריט לא במצב נכשל');
     Object.assign(it, { status: 'scheduled', retries: (it.retries || 0) + 1, lastError: it.error, at: new Date(Date.now() + MIN_LEAD).toISOString() }); delete it.error; return `ינסה שוב בעוד ~20 דק׳: ${slug}`; },
   move: (q, slug, dir) => {                        // ↑↓ = החלפת מועד עם השכן בתור
@@ -529,13 +529,13 @@ const QACT = {
     const s = q.filter(x => x.status === 'scheduled' && acctOf(x) === acctOf(me)).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));   // מחליפים רק בתוך אותו חשבון
     const i = s.indexOf(me), j = i + dir; if (i < 0 || j < 0 || j >= s.length) return false;
     if (Math.min(Date.parse(s[i].at), Date.parse(s[j].at)) < Date.now() + MIN_LEAD) throw new Error('אחד המועדים בעוד פחות מ-20 דקות — לא מזיזים');
-    [s[i].at, s[j].at] = [s[j].at, s[i].at]; return `הוחלפו: ${s[i].slug} ↔ ${s[j].slug}`;
+    [s[i].at, s[j].at] = [s[j].at, s[i].at]; delete s[i].pin; delete s[j].pin; return `הוחלפו: ${s[i].slug} ↔ ${s[j].slug}`;
   },
   compact: q => {                                  // ממלא משבצות שהתפנו — כמו compact בכלי: רק מקדים, אף פעם לא מאחר
     const moved = [];
     for (const acct of ['he', 'en']) for (const kind of ['reel', 'carousel']) {
       if ((aconf(acct).perDay?.[kind] ?? 1) === 0) continue;
-      for (const it of q.filter(x => x.status === 'scheduled' && x.kind === kind && acctOf(x) === acct).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))) {
+      for (const it of q.filter(x => x.status === 'scheduled' && x.kind === kind && acctOf(x) === acct && !x.pin).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))) {
         const nb = Math.max(Date.now() + MIN_LEAD, Date.parse(it.addedAt || 0) + (QS.conf.delayHours || 3) * 36e5);
         let t; try { t = nextFree(q.filter(x => x !== it), kind, nb, acct); } catch { continue; }
         if (t < Date.parse(it.at)) { it.at = new Date(t).toISOString(); moved.push(it.slug); }
@@ -549,7 +549,7 @@ const QACT = {
     const it = q.find(x => x.slug === slug && ['scheduled', 'held'].includes(x.status)); if (!it) throw new Error('הפריט כבר לא בתור');
     const other = q.find(x => x !== it && x.status === 'scheduled' && acctOf(x) === acctOf(it) && Math.abs(Date.parse(x.at) - t) < 60e3);
     if (other) { if (it.status !== 'scheduled') throw new Error(`המועד תפוס על ידי ${other.slug}`); other.at = it.at; }
-    Object.assign(it, { status: 'scheduled', at: new Date(t).toISOString() }); delete it.heldAt;
+    Object.assign(it, { status: 'scheduled', at: new Date(t).toISOString(), pin: true }); delete it.heldAt;   // מועד ידני = נעוץ, "מלא חורים" לא מזיז
     return `${slug} — ${dayName(t)} ${hm(t)}${other ? ` (הוחלף עם ${other.slug})` : ''}`;
   },
 };
@@ -564,7 +564,7 @@ function renderQueue() {
   if (!QS.items && !QS.err) { app.innerHTML = `<div class="wrap">${head()}<div class="empty">טוען את התור…</div></div>`; wire(); loadQueue().then(renderQueue); return; }
   const can = !!ghTok() && !QS.busy, qa = QS.items || [];
   const QA = S.qacct || 'all', q = QA === 'all' ? qa : qa.filter(x => acctOf(x) === QA);
-  const acTag = x => acctOf(x) === 'en' ? '<span class="kind en">G2K</span>' : '';
+  const acTag = x => (acctOf(x) === 'en' ? '<span class="kind en">G2K</span>' : '') + (x.pin && x.status === 'scheduled' ? '<span class="kind" title="מועד קבוע — מלא חורים לא מזיז">📌</span>' : '');
   const title = s => esc(D.meta?.[s]?.hook || '');
   const kindTag = (k, x) => `<span class="kind ${k === 'reel' ? 'r' : ''}">${k === 'reel' ? 'ריל' : 'קרוסלה'}</span>${x ? acTag(x) : ''}`;
   const sched = q.filter(x => ['scheduled', 'publishing'].includes(x.status)).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
