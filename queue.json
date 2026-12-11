@@ -662,5 +662,13 @@
     "at": "2026-12-18T00:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-11T14:10:05.272Z"
+  },
+  {
+    "slug": "en-chicago-river-reversed",
+    "acct": "en",
+    "kind": "reel",
+    "at": "2026-12-19T00:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-11T14:10:54.046Z"
   }
 ]
