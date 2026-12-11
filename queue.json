@@ -303,8 +303,9 @@
     "slug": "wallstreet-stuyvesant-palisade",
     "kind": "reel",
     "at": "2026-12-11T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T10:21:43.590Z"
+    "status": "publishing",
+    "addedAt": "2026-12-05T10:21:43.590Z",
+    "startedAt": "2026-12-11T18:33:31.176Z"
   },
   {
     "slug": "nudge-defaults",
