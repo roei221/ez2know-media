@@ -24,6 +24,7 @@
  *   whoami [--acct en]    בודק את הטוקן ומדפיס חשבון ומזהה (en = G2.Know)
  *   שני חשבונות: סלאג en-… עולה ל-G2.Know (IG_USER_ID_EN, IG_ACCESS_TOKEN_EN או המשותף), במשבצות של accounts.en בקונפיג.
  *   בלי טוקן/מזהה לחשבון — הפריטים שלו מחכים בתור ולא נכשלים. טיקטוק — רק EZ2.know.
+ *   (מועד ידני — --at או מהאפליקציה — ננעץ: pin, ו-compact לא מקדים אותו)
  *   add <slug> [--at "2026-12-04 19:00"] [--now]   מכניס לתור (--now = בלי השהיה, לבדיקה)
  *   list                  התור
  *   cancel <slug>         ביטול (התור מתקדם)
@@ -284,7 +285,7 @@ async function publishItem(it) {
 const itAcct = x => x.acct || acctOf(x.slug);
 function compact(q, kind, acct = null) {             // acct ריק = שני החשבונות, כל אחד בנפרד
   if (!acct) return ['he', 'en'].flatMap(a => compact(q, kind, a));
-  const later = q.filter(x => x.status === 'scheduled' && x.kind === kind && itAcct(x) === acct).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const later = q.filter(x => x.status === 'scheduled' && x.kind === kind && itAcct(x) === acct && !x.pin).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   const moved = [];
   for (const it of later) {
     const cur = Date.parse(it.at);
@@ -373,7 +374,7 @@ if (cmd === 'whoami') {
     if (flag('--now')) t = Date.now() + 60e3;
     else if (opt('--at')) { const [dd, tt] = opt('--at').split(' '); const [y, mo, da] = dd.split('-').map(Number); const [h, mi] = tt.split(':').map(Number); t = localToMs(y, mo, da, h, mi); }
     else t = nextSlot(Date.now() + conf.delayHours * 36e5, q, d.kind, acct);
-    q.push({ slug, acct, kind: d.kind, at: new Date(t).toISOString(), status: 'scheduled', addedAt: new Date().toISOString() });
+    q.push({ slug, acct, ...(opt('--at') ? { pin: true } : {}), kind: d.kind, at: new Date(t).toISOString(), status: 'scheduled', addedAt: new Date().toISOString() });
     return t;
   });
   await afterCancels(cancels);
@@ -419,7 +420,7 @@ if (cmd === 'whoami') {
   const at = await commitQueue(`queue: resume ${slug}`, q => {
     const it = q.find(x => x.slug === slug && x.status === 'held'); if (!it) throw new Error(`${slug} לא מושהה`);
     const t = nextSlot(Date.now() + conf.delayHours * 36e5, q, it.kind, itAcct(it));
-    Object.assign(it, { status: 'scheduled', at: new Date(t).toISOString(), addedAt: new Date().toISOString() }); delete it.heldAt;
+    Object.assign(it, { status: 'scheduled', at: new Date(t).toISOString(), addedAt: new Date().toISOString() }); delete it.heldAt; delete it.pin;
     return t;
   });
   console.log(`✓ ${slug} חזר לתור — ${fmt(at)}`);
