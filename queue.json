@@ -670,5 +670,13 @@
     "at": "2026-12-19T00:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-11T14:10:54.046Z"
+  },
+  {
+    "slug": "en-seward-alaska",
+    "acct": "en",
+    "kind": "reel",
+    "at": "2026-12-20T00:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-11T14:11:06.385Z"
   }
 ]
