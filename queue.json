@@ -264,8 +264,9 @@
     "slug": "pied-piper-hamelin",
     "kind": "reel",
     "at": "2026-12-11T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-04T17:06:42.360Z"
+    "status": "publishing",
+    "addedAt": "2026-12-04T17:06:42.360Z",
+    "startedAt": "2026-12-11T07:04:18.871Z"
   },
   {
     "slug": "lego-spill-ocean",
