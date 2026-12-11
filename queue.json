@@ -678,5 +678,14 @@
     "at": "2026-12-20T00:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-11T14:11:06.385Z"
+  },
+  {
+    "slug": "en-times-square-ball-drop",
+    "acct": "en",
+    "pin": true,
+    "kind": "reel",
+    "at": "2026-12-31T00:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-11T14:11:19.451Z"
   }
 ]
