@@ -264,9 +264,12 @@
     "slug": "pied-piper-hamelin",
     "kind": "reel",
     "at": "2026-12-11T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-04T17:06:42.360Z",
-    "startedAt": "2026-12-11T07:04:18.871Z"
+    "startedAt": "2026-12-11T07:04:18.871Z",
+    "publishedAt": "2026-12-11T07:05:07.638Z",
+    "mediaId": "17972830551192552",
+    "permalink": "https://www.instagram.com/reel/DgzJmYkhI_2/"
   },
   {
     "slug": "lego-spill-ocean",
