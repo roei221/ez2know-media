@@ -624,8 +624,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-12T00:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-11T14:04:58.049Z"
+    "status": "publishing",
+    "addedAt": "2026-12-11T14:04:58.049Z",
+    "startedAt": "2026-12-12T00:04:31.466Z"
   },
   {
     "slug": "en-seattle-underground",
