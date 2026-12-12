@@ -464,8 +464,9 @@
     "slug": "sanfrancisco-niantic-hull",
     "kind": "reel",
     "at": "2026-12-12T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T12:56:25.522Z"
+    "status": "publishing",
+    "addedAt": "2026-12-05T12:56:25.522Z",
+    "startedAt": "2026-12-12T15:04:02.724Z"
   },
   {
     "slug": "hezekiah-siloam-tunnel",
