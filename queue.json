@@ -477,8 +477,9 @@
     "slug": "hezekiah-siloam-tunnel",
     "kind": "reel",
     "at": "2026-12-12T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-06T10:31:48.073Z"
+    "status": "publishing",
+    "addedAt": "2026-12-06T10:31:48.073Z",
+    "startedAt": "2026-12-12T18:33:58.382Z"
   },
   {
     "slug": "roebling-caisson-bends",
