@@ -477,9 +477,12 @@
     "slug": "hezekiah-siloam-tunnel",
     "kind": "reel",
     "at": "2026-12-12T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-06T10:31:48.073Z",
-    "startedAt": "2026-12-12T18:33:58.382Z"
+    "startedAt": "2026-12-12T18:33:58.382Z",
+    "publishedAt": "2026-12-12T18:34:45.253Z",
+    "mediaId": "18083374667729695",
+    "permalink": "https://www.instagram.com/reel/Dg29UUITVu-/"
   },
   {
     "slug": "roebling-caisson-bends",
