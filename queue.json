@@ -464,9 +464,12 @@
     "slug": "sanfrancisco-niantic-hull",
     "kind": "reel",
     "at": "2026-12-12T15:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-05T12:56:25.522Z",
-    "startedAt": "2026-12-12T15:04:02.724Z"
+    "startedAt": "2026-12-12T15:04:02.724Z",
+    "publishedAt": "2026-12-12T15:04:58.788Z",
+    "mediaId": "18142598260653570",
+    "permalink": "https://www.instagram.com/reel/Dg2lSvoMLkW/"
   },
   {
     "slug": "hezekiah-siloam-tunnel",
