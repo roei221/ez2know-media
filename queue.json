@@ -624,9 +624,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-12T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-11T14:04:58.049Z",
-    "startedAt": "2026-12-12T00:04:31.466Z"
+    "startedAt": "2026-12-12T00:04:31.466Z",
+    "publishedAt": "2026-12-12T00:06:12.354Z",
+    "mediaId": "18084930200755127",
+    "permalink": "https://www.instagram.com/reel/Dg0-dJysppu/"
   },
   {
     "slug": "en-seattle-underground",
