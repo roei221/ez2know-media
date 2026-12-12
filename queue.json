@@ -451,9 +451,12 @@
     "slug": "nasseri-airport-terminal",
     "kind": "reel",
     "at": "2026-12-12T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-05T11:46:04.973Z",
-    "startedAt": "2026-12-12T11:04:34.802Z"
+    "startedAt": "2026-12-12T11:04:34.802Z",
+    "publishedAt": "2026-12-12T11:05:37.387Z",
+    "mediaId": "17970785423984908",
+    "permalink": "https://www.instagram.com/reel/Dg2J5HJCP1s/"
   },
   {
     "slug": "sanfrancisco-niantic-hull",
