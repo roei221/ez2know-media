@@ -451,8 +451,9 @@
     "slug": "nasseri-airport-terminal",
     "kind": "reel",
     "at": "2026-12-12T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-05T11:46:04.973Z"
+    "status": "publishing",
+    "addedAt": "2026-12-05T11:46:04.973Z",
+    "startedAt": "2026-12-12T11:04:34.802Z"
   },
   {
     "slug": "sanfrancisco-niantic-hull",
