@@ -516,9 +516,12 @@
     "slug": "nauru-phosphate-island",
     "kind": "reel",
     "at": "2026-12-13T15:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-06T12:52:10.702Z",
-    "startedAt": "2026-12-13T15:03:57.954Z"
+    "startedAt": "2026-12-13T15:03:57.954Z",
+    "publishedAt": "2026-12-13T15:04:46.086Z",
+    "mediaId": "18085675661352590",
+    "permalink": "https://www.instagram.com/reel/Dg5KFIcBgjX/"
   },
   {
     "slug": "ben-yehuda-hebrew",
