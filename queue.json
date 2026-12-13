@@ -490,9 +490,12 @@
     "slug": "roebling-caisson-bends",
     "kind": "reel",
     "at": "2026-12-13T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-06T11:39:32.511Z",
-    "startedAt": "2026-12-13T07:02:58.536Z"
+    "startedAt": "2026-12-13T07:02:58.536Z",
+    "publishedAt": "2026-12-13T07:03:43.929Z",
+    "mediaId": "17997418032025924",
+    "permalink": "https://www.instagram.com/reel/Dg4TCEmulOs/"
   },
   {
     "slug": "nyos-crater-cloud",
