@@ -837,5 +837,13 @@
     "at": "2026-12-22T00:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-13T15:20:39.394Z"
+  },
+  {
+    "slug": "en-brooklyn-bridge-elephants",
+    "acct": "en",
+    "kind": "reel",
+    "at": "2026-12-23T00:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-13T15:30:49.925Z"
   }
 ]
