@@ -490,8 +490,9 @@
     "slug": "roebling-caisson-bends",
     "kind": "reel",
     "at": "2026-12-13T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-06T11:39:32.511Z"
+    "status": "publishing",
+    "addedAt": "2026-12-06T11:39:32.511Z",
+    "startedAt": "2026-12-13T07:02:58.536Z"
   },
   {
     "slug": "nyos-crater-cloud",
