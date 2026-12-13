@@ -529,9 +529,12 @@
     "slug": "ben-yehuda-hebrew",
     "kind": "reel",
     "at": "2026-12-13T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-07T14:04:05.971Z",
-    "startedAt": "2026-12-13T18:31:15.468Z"
+    "startedAt": "2026-12-13T18:31:15.468Z",
+    "publishedAt": "2026-12-13T18:32:03.666Z",
+    "mediaId": "18019043474977574",
+    "permalink": "https://www.instagram.com/reel/Dg5hzvHiIbl/"
   },
   {
     "slug": "zuiderzee-afsluitdijk",
