@@ -660,9 +660,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-13T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-11T14:05:14.256Z",
-    "startedAt": "2026-12-13T00:02:53.257Z"
+    "startedAt": "2026-12-13T00:02:53.257Z",
+    "publishedAt": "2026-12-13T00:04:19.260Z",
+    "mediaId": "17973696437966030",
+    "permalink": "https://www.instagram.com/reel/Dg3jDVNhPNk/"
   },
   {
     "slug": "en-shopping-cart-goldman",
