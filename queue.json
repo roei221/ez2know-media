@@ -503,8 +503,9 @@
     "slug": "nyos-crater-cloud",
     "kind": "reel",
     "at": "2026-12-13T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-06T12:24:25.373Z"
+    "status": "publishing",
+    "addedAt": "2026-12-06T12:24:25.373Z",
+    "startedAt": "2026-12-13T11:03:06.023Z"
   },
   {
     "slug": "nauru-phosphate-island",
