@@ -929,5 +929,13 @@
     "at": "2026-12-21T07:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-14T15:49:08.137Z"
+  },
+  {
+    "slug": "neuschwanstein-ludwig",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2026-12-21T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-14T15:51:00.297Z"
   }
 ]
