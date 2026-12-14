@@ -581,8 +581,9 @@
     "slug": "oak-money-pit",
     "kind": "reel",
     "at": "2026-12-14T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-07T14:49:31.541Z"
+    "status": "publishing",
+    "addedAt": "2026-12-07T14:49:31.541Z",
+    "startedAt": "2026-12-14T18:30:11.689Z"
   },
   {
     "slug": "pig-san-juan-1859",
