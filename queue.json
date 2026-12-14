@@ -568,8 +568,9 @@
     "slug": "ether-dome-1846",
     "kind": "reel",
     "at": "2026-12-14T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-07T14:27:58.145Z"
+    "status": "publishing",
+    "addedAt": "2026-12-07T14:27:58.145Z",
+    "startedAt": "2026-12-14T15:03:38.497Z"
   },
   {
     "slug": "oak-money-pit",
