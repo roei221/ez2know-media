@@ -555,8 +555,9 @@
     "slug": "babel-etemenanki",
     "kind": "reel",
     "at": "2026-12-14T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-07T14:14:28.469Z"
+    "status": "publishing",
+    "addedAt": "2026-12-07T14:14:28.469Z",
+    "startedAt": "2026-12-14T11:02:26.762Z"
   },
   {
     "slug": "ether-dome-1846",
