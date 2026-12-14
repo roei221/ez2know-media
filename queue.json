@@ -542,8 +542,9 @@
     "slug": "zuiderzee-afsluitdijk",
     "kind": "reel",
     "at": "2026-12-14T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-07T14:05:11.168Z"
+    "status": "publishing",
+    "addedAt": "2026-12-07T14:05:11.168Z",
+    "startedAt": "2026-12-14T07:04:00.316Z"
   },
   {
     "slug": "babel-etemenanki",
