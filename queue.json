@@ -581,9 +581,12 @@
     "slug": "oak-money-pit",
     "kind": "reel",
     "at": "2026-12-14T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-07T14:49:31.541Z",
-    "startedAt": "2026-12-14T18:30:11.689Z"
+    "startedAt": "2026-12-14T18:30:11.689Z",
+    "publishedAt": "2026-12-14T18:30:59.324Z",
+    "mediaId": "18017248781776386",
+    "permalink": "https://www.instagram.com/reel/Dg8GeYIBPno/"
   },
   {
     "slug": "pig-san-juan-1859",
