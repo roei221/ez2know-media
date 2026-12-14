@@ -937,5 +937,13 @@
     "at": "2026-12-21T11:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-14T15:51:00.297Z"
+  },
+  {
+    "slug": "suez-canal-dig",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2026-12-21T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-14T15:51:38.411Z"
   }
 ]
