@@ -696,8 +696,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-14T00:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-11T14:05:32.700Z"
+    "status": "publishing",
+    "addedAt": "2026-12-11T14:05:32.700Z",
+    "startedAt": "2026-12-14T00:00:33.210Z"
   },
   {
     "slug": "en-centralia-fire",
