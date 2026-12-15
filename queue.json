@@ -762,8 +762,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-15T17:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-11T14:06:14.704Z"
+    "status": "publishing",
+    "addedAt": "2026-12-11T14:06:14.704Z",
+    "startedAt": "2026-12-15T17:00:24.406Z"
   },
   {
     "slug": "en-hoover-dam-cooling",
