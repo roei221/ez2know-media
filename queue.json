@@ -594,9 +594,12 @@
     "slug": "pig-san-juan-1859",
     "kind": "reel",
     "at": "2026-12-15T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-07T16:49:43.311Z",
-    "startedAt": "2026-12-15T07:03:04.039Z"
+    "startedAt": "2026-12-15T07:03:04.039Z",
+    "publishedAt": "2026-12-15T07:03:54.315Z",
+    "mediaId": "18096480035700098",
+    "permalink": "https://www.instagram.com/reel/Dg9cowPB2OQ/"
   },
   {
     "slug": "hans-island-whisky-war",
