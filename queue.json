@@ -620,9 +620,12 @@
     "slug": "crane-climbs-itself",
     "kind": "reel",
     "at": "2026-12-15T15:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-07T17:17:28.313Z",
-    "startedAt": "2026-12-15T15:02:36.128Z"
+    "startedAt": "2026-12-15T15:02:36.128Z",
+    "publishedAt": "2026-12-15T15:03:44.062Z",
+    "mediaId": "18031865921866530",
+    "permalink": "https://www.instagram.com/reel/Dg-Thcqu_A3/"
   },
   {
     "slug": "gimli-glider",
