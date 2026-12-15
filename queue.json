@@ -1003,5 +1003,13 @@
     "at": "2026-12-22T17:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-15T13:10:06.455Z"
+  },
+  {
+    "slug": "herodion-mountain",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2026-12-22T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-15T13:28:20.044Z"
   }
 ]
