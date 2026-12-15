@@ -1019,5 +1019,13 @@
     "at": "2026-12-22T00:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-15T13:34:31.094Z"
+  },
+  {
+    "slug": "brunelleschi-duomo-florence",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2026-12-22T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-15T13:39:40.231Z"
   }
 ]
