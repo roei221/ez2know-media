@@ -1027,5 +1027,13 @@
     "at": "2026-12-22T11:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-15T13:39:40.231Z"
+  },
+  {
+    "slug": "chunnel-1990",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2026-12-22T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-15T13:40:53.806Z"
   }
 ]
