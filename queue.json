@@ -633,9 +633,12 @@
     "slug": "gimli-glider",
     "kind": "reel",
     "at": "2026-12-15T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-08T12:03:02.055Z",
-    "startedAt": "2026-12-15T18:34:53.208Z"
+    "startedAt": "2026-12-15T18:34:53.208Z",
+    "publishedAt": "2026-12-15T18:36:11.965Z",
+    "mediaId": "18113900576305781",
+    "permalink": "https://www.instagram.com/reel/Dg-r3aBAwB7/"
   },
   {
     "slug": "drip-irrigation-blass",
