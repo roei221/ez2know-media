@@ -607,8 +607,9 @@
     "slug": "hans-island-whisky-war",
     "kind": "reel",
     "at": "2026-12-15T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-07T17:12:00.801Z"
+    "status": "publishing",
+    "addedAt": "2026-12-07T17:12:00.801Z",
+    "startedAt": "2026-12-15T11:03:16.959Z"
   },
   {
     "slug": "crane-climbs-itself",
