@@ -620,8 +620,9 @@
     "slug": "crane-climbs-itself",
     "kind": "reel",
     "at": "2026-12-15T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-07T17:17:28.313Z"
+    "status": "publishing",
+    "addedAt": "2026-12-07T17:17:28.313Z",
+    "startedAt": "2026-12-15T15:02:36.128Z"
   },
   {
     "slug": "gimli-glider",
