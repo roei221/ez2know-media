@@ -762,9 +762,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-15T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-11T14:06:14.704Z",
-    "startedAt": "2026-12-15T17:00:24.406Z"
+    "startedAt": "2026-12-15T17:00:24.406Z",
+    "publishedAt": "2026-12-15T17:01:25.745Z",
+    "mediaId": "18142066753643763",
+    "permalink": "https://www.instagram.com/reel/Dg-hCXiPg4S/"
   },
   {
     "slug": "en-hoover-dam-cooling",
