@@ -607,9 +607,12 @@
     "slug": "hans-island-whisky-war",
     "kind": "reel",
     "at": "2026-12-15T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-07T17:12:00.801Z",
-    "startedAt": "2026-12-15T11:03:16.959Z"
+    "startedAt": "2026-12-15T11:03:16.959Z",
+    "publishedAt": "2026-12-15T11:04:34.990Z",
+    "mediaId": "18026388383954964",
+    "permalink": "https://www.instagram.com/reel/Dg94IqqJSF2/"
   },
   {
     "slug": "crane-climbs-itself",
