@@ -1035,5 +1035,13 @@
     "at": "2026-12-22T15:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-15T13:40:53.806Z"
+  },
+  {
+    "slug": "petra-treasury-bullets",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2026-12-22T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-15T13:45:41.099Z"
   }
 ]
