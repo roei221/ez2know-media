@@ -646,9 +646,9 @@
     "slug": "drip-irrigation-blass",
     "kind": "reel",
     "at": "2026-12-16T10:24:08.764Z",
-    "status": "scheduled",
+    "status": "publishing",
     "addedAt": "2026-12-08T13:50:33.954Z",
-    "startedAt": "2026-12-16T07:04:19.201Z",
+    "startedAt": "2026-12-16T10:28:46.102Z",
     "retries": 1,
     "lastError": "ריל: ERROR — Error: Media upload has failed with error code 2207077"
   },
