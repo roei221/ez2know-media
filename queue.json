@@ -687,8 +687,9 @@
     "slug": "negative-oil-cushing",
     "kind": "reel",
     "at": "2026-12-16T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-09T09:33:09.310Z"
+    "status": "publishing",
+    "addedAt": "2026-12-09T09:33:09.310Z",
+    "startedAt": "2026-12-16T18:34:13.876Z"
   },
   {
     "slug": "bank-shares-regulation-1983",
