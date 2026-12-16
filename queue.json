@@ -646,11 +646,14 @@
     "slug": "drip-irrigation-blass",
     "kind": "reel",
     "at": "2026-12-16T10:24:08.764Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-08T13:50:33.954Z",
     "startedAt": "2026-12-16T10:28:46.102Z",
     "retries": 1,
-    "lastError": "ריל: ERROR — Error: Media upload has failed with error code 2207077"
+    "lastError": "ריל: ERROR — Error: Media upload has failed with error code 2207077",
+    "publishedAt": "2026-12-16T10:29:53.044Z",
+    "mediaId": "18477103039138171",
+    "permalink": "https://www.instagram.com/reel/DhAY-OANtKK/"
   },
   {
     "slug": "ba5390-window",
