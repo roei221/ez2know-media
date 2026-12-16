@@ -794,9 +794,10 @@
     "slug": "en-emu-army-1932",
     "acct": "en",
     "kind": "reel",
-    "at": "2026-12-16T17:00:00.000Z",
+    "at": "2026-12-16T19:00:00.000Z",
     "status": "scheduled",
-    "addedAt": "2026-12-11T14:10:05.272Z"
+    "addedAt": "2026-12-11T14:10:05.272Z",
+    "pin": true
   },
   {
     "slug": "en-chicago-river-reversed",
