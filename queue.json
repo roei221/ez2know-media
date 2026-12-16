@@ -800,9 +800,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-16T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-11T14:10:54.046Z",
-    "startedAt": "2026-12-16T00:04:55.860Z"
+    "startedAt": "2026-12-16T00:04:55.860Z",
+    "publishedAt": "2026-12-16T00:05:55.144Z",
+    "mediaId": "17984146679921067",
+    "permalink": "https://www.instagram.com/reel/Dg_Rk-5Bdbl/"
   },
   {
     "slug": "en-seward-alaska",
