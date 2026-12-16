@@ -674,8 +674,9 @@
     "slug": "seward-folly-alaska",
     "kind": "reel",
     "at": "2026-12-16T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-09T09:31:43.893Z"
+    "status": "publishing",
+    "addedAt": "2026-12-09T09:31:43.893Z",
+    "startedAt": "2026-12-16T15:01:41.569Z"
   },
   {
     "slug": "negative-oil-cushing",
