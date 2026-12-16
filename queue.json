@@ -661,9 +661,12 @@
     "slug": "ba5390-window",
     "kind": "reel",
     "at": "2026-12-16T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-08T14:10:55.627Z",
-    "startedAt": "2026-12-16T11:00:45.389Z"
+    "startedAt": "2026-12-16T11:00:45.389Z",
+    "publishedAt": "2026-12-16T11:01:36.259Z",
+    "mediaId": "18137206891805363",
+    "permalink": "https://www.instagram.com/reel/DhAcozvhL6I/"
   },
   {
     "slug": "seward-folly-alaska",
