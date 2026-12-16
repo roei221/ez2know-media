@@ -818,9 +818,10 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-16T19:00:00.000Z",
-    "status": "scheduled",
+    "status": "publishing",
     "addedAt": "2026-12-11T14:10:05.272Z",
-    "pin": true
+    "pin": true,
+    "startedAt": "2026-12-16T19:00:42.310Z"
   },
   {
     "slug": "en-chicago-river-reversed",
