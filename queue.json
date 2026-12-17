@@ -739,8 +739,9 @@
     "slug": "blackout-2003",
     "kind": "reel",
     "at": "2026-12-17T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-09T11:22:10.167Z"
+    "status": "publishing",
+    "addedAt": "2026-12-09T11:22:10.167Z",
+    "startedAt": "2026-12-17T18:32:30.911Z"
   },
   {
     "slug": "northern-rock-queue",
