@@ -700,8 +700,9 @@
     "slug": "bank-shares-regulation-1983",
     "kind": "reel",
     "at": "2026-12-17T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-09T11:01:39.621Z"
+    "status": "publishing",
+    "addedAt": "2026-12-09T11:01:39.621Z",
+    "startedAt": "2026-12-17T07:04:05.940Z"
   },
   {
     "slug": "entebbe-mercedes",
