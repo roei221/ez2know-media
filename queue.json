@@ -739,9 +739,12 @@
     "slug": "blackout-2003",
     "kind": "reel",
     "at": "2026-12-17T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-09T11:22:10.167Z",
-    "startedAt": "2026-12-17T18:32:30.911Z"
+    "startedAt": "2026-12-17T18:32:30.911Z",
+    "publishedAt": "2026-12-17T18:33:19.978Z",
+    "mediaId": "18356655043268222",
+    "permalink": "https://www.instagram.com/reel/DhD1IHcBUpw/"
   },
   {
     "slug": "northern-rock-queue",
