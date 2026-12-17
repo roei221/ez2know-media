@@ -860,9 +860,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-17T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-11T14:25:23.529Z",
-    "startedAt": "2026-12-17T00:00:59.384Z"
+    "startedAt": "2026-12-17T00:00:59.384Z",
+    "publishedAt": "2026-12-17T00:01:45.284Z",
+    "mediaId": "17938110921423393",
+    "permalink": "https://www.instagram.com/reel/DhB167rhAaE/"
   },
   {
     "slug": "cleveland-balloonfest-1986",
