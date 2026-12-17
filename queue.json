@@ -713,9 +713,12 @@
     "slug": "entebbe-mercedes",
     "kind": "reel",
     "at": "2026-12-17T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-09T11:07:36.388Z",
-    "startedAt": "2026-12-17T11:00:40.478Z"
+    "startedAt": "2026-12-17T11:00:40.478Z",
+    "publishedAt": "2026-12-17T11:01:25.309Z",
+    "mediaId": "18028601978865781",
+    "permalink": "https://www.instagram.com/reel/DhDBacWBJnw/"
   },
   {
     "slug": "halifax-explosion-1917",
