@@ -1248,5 +1248,13 @@
     "at": "2026-12-25T11:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-17T09:37:11.537Z"
+  },
+  {
+    "slug": "year-without-summer-1816",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2026-12-25T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-17T09:37:31.381Z"
   }
 ]
