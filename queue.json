@@ -726,9 +726,12 @@
     "slug": "halifax-explosion-1917",
     "kind": "reel",
     "at": "2026-12-17T15:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-09T11:10:04.676Z",
-    "startedAt": "2026-12-17T15:01:00.983Z"
+    "startedAt": "2026-12-17T15:01:00.983Z",
+    "publishedAt": "2026-12-17T15:01:47.305Z",
+    "mediaId": "18167358865493443",
+    "permalink": "https://www.instagram.com/reel/DhDc69qznYe/"
   },
   {
     "slug": "blackout-2003",
