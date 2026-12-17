@@ -861,8 +861,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-17T17:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-11T14:11:06.385Z"
+    "status": "publishing",
+    "addedAt": "2026-12-11T14:11:06.385Z",
+    "startedAt": "2026-12-17T17:00:33.543Z"
   },
   {
     "slug": "en-times-square-ball-drop",
