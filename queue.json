@@ -861,9 +861,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-17T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-11T14:11:06.385Z",
-    "startedAt": "2026-12-17T17:00:33.543Z"
+    "startedAt": "2026-12-17T17:00:33.543Z",
+    "publishedAt": "2026-12-17T17:01:43.407Z",
+    "mediaId": "18076955918497444",
+    "permalink": "https://www.instagram.com/reel/DhDqpOVT6ra/"
   },
   {
     "slug": "en-times-square-ball-drop",
