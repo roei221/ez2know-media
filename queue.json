@@ -726,8 +726,9 @@
     "slug": "halifax-explosion-1917",
     "kind": "reel",
     "at": "2026-12-17T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-09T11:10:04.676Z"
+    "status": "publishing",
+    "addedAt": "2026-12-09T11:10:04.676Z",
+    "startedAt": "2026-12-17T15:01:00.983Z"
   },
   {
     "slug": "blackout-2003",
