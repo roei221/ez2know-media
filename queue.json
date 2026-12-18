@@ -753,9 +753,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-18T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-09T11:53:05.114Z",
-    "startedAt": "2026-12-18T07:02:08.984Z"
+    "startedAt": "2026-12-18T07:02:08.984Z",
+    "publishedAt": "2026-12-18T07:02:57.167Z",
+    "mediaId": "18161038516554710",
+    "permalink": "https://www.instagram.com/reel/DhFK6wTK4mO/"
   },
   {
     "slug": "emu-army-1932",
