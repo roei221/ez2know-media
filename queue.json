@@ -920,8 +920,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-18T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-11T14:32:13.208Z"
+    "status": "publishing",
+    "addedAt": "2026-12-11T14:32:13.208Z",
+    "startedAt": "2026-12-18T15:01:21.363Z"
   },
   {
     "slug": "empire-state-dirigible-mast",
