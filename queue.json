@@ -934,9 +934,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-18T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-11T14:52:58.500Z",
-    "startedAt": "2026-12-18T18:33:02.070Z"
+    "startedAt": "2026-12-18T18:33:02.070Z",
+    "publishedAt": "2026-12-18T18:33:50.759Z",
+    "mediaId": "18113643890570173",
+    "permalink": "https://www.instagram.com/reel/DhGZ-z1vFy4/"
   },
   {
     "slug": "national-carrier-1964",
