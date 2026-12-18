@@ -753,8 +753,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-18T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-09T11:53:05.114Z"
+    "status": "publishing",
+    "addedAt": "2026-12-09T11:53:05.114Z",
+    "startedAt": "2026-12-18T07:02:08.984Z"
   },
   {
     "slug": "emu-army-1932",
