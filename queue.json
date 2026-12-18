@@ -934,8 +934,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-18T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-11T14:52:58.500Z"
+    "status": "publishing",
+    "addedAt": "2026-12-11T14:52:58.500Z",
+    "startedAt": "2026-12-18T18:33:02.070Z"
   },
   {
     "slug": "national-carrier-1964",
