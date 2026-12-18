@@ -906,8 +906,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-18T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-11T14:29:49.600Z"
+    "status": "publishing",
+    "addedAt": "2026-12-11T14:29:49.600Z",
+    "startedAt": "2026-12-18T11:04:11.385Z"
   },
   {
     "slug": "abu-simbel-moved",
