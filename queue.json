@@ -980,8 +980,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-18T00:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-13T15:30:49.925Z"
+    "status": "publishing",
+    "addedAt": "2026-12-13T15:30:49.925Z",
+    "startedAt": "2026-12-18T00:03:23.886Z"
   },
   {
     "slug": "en-washington-monument-two-colors",
