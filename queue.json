@@ -990,8 +990,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-18T17:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-13T15:20:39.394Z"
+    "status": "publishing",
+    "addedAt": "2026-12-13T15:20:39.394Z",
+    "startedAt": "2026-12-18T17:01:33.970Z"
   },
   {
     "slug": "en-brooklyn-bridge-elephants",
