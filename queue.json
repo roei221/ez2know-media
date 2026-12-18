@@ -980,9 +980,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-18T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-13T15:30:49.925Z",
-    "startedAt": "2026-12-18T00:03:23.886Z"
+    "startedAt": "2026-12-18T00:03:23.886Z",
+    "publishedAt": "2026-12-18T00:04:58.877Z",
+    "mediaId": "18084002393417397",
+    "permalink": "https://www.instagram.com/reel/DhEbEnwSjv_/"
   },
   {
     "slug": "en-washington-monument-two-colors",
