@@ -990,9 +990,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-18T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-13T15:20:39.394Z",
-    "startedAt": "2026-12-18T17:01:33.970Z"
+    "startedAt": "2026-12-18T17:01:33.970Z",
+    "publishedAt": "2026-12-18T17:02:14.214Z",
+    "mediaId": "18041553752886029",
+    "permalink": "https://www.instagram.com/reel/DhGPg-yPkvh/"
   },
   {
     "slug": "en-brooklyn-bridge-elephants",
