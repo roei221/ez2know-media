@@ -1038,8 +1038,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-19T17:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-13T15:51:12.892Z"
+    "status": "publishing",
+    "addedAt": "2026-12-13T15:51:12.892Z",
+    "startedAt": "2026-12-19T17:00:55.999Z"
   },
   {
     "slug": "en-hollywood-sign",
