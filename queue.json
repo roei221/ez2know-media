@@ -1038,9 +1038,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-19T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-13T15:51:12.892Z",
-    "startedAt": "2026-12-19T17:00:55.999Z"
+    "startedAt": "2026-12-19T17:00:55.999Z",
+    "publishedAt": "2026-12-19T17:01:42.930Z",
+    "mediaId": "18082883420773400",
+    "permalink": "https://www.instagram.com/reel/DhI0PSPB0OD/"
   },
   {
     "slug": "en-hollywood-sign",
