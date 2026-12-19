@@ -976,8 +976,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-19T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-13T11:13:16.538Z"
+    "status": "publishing",
+    "addedAt": "2026-12-13T11:13:16.538Z",
+    "startedAt": "2026-12-19T15:03:20.832Z"
   },
   {
     "slug": "burma-mickey-marcus",
