@@ -962,8 +962,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-19T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-13T11:01:53.088Z"
+    "status": "publishing",
+    "addedAt": "2026-12-13T11:01:53.088Z",
+    "startedAt": "2026-12-19T11:00:52.887Z"
   },
   {
     "slug": "citicorp-lemessurier",
