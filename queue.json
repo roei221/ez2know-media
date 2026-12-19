@@ -990,8 +990,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-19T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-13T11:31:49.889Z"
+    "status": "publishing",
+    "addedAt": "2026-12-13T11:31:49.889Z",
+    "startedAt": "2026-12-19T18:31:00.194Z"
   },
   {
     "slug": "thorp-blackjack-casino",
