@@ -1092,9 +1092,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-20T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-14T15:19:53.196Z",
-    "startedAt": "2026-12-20T00:02:10.389Z"
+    "startedAt": "2026-12-20T00:02:10.389Z",
+    "publishedAt": "2026-12-20T00:03:52.094Z",
+    "mediaId": "18027637985929606",
+    "permalink": "https://www.instagram.com/reel/DhJki8xKDu9/"
   },
   {
     "slug": "flavian-amphitheater-built",
