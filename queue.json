@@ -1004,8 +1004,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-20T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-13T11:33:53.518Z"
+    "status": "publishing",
+    "addedAt": "2026-12-13T11:33:53.518Z",
+    "startedAt": "2026-12-20T07:02:53.316Z"
   },
   {
     "slug": "kowloon-walled-block",
