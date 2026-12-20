@@ -1092,8 +1092,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-20T00:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-14T15:19:53.196Z"
+    "status": "publishing",
+    "addedAt": "2026-12-14T15:19:53.196Z",
+    "startedAt": "2026-12-20T00:02:10.389Z"
   },
   {
     "slug": "flavian-amphitheater-built",
