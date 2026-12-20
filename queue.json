@@ -1080,8 +1080,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-20T17:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-13T16:30:31.210Z"
+    "status": "publishing",
+    "addedAt": "2026-12-13T16:30:31.210Z",
+    "startedAt": "2026-12-20T17:04:57.043Z"
   },
   {
     "slug": "panama-culebra-cut",
