@@ -1106,8 +1106,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-20T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-14T14:52:42.284Z"
+    "status": "publishing",
+    "addedAt": "2026-12-14T14:52:42.284Z",
+    "startedAt": "2026-12-20T18:33:29.608Z"
   },
   {
     "slug": "en-charging-bull-wall-street",
