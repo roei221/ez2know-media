@@ -1018,9 +1018,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-20T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-13T12:45:17.445Z",
-    "startedAt": "2026-12-20T11:03:14.693Z"
+    "startedAt": "2026-12-20T11:03:14.693Z",
+    "publishedAt": "2026-12-20T11:04:11.744Z",
+    "mediaId": "18355347991268057",
+    "permalink": "https://www.instagram.com/reel/DhKwGOLhg6y/"
   },
   {
     "slug": "en-black-tom-torch",
