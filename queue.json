@@ -390,9 +390,10 @@
     "slug": "ratner-crap-speech",
     "kind": "carousel",
     "at": "2026-12-12T18:30:00.000Z",
-    "status": "held",
+    "status": "cancelled",
     "addedAt": "2026-12-05T10:35:12.784Z",
-    "heldAt": "2026-12-09T10:11:34.768Z"
+    "heldAt": "2026-12-09T10:11:34.768Z",
+    "cancelledAt": "2026-12-21T11:06:09.551Z"
   },
   {
     "slug": "toyota-andon-cord",
