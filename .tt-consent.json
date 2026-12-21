@@ -6,5 +6,13 @@
     "update": 523141873,
     "cbq": "6085677879408425353",
     "done": true
+  },
+  {
+    "act": "priv",
+    "slug": "demo-en",
+    "val": "SELF_ONLY",
+    "update": 523141874,
+    "cbq": "6085677878028378132",
+    "done": true
   }
 ]
