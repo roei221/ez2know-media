@@ -1168,9 +1168,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-21T15:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-14T15:51:38.411Z",
-    "startedAt": "2026-12-21T15:03:17.167Z"
+    "startedAt": "2026-12-21T15:03:17.167Z",
+    "publishedAt": "2026-12-21T15:04:04.554Z",
+    "mediaId": "18117009622895003",
+    "permalink": "https://www.instagram.com/reel/DhNwXOso5vJ/"
   },
   {
     "slug": "en-gateway-arch-firehoses",
