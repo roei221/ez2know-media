@@ -1164,9 +1164,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-21T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-14T16:42:40.841Z",
-    "startedAt": "2026-12-21T00:00:05.735Z"
+    "startedAt": "2026-12-21T00:00:05.735Z",
+    "publishedAt": "2026-12-21T00:00:50.799Z",
+    "mediaId": "18102718073112267",
+    "permalink": "https://www.instagram.com/reel/DhMI_7WP2Ew/"
   },
   {
     "slug": "lachish-siege-ramp",
