@@ -1146,9 +1146,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-21T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-14T15:51:00.297Z",
-    "startedAt": "2026-12-21T11:01:47.326Z"
+    "startedAt": "2026-12-21T11:01:47.326Z",
+    "publishedAt": "2026-12-21T11:02:35.999Z",
+    "mediaId": "18513721342102018",
+    "permalink": "https://www.instagram.com/reel/DhNUudrzIKy/"
   },
   {
     "slug": "suez-canal-dig",
