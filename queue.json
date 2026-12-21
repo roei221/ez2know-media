@@ -1168,8 +1168,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-21T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-14T15:51:38.411Z"
+    "status": "publishing",
+    "addedAt": "2026-12-14T15:51:38.411Z",
+    "startedAt": "2026-12-21T15:03:17.167Z"
   },
   {
     "slug": "en-gateway-arch-firehoses",
