@@ -366,9 +366,10 @@
     "slug": "four-pests-sparrows",
     "kind": "carousel",
     "at": "2026-12-09T18:30:00.000Z",
-    "status": "held",
+    "status": "cancelled",
     "addedAt": "2026-12-05T10:33:49.882Z",
-    "heldAt": "2026-12-09T10:11:34.756Z"
+    "heldAt": "2026-12-09T10:11:34.756Z",
+    "cancelledAt": "2026-12-21T11:06:21.114Z"
   },
   {
     "slug": "olbers-dark-night",
