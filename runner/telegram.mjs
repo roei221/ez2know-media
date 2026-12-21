@@ -130,6 +130,7 @@ export async function getUpdates({ consume = true } = {}) {
   const st = readState();
   const res = await call('getUpdates', { offset: st.offset, timeout: 0 });
   noteCancels(res);
+  noteTikTok(res);
   if (consume && res.length) {
     st.offset = res[res.length - 1].update_id + 1;
     writeState(st);
@@ -151,6 +152,24 @@ function noteCancels(res) {
   let all = []; try { all = JSON.parse(readFileSync(CANCELS, 'utf8')); } catch {}
   for (const c of found) if (!all.some(x => x.update === c.update)) all.push(c);
   writeFileSync(CANCELS, JSON.stringify(all, null, 2), 'utf8');
+}
+
+/* אישורי טיקטוק (tools/tiktok-consent.mjs). טיקטוק דורשים הסכמה מפורשת ובחירת
+   פרטיות ידנית לפני כל העלאה, ולכן הלחיצה הזאת היא שער חוסם ולא נוחות.
+   "tt:<פעולה>:<slug>[:<ערך>]" — נשמר כאן מאותה סיבה שביטול נשמר: כל קורא
+   עדכונים מקדם את ה-offset, ובלי שמירה הלחיצה תיבלע. */
+const TTC = join(ROOT, '.tt-consent.json');
+function noteTikTok(res) {
+  const found = [];
+  for (const u of res) {
+    const d = u.callback_query?.data;
+    const m = d && d.match(/^tt:(priv|skip|tog):([^:]+)(?::(\S+))?$/);
+    if (m) found.push({ act: m[1], slug: m[2], val: m[3] || null, update: u.update_id, cbq: u.callback_query?.id });
+  }
+  if (!found.length) return;
+  let all = []; try { all = JSON.parse(readFileSync(TTC, 'utf8')); } catch {}
+  for (const c of found) if (!all.some(x => x.update === c.update)) all.push(c);
+  writeFileSync(TTC, JSON.stringify(all, null, 2), 'utf8');
 }
 
 /** הודעה עם כפתורים: buttons = [[{ text, data }]] */

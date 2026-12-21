@@ -41,7 +41,8 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { sendMessage, sendButtons, getUpdates, answerCallback } from './telegram.mjs';
-import { tiktokReady, sendPost as tiktokSend, accessToken as tiktokAuth } from './tiktok.mjs';
+import { tiktokReady, sendPost as tiktokSend, accessToken as tiktokAuth, creatorInfo } from './tiktok.mjs';
+import { askConsent, absorbConsent, afterConsent, tiktokOpts, skipped } from './tiktok-consent.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const IN_REPO = basename(HERE) === 'runner';            // רץ בתוך ריפו המדיה (GitHub Actions)
@@ -120,7 +121,8 @@ async function commitQueue(msg, mutate) {
   for (let i = 0; i < 4; i++) {
     pull();
     const q = readQ(); const r = await mutate(q); writeQ(q);
-    git('add', 'queue.json'); if (existsSync(CANCELS) && IN_REPO) git('add', '.ig-cancels.json');
+    git('add', 'queue.json');
+    if (IN_REPO) for (const f of ['.ig-cancels.json', '.tt-consent.json']) if (existsSync(join(MEDIA, f))) git('add', f);
     try { git('commit', '-q', '-m', msg); } catch { return r; }
     try { git('push', '-q', 'origin', 'HEAD'); return r; } catch { git('reset', '-q', '--hard', 'HEAD~1'); await sleep(3000); }
   }
@@ -196,6 +198,7 @@ function syncRunner() {
   copyFileSync(fileURLToPath(import.meta.url), join(rd, 'instagram.mjs'));
   copyFileSync(join(ROOT, 'tools', 'telegram.mjs'), join(rd, 'telegram.mjs'));
   copyFileSync(join(ROOT, 'tools', 'tiktok.mjs'), join(rd, 'tiktok.mjs'));
+  copyFileSync(join(ROOT, 'tools', 'tiktok-consent.mjs'), join(rd, 'tiktok-consent.mjs'));
   copyFileSync(join(ROOT, 'tools', 'stats.mjs'), join(rd, 'stats.mjs'));           // עמוד הניהול
   mkdirSync(join(rd, 'vi'), { recursive: true });                                  // מנוע הלמידה — stats.mjs מייבא אותם
   for (const f of ['checkpoints', 'score', 'patterns', 'analyze', 'experiments', 'diagnose']) copyFileSync(join(ROOT, 'tools', 'vi', f + '.mjs'), join(rd, 'vi', f + '.mjs'));
@@ -305,6 +308,8 @@ const tellMoved = async moved => {
 /* מחזיר את רשימת הביטולים שהוחלו; ההודעות לטלגרם נשלחות אחרי שהתור נדחף (afterCancels) */
 async function absorbCancels(q) {
   try { await getUpdates({ consume: false }); } catch (e) { log('טלגרם לא זמין:', e.message); }
+  let consent = [];
+  try { consent = absorbConsent(q); } catch (e) { log('אישורי טיקטוק:', e.message); }   // לא נוגע באינסטגרם
   let all = []; try { all = JSON.parse(readFileSync(CANCELS, 'utf8')); } catch {}
   const done = [];
   for (const c of all.filter(c => !c.done)) {
@@ -315,9 +320,10 @@ async function absorbCancels(q) {
   }
   if (done.length) writeFileSync(CANCELS, JSON.stringify(all, null, 2));
   const moved = [...new Set(done.filter(c => c.hit).map(c => c.kind))].flatMap(k => compact(q, k));
-  return { done, moved };
+  return { done, moved, consent };
 }
-async function afterCancels({ done, moved }) {
+async function afterCancels({ done, moved, consent = [] }) {
+  try { await afterConsent(consent); } catch (e) { log('מענה אישורי טיקטוק:', e.message); }
   for (const c of done) {
     if (c.cbq) await answerCallback(c.cbq, c.hit ? `בוטל: ${c.slug}` : `${c.slug} כבר לא בתור`);
     if (c.hit) await sendMessage(`🛑 בוטל — ${c.slug} לא יעלה.`, { mode: null }).catch(() => {});
@@ -382,6 +388,12 @@ if (cmd === 'whoami') {
   const first = d.caption.split('\n')[0].slice(0, 140);
   await sendButtons(`📅 ${d.kind === 'reel' ? 'ריל' : 'קרוסלה'} בתור לאינסטגרם — ${ACCT_NAME[acct]}\n${slug}\nיעלה: ${fmt(at)}\n\n${first}\n\nלא לגעת = עולה אוטומטית.`, [[{ text: '🛑 בטל', data: `cancel:${slug}` }]])
     .catch(e => console.log('⚠ הודעת טלגרם לא נשלחה:', e.message));
+  // טיקטוק רץ רק על EZ2.know. בלי לחיצה כאן הפוסט ילך לטיוטות כמו היום — זה שער, לא נוחות
+  if (acct === 'he' && tiktokReady())
+    try {
+      const info = await creatorInfo();
+      await askConsent(slug, { caption: d.caption, options: info.privacy_level_options, kind: d.kind });
+    } catch (e) { console.log('⚠ הודעת ההסכמה לטיקטוק לא נשלחה:', e.message); }
 
 } else if (cmd === 'retry') {                         // פריט שנכשל חוזר לתור ועולה בריצה הבאה (בלי השהיה נוספת — כבר הוכרז)
   const slug = args[0];
@@ -477,9 +489,11 @@ if (cmd === 'whoami') {
     log('✓ פורסם:', slug, res.permalink);
     const p = loadPost(slug);
     let tt = '';
-    if (acct === 'he' && tiktokReady()) {             // אותו פוסט → טיוטה בטיקטוק (רק EZ2.know). כישלון לא נוגע באינסטגרם
+    const qit = (() => { try { return readQ().find(x => x.slug === slug); } catch { return null; } })();
+    if (acct === 'he' && tiktokReady() && !skipped(qit)) {   // רק EZ2.know. כישלון בטיקטוק לא נוגע באינסטגרם
+      const topts = tiktokOpts(qit);                         // direct רק אם ההסכמה נרשמה בטלגרם
       let tr, te;
-      try { tr = await tiktokSend(slug, p, { videoUrl: `https://github.com/${REPO}/releases/download/${RELEASE}/${p.video}` }); } catch (e) { te = e; }
+      try { tr = await tiktokSend(slug, p, { videoUrl: `https://github.com/${REPO}/releases/download/${RELEASE}/${p.video}`, ...topts }); } catch (e) { te = e; }
       await commitQueue(`queue: tiktok ${slug}`, q => {
         const it = q.find(x => x.slug === slug && x.status === 'published'); if (!it) return;
         if (te) Object.assign(it, { tiktok: 'failed', tiktokError: te.message }); else Object.assign(it, { tiktok: tr.status, tiktokId: tr.publishId });
@@ -487,9 +501,11 @@ if (cmd === 'whoami') {
       if (te) { log('✗ טיקטוק:', slug, te.message); tt = `\n\n⚠ טיקטוק נכשל: ${te.message}`; }
       else {
         log('✓ טיקטוק:', slug, tr.status);
-        tt = p.kind === 'reel'
-          ? `\n\n🎵 טיקטוק: הריל מחכה לך בטיוטות (התראות בטיקטוק). כיתוב להעתקה:\n${p.caption}`
-          : `\n\n🎵 טיקטוק: הקרוסלה מחכה לך בטיוטות, עם הכיתוב. מוסיפים שיר ומפרסמים.`;
+        tt = tr.status === 'PUBLISH_COMPLETE'
+          ? `\n\n🎵 טיקטוק: פורסם אוטומטית (${tr.privacy || '—'}), עם הכיתוב.`
+          : p.kind === 'reel'
+            ? `\n\n🎵 טיקטוק: הריל מחכה לך בטיוטות (התראות בטיקטוק). כיתוב להעתקה:\n${p.caption}`
+            : `\n\n🎵 טיקטוק: הקרוסלה מחכה לך בטיוטות, עם הכיתוב. מוסיפים שיר ומפרסמים.`;
       }
       try { if ((await tiktokAuth()).rotated) tt += '\n\n⚠ טוקן הרענון של טיקטוק התחלף — צריך לעדכן את TIKTOK_REFRESH_TOKEN'; } catch {}
     }
