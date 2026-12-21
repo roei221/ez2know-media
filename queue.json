@@ -1182,9 +1182,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-21T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-14T16:27:14.633Z",
-    "startedAt": "2026-12-21T17:04:00.090Z"
+    "startedAt": "2026-12-21T17:04:00.090Z",
+    "publishedAt": "2026-12-21T17:04:47.526Z",
+    "mediaId": "18139595881795364",
+    "permalink": "https://www.instagram.com/reel/DhN-LYqNYt6/"
   },
   {
     "slug": "en-panama-canal-mosquito",
