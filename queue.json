@@ -1220,9 +1220,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-22T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-15T13:10:06.455Z",
-    "startedAt": "2026-12-22T17:02:04.495Z"
+    "startedAt": "2026-12-22T17:02:04.495Z",
+    "publishedAt": "2026-12-22T17:03:04.574Z",
+    "mediaId": "17901780453413500",
+    "permalink": "https://www.instagram.com/reel/DhQiwChBOUz/"
   },
   {
     "slug": "herodion-mountain",
