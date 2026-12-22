@@ -1228,9 +1228,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-22T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-15T13:28:20.044Z",
-    "startedAt": "2026-12-22T07:06:09.246Z"
+    "startedAt": "2026-12-22T07:06:09.246Z",
+    "publishedAt": "2026-12-22T07:06:57.461Z",
+    "mediaId": "18149953933593500",
+    "permalink": "https://www.instagram.com/reel/DhPejmAAdtn/"
   },
   {
     "slug": "en-watts-towers",
