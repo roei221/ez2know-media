@@ -1598,5 +1598,13 @@
     "at": "2026-12-29T15:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-21T11:32:47.059Z"
+  },
+  {
+    "slug": "en-rushmore-hall-of-records",
+    "acct": "en",
+    "kind": "reel",
+    "at": "2026-12-29T00:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-22T12:25:32.182Z"
   }
 ]
