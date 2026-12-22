@@ -1254,9 +1254,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-22T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-15T13:39:40.231Z",
-    "startedAt": "2026-12-22T11:02:43.178Z"
+    "startedAt": "2026-12-22T11:02:43.178Z",
+    "publishedAt": "2026-12-22T11:03:29.434Z",
+    "mediaId": "18117678506628885",
+    "permalink": "https://www.instagram.com/reel/DhP5n8XByhO/"
   },
   {
     "slug": "chunnel-1990",
