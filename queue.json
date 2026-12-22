@@ -1228,8 +1228,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-22T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-15T13:28:20.044Z"
+    "status": "publishing",
+    "addedAt": "2026-12-15T13:28:20.044Z",
+    "startedAt": "2026-12-22T07:06:09.246Z"
   },
   {
     "slug": "en-watts-towers",
