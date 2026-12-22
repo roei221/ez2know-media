@@ -1236,8 +1236,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-22T00:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-15T13:34:31.094Z"
+    "status": "publishing",
+    "addedAt": "2026-12-15T13:34:31.094Z",
+    "startedAt": "2026-12-22T00:01:05.299Z"
   },
   {
     "slug": "brunelleschi-duomo-florence",
