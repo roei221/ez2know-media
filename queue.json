@@ -1286,9 +1286,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-22T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-15T13:45:41.099Z",
-    "startedAt": "2026-12-22T18:33:59.404Z"
+    "startedAt": "2026-12-22T18:33:59.404Z",
+    "publishedAt": "2026-12-22T18:34:49.532Z",
+    "mediaId": "18119694869028379",
+    "permalink": "https://www.instagram.com/reel/DhQtRZvsH3J/"
   },
   {
     "slug": "hagia-sophia-collapse",
