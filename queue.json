@@ -1316,9 +1316,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-23T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-15T21:15:25.031Z",
-    "startedAt": "2026-12-23T00:04:26.632Z"
+    "startedAt": "2026-12-23T00:04:26.632Z",
+    "publishedAt": "2026-12-23T00:05:12.713Z",
+    "mediaId": "18393387991238898",
+    "permalink": "https://www.instagram.com/reel/DhRTFqmg5O4/"
   },
   {
     "slug": "en-san-francisco-buried-ships",
