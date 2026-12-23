@@ -1390,8 +1390,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-23T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-16T10:52:46.257Z"
+    "status": "publishing",
+    "addedAt": "2026-12-16T10:52:46.257Z",
+    "startedAt": "2026-12-23T18:33:36.745Z"
   },
   {
     "slug": "dunkirk-evacuation-1940",
