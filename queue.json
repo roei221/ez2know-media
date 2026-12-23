@@ -1300,9 +1300,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-23T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-15T20:46:17.395Z",
-    "startedAt": "2026-12-23T07:03:18.942Z"
+    "startedAt": "2026-12-23T07:03:18.942Z",
+    "publishedAt": "2026-12-23T07:04:08.869Z",
+    "mediaId": "18142701790651927",
+    "permalink": "https://www.instagram.com/reel/DhSDB2Di-Uh/"
   },
   {
     "slug": "en-dust-bowl",
