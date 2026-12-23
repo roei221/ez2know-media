@@ -1358,8 +1358,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-23T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-16T10:12:31.945Z"
+    "status": "publishing",
+    "addedAt": "2026-12-16T10:12:31.945Z",
+    "startedAt": "2026-12-23T11:01:58.910Z"
   },
   {
     "slug": "trans-pipeline-zigzag",
