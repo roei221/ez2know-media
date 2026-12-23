@@ -1748,5 +1748,13 @@
     "at": "2027-01-01T07:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-23T15:10:55.624Z"
+  },
+  {
+    "slug": "christ-redeemer-rio",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-01T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-23T15:26:05.744Z"
   }
 ]
