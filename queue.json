@@ -1726,5 +1726,13 @@
     "at": "2026-12-31T15:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-23T14:05:34.181Z"
+  },
+  {
+    "slug": "versailles-fountains-whistle",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2026-12-31T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-23T14:57:14.338Z"
   }
 ]
