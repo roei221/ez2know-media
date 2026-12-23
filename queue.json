@@ -1372,8 +1372,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-23T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-16T10:12:45.804Z"
+    "status": "publishing",
+    "addedAt": "2026-12-16T10:12:45.804Z",
+    "startedAt": "2026-12-23T15:00:24.149Z"
   },
   {
     "slug": "machu-picchu-ashlar",
