@@ -1390,9 +1390,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-23T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-16T10:52:46.257Z",
-    "startedAt": "2026-12-23T18:33:36.745Z"
+    "startedAt": "2026-12-23T18:33:36.745Z",
+    "publishedAt": "2026-12-23T18:35:16.535Z",
+    "mediaId": "18105810989409517",
+    "permalink": "https://www.instagram.com/reel/DhTSH-_pNZ8/"
   },
   {
     "slug": "dunkirk-evacuation-1940",
