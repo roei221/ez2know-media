@@ -1300,8 +1300,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-23T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-15T20:46:17.395Z"
+    "status": "publishing",
+    "addedAt": "2026-12-15T20:46:17.395Z",
+    "startedAt": "2026-12-23T07:03:18.942Z"
   },
   {
     "slug": "en-dust-bowl",
