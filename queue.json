@@ -1316,8 +1316,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-23T00:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-15T21:15:25.031Z"
+    "status": "publishing",
+    "addedAt": "2026-12-15T21:15:25.031Z",
+    "startedAt": "2026-12-23T00:04:26.632Z"
   },
   {
     "slug": "en-san-francisco-buried-ships",
