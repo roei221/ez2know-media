@@ -1358,9 +1358,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-23T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-16T10:12:31.945Z",
-    "startedAt": "2026-12-23T11:01:58.910Z"
+    "startedAt": "2026-12-23T11:01:58.910Z",
+    "publishedAt": "2026-12-23T11:03:49.833Z",
+    "mediaId": "18142303387642663",
+    "permalink": "https://www.instagram.com/reel/DhSec2_iUko/"
   },
   {
     "slug": "trans-pipeline-zigzag",
