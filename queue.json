@@ -1314,9 +1314,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-23T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-15T21:02:39.815Z",
-    "startedAt": "2026-12-23T17:07:06.776Z"
+    "startedAt": "2026-12-23T17:07:06.776Z",
+    "publishedAt": "2026-12-23T17:07:57.387Z",
+    "mediaId": "18112344823982046",
+    "permalink": "https://www.instagram.com/reel/DhTIH-8oEDy/"
   },
   {
     "slug": "en-pentagon-five-sides",
