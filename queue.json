@@ -1338,8 +1338,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-24T17:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-16T08:32:37.108Z"
+    "status": "publishing",
+    "addedAt": "2026-12-16T08:32:37.108Z",
+    "startedAt": "2026-12-24T17:03:55.473Z"
   },
   {
     "slug": "en-empire-state-elevator",
