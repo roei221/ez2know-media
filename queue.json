@@ -1338,9 +1338,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-24T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-16T08:32:37.108Z",
-    "startedAt": "2026-12-24T17:03:55.473Z"
+    "startedAt": "2026-12-24T17:03:55.473Z",
+    "publishedAt": "2026-12-24T17:04:42.209Z",
+    "mediaId": "18653236075012189",
+    "permalink": "https://www.instagram.com/reel/DhVsjiEuekx/"
   },
   {
     "slug": "en-empire-state-elevator",
