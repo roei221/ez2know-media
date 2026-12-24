@@ -1346,8 +1346,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-24T00:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-16T09:12:07.819Z"
+    "status": "publishing",
+    "addedAt": "2026-12-16T09:12:07.819Z",
+    "startedAt": "2026-12-24T00:03:19.139Z"
   },
   {
     "slug": "en-otis-elevator-safety",
