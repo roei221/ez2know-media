@@ -1814,5 +1814,13 @@
     "at": "2027-01-02T07:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-24T12:27:32.781Z"
+  },
+  {
+    "slug": "kasukabe-discharge-channel",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-02T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-24T13:12:37.289Z"
   }
 ]
