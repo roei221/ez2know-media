@@ -1436,8 +1436,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-24T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-16T11:31:45.501Z"
+    "status": "publishing",
+    "addedAt": "2026-12-16T11:31:45.501Z",
+    "startedAt": "2026-12-24T15:01:19.017Z"
   },
   {
     "slug": "en-donner-summit-tunnel",
