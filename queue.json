@@ -1838,5 +1838,13 @@
     "at": "2027-01-02T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-24T14:12:06.443Z"
+  },
+  {
+    "slug": "first-traffic-light",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-03T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-24T14:26:20.628Z"
   }
 ]
