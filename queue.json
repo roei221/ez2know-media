@@ -1830,5 +1830,13 @@
     "at": "2027-01-02T15:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-24T13:36:47.072Z"
+  },
+  {
+    "slug": "shinkansen-kingfisher",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-02T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-24T14:12:06.443Z"
   }
 ]
