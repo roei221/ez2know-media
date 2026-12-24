@@ -1462,8 +1462,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-24T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-16T11:49:01.627Z"
+    "status": "publishing",
+    "addedAt": "2026-12-16T11:49:01.627Z",
+    "startedAt": "2026-12-24T18:33:17.142Z"
   },
   {
     "slug": "en-wright-first-flight",
