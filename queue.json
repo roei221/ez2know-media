@@ -1862,5 +1862,13 @@
     "at": "2027-01-03T07:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-24T14:26:20.628Z"
+  },
+  {
+    "slug": "artemis-herostratus",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-03T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-24T21:57:02.492Z"
   }
 ]
