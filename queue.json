@@ -1422,9 +1422,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-24T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-16T11:27:01.087Z",
-    "startedAt": "2026-12-24T11:01:22.765Z"
+    "startedAt": "2026-12-24T11:01:22.765Z",
+    "publishedAt": "2026-12-24T11:02:10.174Z",
+    "mediaId": "18452788054181067",
+    "permalink": "https://www.instagram.com/reel/DhVDD-lguZp/"
   },
   {
     "slug": "golden-gate-safety-net",
