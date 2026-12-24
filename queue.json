@@ -1346,9 +1346,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-24T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-16T09:12:07.819Z",
-    "startedAt": "2026-12-24T00:03:19.139Z"
+    "startedAt": "2026-12-24T00:03:19.139Z",
+    "publishedAt": "2026-12-24T00:04:19.780Z",
+    "mediaId": "18102226583665308",
+    "permalink": "https://www.instagram.com/reel/DhT3xcVT1-L/"
   },
   {
     "slug": "en-otis-elevator-safety",
