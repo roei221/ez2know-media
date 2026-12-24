@@ -1408,9 +1408,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-24T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-16T11:03:48.686Z",
-    "startedAt": "2026-12-24T07:01:18.235Z"
+    "startedAt": "2026-12-24T07:01:18.235Z",
+    "publishedAt": "2026-12-24T07:02:03.144Z",
+    "mediaId": "17875248999635710",
+    "permalink": "https://www.instagram.com/reel/DhUnlYHNsU5/"
   },
   {
     "slug": "pantheon-oculus-hadrian",
