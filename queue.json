@@ -1454,9 +1454,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-25T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-16T11:42:39.574Z",
-    "startedAt": "2026-12-25T00:02:23.735Z"
+    "startedAt": "2026-12-25T00:02:23.735Z",
+    "publishedAt": "2026-12-25T00:03:42.767Z",
+    "mediaId": "18406750285204695",
+    "permalink": "https://www.instagram.com/reel/DhWcf45qd6n/"
   },
   {
     "slug": "parthenon-curves",
