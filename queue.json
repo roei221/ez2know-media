@@ -1542,9 +1542,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-25T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-17T09:45:34.404Z",
-    "startedAt": "2026-12-25T18:33:12.176Z"
+    "startedAt": "2026-12-25T18:33:12.176Z",
+    "publishedAt": "2026-12-25T18:34:06.455Z",
+    "mediaId": "18655813354028382",
+    "permalink": "https://www.instagram.com/reel/DhYbkCkx38g/"
   },
   {
     "slug": "arch-of-titus-menorah",
