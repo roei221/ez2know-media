@@ -1524,9 +1524,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-25T15:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-17T09:37:31.381Z",
-    "startedAt": "2026-12-25T15:02:48.728Z"
+    "startedAt": "2026-12-25T15:02:48.728Z",
+    "publishedAt": "2026-12-25T15:03:38.134Z",
+    "mediaId": "18133320112909383",
+    "permalink": "https://www.instagram.com/reel/DhYDfOTJGyP/"
   },
   {
     "slug": "bose-noise-cancel",
