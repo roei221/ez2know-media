@@ -1362,9 +1362,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-25T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-16T09:56:56.413Z",
-    "startedAt": "2026-12-25T17:03:15.813Z"
+    "startedAt": "2026-12-25T17:03:15.813Z",
+    "publishedAt": "2026-12-25T17:04:25.722Z",
+    "mediaId": "18039816395882536",
+    "permalink": "https://www.instagram.com/reel/DhYRS5bvbvr/"
   },
   {
     "slug": "burj-khalifa-wind",
