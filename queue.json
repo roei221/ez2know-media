@@ -1510,9 +1510,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-25T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-17T09:37:11.537Z",
-    "startedAt": "2026-12-25T11:04:59.989Z"
+    "startedAt": "2026-12-25T11:04:59.989Z",
+    "publishedAt": "2026-12-25T11:05:47.725Z",
+    "mediaId": "17992675472882837",
+    "permalink": "https://www.instagram.com/reel/DhXoRlGBfvy/"
   },
   {
     "slug": "year-without-summer-1816",
