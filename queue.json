@@ -1362,8 +1362,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-25T17:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-16T09:56:56.413Z"
+    "status": "publishing",
+    "addedAt": "2026-12-16T09:56:56.413Z",
+    "startedAt": "2026-12-25T17:03:15.813Z"
   },
   {
     "slug": "burj-khalifa-wind",
