@@ -1496,8 +1496,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-25T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-17T09:36:51.093Z"
+    "status": "publishing",
+    "addedAt": "2026-12-17T09:36:51.093Z",
+    "startedAt": "2026-12-25T07:02:45.384Z"
   },
   {
     "slug": "akashi-earthquake-stretch",
