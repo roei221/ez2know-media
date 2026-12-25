@@ -1496,9 +1496,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-25T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-17T09:36:51.093Z",
-    "startedAt": "2026-12-25T07:02:45.384Z"
+    "startedAt": "2026-12-25T07:02:45.384Z",
+    "publishedAt": "2026-12-25T07:03:31.998Z",
+    "mediaId": "17985048180136799",
+    "permalink": "https://www.instagram.com/reel/DhXMjMrRcAr/"
   },
   {
     "slug": "akashi-earthquake-stretch",
