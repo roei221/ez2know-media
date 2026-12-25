@@ -1542,8 +1542,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-25T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-17T09:45:34.404Z"
+    "status": "publishing",
+    "addedAt": "2026-12-17T09:45:34.404Z",
+    "startedAt": "2026-12-25T18:33:12.176Z"
   },
   {
     "slug": "arch-of-titus-menorah",
