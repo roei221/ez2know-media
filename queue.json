@@ -1886,5 +1886,13 @@
     "at": "2027-01-03T11:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-24T21:57:02.492Z"
+  },
+  {
+    "slug": "airlift-1948",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-03T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-25T11:22:17.597Z"
   }
 ]
