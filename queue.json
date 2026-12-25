@@ -1910,5 +1910,13 @@
     "at": "2027-01-04T07:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-25T11:49:56.155Z"
+  },
+  {
+    "slug": "chile-miners-2010",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-04T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-25T12:07:19.019Z"
   }
 ]
