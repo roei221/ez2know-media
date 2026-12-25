@@ -1524,8 +1524,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-25T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-17T09:37:31.381Z"
+    "status": "publishing",
+    "addedAt": "2026-12-17T09:37:31.381Z",
+    "startedAt": "2026-12-25T15:02:48.728Z"
   },
   {
     "slug": "bose-noise-cancel",
