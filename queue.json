@@ -1574,8 +1574,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-26T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-17T10:42:22.732Z"
+    "status": "publishing",
+    "addedAt": "2026-12-17T10:42:22.732Z",
+    "startedAt": "2026-12-26T11:04:26.832Z"
   },
   {
     "slug": "en-niagara-falls-shut-off",
