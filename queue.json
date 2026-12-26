@@ -1484,9 +1484,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-26T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-16T13:08:04.822Z",
-    "startedAt": "2026-12-26T17:04:38.406Z"
+    "startedAt": "2026-12-26T17:04:38.406Z",
+    "publishedAt": "2026-12-26T17:05:39.429Z",
+    "mediaId": "17891687439652510",
+    "permalink": "https://www.instagram.com/reel/Dha2Oa9I6r2/"
   },
   {
     "slug": "en-pantheon-oculus",
