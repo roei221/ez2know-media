@@ -1596,8 +1596,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-26T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-17T11:10:48.939Z"
+    "status": "publishing",
+    "addedAt": "2026-12-17T11:10:48.939Z",
+    "startedAt": "2026-12-26T15:04:27.187Z"
   },
   {
     "slug": "pont-du-gard-slope",
