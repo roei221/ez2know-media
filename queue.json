@@ -1492,9 +1492,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-26T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-16T13:13:28.170Z",
-    "startedAt": "2026-12-26T00:00:57.650Z"
+    "startedAt": "2026-12-26T00:00:57.650Z",
+    "publishedAt": "2026-12-26T00:01:44.287Z",
+    "mediaId": "18407681275204927",
+    "permalink": "https://www.instagram.com/reel/DhZBEt9sNaS/"
   },
   {
     "slug": "airline-oversell-seats",
