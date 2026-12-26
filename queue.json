@@ -1596,9 +1596,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-26T15:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-17T11:10:48.939Z",
-    "startedAt": "2026-12-26T15:04:27.187Z"
+    "startedAt": "2026-12-26T15:04:27.187Z",
+    "publishedAt": "2026-12-26T15:05:33.890Z",
+    "mediaId": "18157970380476506",
+    "permalink": "https://www.instagram.com/reel/DhaoeMovOah/"
   },
   {
     "slug": "pont-du-gard-slope",
