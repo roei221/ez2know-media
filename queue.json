@@ -1614,8 +1614,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-26T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-17T11:11:22.264Z"
+    "status": "publishing",
+    "addedAt": "2026-12-17T11:11:22.264Z",
+    "startedAt": "2026-12-26T18:31:15.081Z"
   },
   {
     "slug": "stonehenge-sarsens",
