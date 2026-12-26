@@ -1601,7 +1601,9 @@
     "startedAt": "2026-12-26T15:04:27.187Z",
     "publishedAt": "2026-12-26T15:05:33.890Z",
     "mediaId": "18157970380476506",
-    "permalink": "https://www.instagram.com/reel/DhaoeMovOah/"
+    "permalink": "https://www.instagram.com/reel/DhaoeMovOah/",
+    "tiktok": "failed",
+    "tiktokError": "טיקטוק post/publish/status/fetch/: internal_error — Something went wrong. Please try again later."
   },
   {
     "slug": "pont-du-gard-slope",
