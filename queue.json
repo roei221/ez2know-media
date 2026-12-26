@@ -1614,9 +1614,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-26T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-17T11:11:22.264Z",
-    "startedAt": "2026-12-26T18:31:15.081Z"
+    "startedAt": "2026-12-26T18:31:15.081Z",
+    "publishedAt": "2026-12-26T18:32:07.405Z",
+    "mediaId": "18456810664124889",
+    "permalink": "https://www.instagram.com/reel/DhbAIwHzgTs/"
   },
   {
     "slug": "stonehenge-sarsens",
