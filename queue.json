@@ -1560,8 +1560,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-26T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-17T10:31:27.997Z"
+    "status": "publishing",
+    "addedAt": "2026-12-17T10:31:27.997Z",
+    "startedAt": "2026-12-26T07:01:16.556Z"
   },
   {
     "slug": "madoff-ponzi-markopolos",
