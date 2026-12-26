@@ -1560,9 +1560,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-26T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-17T10:31:27.997Z",
-    "startedAt": "2026-12-26T07:01:16.556Z"
+    "startedAt": "2026-12-26T07:01:16.556Z",
+    "publishedAt": "2026-12-26T07:02:01.588Z",
+    "mediaId": "17936789748163953",
+    "permalink": "https://www.instagram.com/reel/DhZxLkDB5s0/"
   },
   {
     "slug": "madoff-ponzi-markopolos",
