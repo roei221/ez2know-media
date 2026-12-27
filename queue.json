@@ -1642,9 +1642,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-27T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-17T17:25:25.392Z",
-    "startedAt": "2026-12-27T11:03:22.526Z"
+    "startedAt": "2026-12-27T11:03:22.526Z",
+    "publishedAt": "2026-12-27T11:04:29.359Z",
+    "mediaId": "18478214866189108",
+    "permalink": "https://www.instagram.com/reel/DhcxuK1TCPC/"
   },
   {
     "slug": "palm-jumeirah-sand",
