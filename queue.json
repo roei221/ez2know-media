@@ -1656,8 +1656,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-27T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-20T09:21:42.347Z"
+    "status": "publishing",
+    "addedAt": "2026-12-20T09:21:42.347Z",
+    "startedAt": "2026-12-27T15:04:56.846Z"
   },
   {
     "slug": "wilkinson-iron-barge-1787",
