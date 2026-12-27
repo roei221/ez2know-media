@@ -1628,9 +1628,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-27T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-17T16:50:52.045Z",
-    "startedAt": "2026-12-27T07:03:58.599Z"
+    "startedAt": "2026-12-27T07:03:58.599Z",
+    "publishedAt": "2026-12-27T07:04:45.060Z",
+    "mediaId": "17992698596887022",
+    "permalink": "https://www.instagram.com/reel/DhcWSJohjSU/"
   },
   {
     "slug": "ming-rice-mortar",
