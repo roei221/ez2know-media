@@ -2052,5 +2052,13 @@
     "at": "2027-01-05T15:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-27T15:04:47.382Z"
+  },
+  {
+    "slug": "en-citicorp-welders-1978",
+    "acct": "en",
+    "kind": "reel",
+    "at": "2027-01-03T17:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-27T15:48:19.694Z"
   }
 ]
