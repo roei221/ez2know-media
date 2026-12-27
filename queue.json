@@ -1674,8 +1674,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-27T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-20T09:50:21.941Z"
+    "status": "publishing",
+    "addedAt": "2026-12-20T09:50:21.941Z",
+    "startedAt": "2026-12-27T18:33:11.198Z"
   },
   {
     "slug": "notre-dame-charpente",
