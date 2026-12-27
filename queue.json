@@ -1642,8 +1642,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-27T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-17T17:25:25.392Z"
+    "status": "publishing",
+    "addedAt": "2026-12-17T17:25:25.392Z",
+    "startedAt": "2026-12-27T11:03:22.526Z"
   },
   {
     "slug": "palm-jumeirah-sand",
