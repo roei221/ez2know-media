@@ -1668,9 +1668,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-27T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-20T10:47:52.417Z",
-    "startedAt": "2026-12-27T00:00:05.444Z"
+    "startedAt": "2026-12-27T00:00:05.444Z",
+    "publishedAt": "2026-12-27T00:00:49.720Z",
+    "mediaId": "18125247242057694",
+    "permalink": "https://www.instagram.com/reel/DhblxFdveR4/"
   },
   {
     "slug": "en-cape-hatteras-lighthouse-move",
