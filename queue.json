@@ -1592,9 +1592,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-27T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-17T10:48:07.483Z",
-    "startedAt": "2026-12-27T17:01:05.434Z"
+    "startedAt": "2026-12-27T17:01:05.434Z",
+    "publishedAt": "2026-12-27T17:02:31.110Z",
+    "mediaId": "18146351539536555",
+    "permalink": "https://www.instagram.com/reel/Dhdap4SB0yA/"
   },
   {
     "slug": "ramon-makhtesh",
