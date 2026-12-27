@@ -1592,8 +1592,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-27T17:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-17T10:48:07.483Z"
+    "status": "publishing",
+    "addedAt": "2026-12-17T10:48:07.483Z",
+    "startedAt": "2026-12-27T17:01:05.434Z"
   },
   {
     "slug": "ramon-makhtesh",
