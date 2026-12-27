@@ -1668,8 +1668,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-27T00:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-20T10:47:52.417Z"
+    "status": "publishing",
+    "addedAt": "2026-12-20T10:47:52.417Z",
+    "startedAt": "2026-12-27T00:00:05.444Z"
   },
   {
     "slug": "en-cape-hatteras-lighthouse-move",
