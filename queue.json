@@ -1714,8 +1714,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-28T17:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-20T13:23:16.981Z"
+    "status": "publishing",
+    "addedAt": "2026-12-20T13:23:16.981Z",
+    "startedAt": "2026-12-28T17:04:15.933Z"
   },
   {
     "slug": "en-mcdonalds-speedee-1948",
