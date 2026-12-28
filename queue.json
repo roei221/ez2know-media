@@ -1714,9 +1714,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-28T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-20T13:23:16.981Z",
-    "startedAt": "2026-12-28T17:04:15.933Z"
+    "startedAt": "2026-12-28T17:04:15.933Z",
+    "publishedAt": "2026-12-28T17:05:04.189Z",
+    "mediaId": "18108459881639150",
+    "permalink": "https://www.instagram.com/reel/Dhf_xpPqQaW/"
   },
   {
     "slug": "en-mcdonalds-speedee-1948",
