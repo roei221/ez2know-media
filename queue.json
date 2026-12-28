@@ -1756,9 +1756,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-28T15:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-21T09:55:28.984Z",
-    "startedAt": "2026-12-28T15:01:51.253Z"
+    "startedAt": "2026-12-28T15:01:51.253Z",
+    "publishedAt": "2026-12-28T15:02:39.598Z",
+    "mediaId": "18052193021683809",
+    "permalink": "https://www.instagram.com/reel/Dhfxw2_BexI/"
   },
   {
     "slug": "bubblewrap-fielding-wallpaper",
