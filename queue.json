@@ -2158,5 +2158,13 @@
     "at": "2027-01-05T00:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-28T14:08:06.893Z"
+  },
+  {
+    "slug": "havasu-mcculloch",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-06T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-28T14:20:43.122Z"
   }
 ]
