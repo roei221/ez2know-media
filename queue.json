@@ -1716,8 +1716,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-28T00:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-20T13:23:35.694Z"
+    "status": "publishing",
+    "addedAt": "2026-12-20T13:23:35.694Z",
+    "startedAt": "2026-12-28T00:00:22.890Z"
   },
   {
     "slug": "en-titanic-lifeboats",
