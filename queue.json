@@ -2134,5 +2134,13 @@
     "at": "2027-01-05T17:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-27T17:46:49.662Z"
+  },
+  {
+    "slug": "cologne-cathedral-plan",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-06T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-28T12:20:23.475Z"
   }
 ]
