@@ -2214,5 +2214,13 @@
     "at": "2027-01-07T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-28T19:47:49.575Z"
+  },
+  {
+    "slug": "en-oleary-cow-chicago-fire",
+    "acct": "en",
+    "kind": "reel",
+    "at": "2027-01-06T17:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-28T20:05:53.694Z"
   }
 ]
