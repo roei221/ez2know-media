@@ -1774,8 +1774,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-28T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-21T09:55:44.724Z"
+    "status": "publishing",
+    "addedAt": "2026-12-21T09:55:44.724Z",
+    "startedAt": "2026-12-28T18:33:16.417Z"
   },
   {
     "slug": "millau-viaduct-pushed",
