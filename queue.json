@@ -1716,9 +1716,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-28T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-20T13:23:35.694Z",
-    "startedAt": "2026-12-28T00:00:22.890Z"
+    "startedAt": "2026-12-28T00:00:22.890Z",
+    "publishedAt": "2026-12-28T00:01:08.383Z",
+    "mediaId": "18150993316579561",
+    "permalink": "https://www.instagram.com/reel/DheKmb9KnU7/"
   },
   {
     "slug": "en-titanic-lifeboats",
