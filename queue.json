@@ -1802,9 +1802,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-29T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-21T10:34:13.050Z",
-    "startedAt": "2026-12-29T11:03:13.592Z"
+    "startedAt": "2026-12-29T11:03:13.592Z",
+    "publishedAt": "2026-12-29T11:04:41.152Z",
+    "mediaId": "18230787796340623",
+    "permalink": "https://www.instagram.com/reel/Dhh7SkAPlrf/"
   },
   {
     "slug": "big-ben-pennies",
