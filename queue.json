@@ -2364,5 +2364,14 @@
     "at": "2027-01-09T11:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-29T16:07:02.680Z"
+  },
+  {
+    "slug": "sphinx-thutmose-dream",
+    "acct": "he",
+    "pin": true,
+    "kind": "reel",
+    "at": "2027-01-13T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-29T16:17:52.674Z"
   }
 ]
