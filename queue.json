@@ -1812,8 +1812,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-29T00:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-22T12:25:32.182Z"
+    "status": "publishing",
+    "addedAt": "2026-12-22T12:25:32.182Z",
+    "startedAt": "2026-12-29T00:03:10.249Z"
   },
   {
     "slug": "taj-mahal-shah-jahan-prisoner",
