@@ -1812,9 +1812,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-29T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-22T12:25:32.182Z",
-    "startedAt": "2026-12-29T00:03:10.249Z"
+    "startedAt": "2026-12-29T00:03:10.249Z",
+    "publishedAt": "2026-12-29T00:03:53.787Z",
+    "mediaId": "18123856252785821",
+    "permalink": "https://www.instagram.com/reel/Dhgvta_uOov/"
   },
   {
     "slug": "taj-mahal-shah-jahan-prisoner",
