@@ -2434,5 +2434,14 @@
     "at": "2027-01-12T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-29T20:27:26.410Z"
+  },
+  {
+    "slug": "city-beer-sheva",
+    "acct": "he",
+    "pin": true,
+    "kind": "reel",
+    "at": "2027-01-13T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-29T20:27:50.114Z"
   }
 ]
