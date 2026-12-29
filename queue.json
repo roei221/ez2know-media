@@ -2393,5 +2393,13 @@
     "at": "2027-01-09T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-29T17:11:36.106Z"
+  },
+  {
+    "slug": "phone-antenna",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-10T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-29T17:35:35.214Z"
   }
 ]
