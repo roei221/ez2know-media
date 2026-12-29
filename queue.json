@@ -2416,5 +2416,14 @@
     "at": "2027-01-10T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-29T20:26:15.975Z"
+  },
+  {
+    "slug": "city-jerusalem",
+    "acct": "he",
+    "pin": true,
+    "kind": "reel",
+    "at": "2027-01-11T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-29T20:26:43.093Z"
   }
 ]
