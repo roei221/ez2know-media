@@ -2470,5 +2470,14 @@
     "at": "2027-01-16T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-29T20:30:31.762Z"
+  },
+  {
+    "slug": "city-netanya",
+    "acct": "he",
+    "pin": true,
+    "kind": "reel",
+    "at": "2027-01-17T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-29T20:30:55.756Z"
   }
 ]
