@@ -2461,5 +2461,14 @@
     "at": "2027-01-15T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-29T20:29:51.001Z"
+  },
+  {
+    "slug": "city-ashdod",
+    "acct": "he",
+    "pin": true,
+    "kind": "reel",
+    "at": "2027-01-16T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-29T20:30:31.762Z"
   }
 ]
