@@ -2452,5 +2452,14 @@
     "at": "2027-01-14T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-29T20:29:23.416Z"
+  },
+  {
+    "slug": "city-petah-tikva",
+    "acct": "he",
+    "pin": true,
+    "kind": "reel",
+    "at": "2027-01-15T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-29T20:29:51.001Z"
   }
 ]
