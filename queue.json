@@ -2356,5 +2356,13 @@
     "at": "2027-01-09T07:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-29T16:02:40.065Z"
+  },
+  {
+    "slug": "apollo-13-tape",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-09T11:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-29T16:07:02.680Z"
   }
 ]
