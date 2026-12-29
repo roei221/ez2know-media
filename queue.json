@@ -2443,5 +2443,14 @@
     "at": "2027-01-13T18:30:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-29T20:27:50.114Z"
+  },
+  {
+    "slug": "city-rishon",
+    "acct": "he",
+    "pin": true,
+    "kind": "reel",
+    "at": "2027-01-14T18:30:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-29T20:29:23.416Z"
   }
 ]
