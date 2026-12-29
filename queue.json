@@ -2348,5 +2348,13 @@
     "at": "2027-01-10T00:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-29T14:40:44.076Z"
+  },
+  {
+    "slug": "trevi-coins",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-09T07:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-29T16:02:40.065Z"
   }
 ]
