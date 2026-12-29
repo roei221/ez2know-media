@@ -1738,8 +1738,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-29T17:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-20T13:40:20.371Z"
+    "status": "publishing",
+    "addedAt": "2026-12-20T13:40:20.371Z",
+    "startedAt": "2026-12-29T17:01:08.215Z"
   },
   {
     "slug": "schiphol-polder",
