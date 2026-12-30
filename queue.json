@@ -1902,9 +1902,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-30T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-22T15:47:46.675Z",
-    "startedAt": "2026-12-30T18:34:03.501Z"
+    "startedAt": "2026-12-30T18:34:03.501Z",
+    "publishedAt": "2026-12-30T18:35:22.254Z",
+    "mediaId": "18366385171222945",
+    "permalink": "https://www.instagram.com/reel/DhlTsvmAHbQ/"
   },
   {
     "slug": "metropolitan-railway-1863",
