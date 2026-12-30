@@ -1860,8 +1860,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-30T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-22T13:43:10.969Z"
+    "status": "publishing",
+    "addedAt": "2026-12-22T13:43:10.969Z",
+    "startedAt": "2026-12-30T07:03:19.386Z"
   },
   {
     "slug": "mexico-angel-steps",
