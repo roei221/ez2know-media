@@ -1888,8 +1888,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-30T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-22T15:39:53.530Z"
+    "status": "publishing",
+    "addedAt": "2026-12-22T15:39:53.530Z",
+    "startedAt": "2026-12-30T15:00:02.951Z"
   },
   {
     "slug": "mclean-container-box",
