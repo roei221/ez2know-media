@@ -1908,9 +1908,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-30T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-22T16:28:52.055Z",
-    "startedAt": "2026-12-30T00:02:28.002Z"
+    "startedAt": "2026-12-30T00:02:28.002Z",
+    "publishedAt": "2026-12-30T00:03:43.246Z",
+    "mediaId": "17972212146227984",
+    "permalink": "https://www.instagram.com/reel/DhjUfWxC-4A/"
   },
   {
     "slug": "en-london-havasu-mcculloch",
