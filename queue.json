@@ -1874,9 +1874,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-30T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-22T15:34:22.682Z",
-    "startedAt": "2026-12-30T11:04:10.391Z"
+    "startedAt": "2026-12-30T11:04:10.391Z",
+    "publishedAt": "2026-12-30T11:04:57.050Z",
+    "mediaId": "18089783537531138",
+    "permalink": "https://www.instagram.com/reel/DhkgJ93KWOp/"
   },
   {
     "slug": "moai-walked",
