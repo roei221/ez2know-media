@@ -1860,9 +1860,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-30T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-22T13:43:10.969Z",
-    "startedAt": "2026-12-30T07:03:19.386Z"
+    "startedAt": "2026-12-30T07:03:19.386Z",
+    "publishedAt": "2026-12-30T07:04:05.747Z",
+    "mediaId": "18218597857366518",
+    "permalink": "https://www.instagram.com/reel/DhkEmAWKGzI/"
   },
   {
     "slug": "mexico-angel-steps",
