@@ -1918,9 +1918,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2026-12-30T17:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-22T16:19:39.549Z",
-    "startedAt": "2026-12-30T17:01:21.289Z"
+    "startedAt": "2026-12-30T17:01:21.289Z",
+    "publishedAt": "2026-12-30T17:03:31.076Z",
+    "mediaId": "18136405060693335",
+    "permalink": "https://www.instagram.com/reel/DhlJJe6pNbl/"
   },
   {
     "slug": "en-disneyland-opening-1955",
