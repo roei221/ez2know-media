@@ -2577,5 +2577,13 @@
     "at": "2027-01-12T11:00:00.000Z",
     "status": "scheduled",
     "addedAt": "2026-12-31T09:43:31.947Z"
+  },
+  {
+    "slug": "pill-camera",
+    "acct": "he",
+    "kind": "reel",
+    "at": "2027-01-12T15:00:00.000Z",
+    "status": "scheduled",
+    "addedAt": "2026-12-31T10:01:15.750Z"
   }
 ]
