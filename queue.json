@@ -1980,8 +1980,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-31T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-23T14:05:34.181Z"
+    "status": "publishing",
+    "addedAt": "2026-12-23T14:05:34.181Z",
+    "startedAt": "2026-12-31T15:04:36.743Z"
   },
   {
     "slug": "versailles-fountains-whistle",
