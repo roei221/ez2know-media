@@ -1998,9 +1998,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2026-12-31T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-23T14:57:14.338Z",
-    "startedAt": "2026-12-31T18:31:21.451Z"
+    "startedAt": "2026-12-31T18:31:21.451Z",
+    "publishedAt": "2026-12-31T18:32:25.897Z",
+    "mediaId": "17917789188668498",
+    "permalink": "https://www.instagram.com/reel/Dhn4IC-J1OT/"
   },
   {
     "slug": "truman-gutted-mansion",
