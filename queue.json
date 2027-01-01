@@ -2012,9 +2012,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2027-01-01T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-23T15:10:55.624Z",
-    "startedAt": "2027-01-01T07:01:30.861Z"
+    "startedAt": "2027-01-01T07:01:30.861Z",
+    "publishedAt": "2027-01-01T07:02:39.463Z",
+    "mediaId": "17920394334489421",
+    "permalink": "https://www.instagram.com/reel/DhpN-ywBIiG/"
   },
   {
     "slug": "christ-redeemer-rio",
