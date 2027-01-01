@@ -2054,8 +2054,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2027-01-01T18:30:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-23T16:57:27.652Z"
+    "status": "publishing",
+    "addedAt": "2026-12-23T16:57:27.652Z",
+    "startedAt": "2027-01-01T18:31:27.196Z"
   },
   {
     "slug": "en-tea-party-1773",
