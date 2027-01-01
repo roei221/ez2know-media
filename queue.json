@@ -2054,9 +2054,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2027-01-01T18:30:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-23T16:57:27.652Z",
-    "startedAt": "2027-01-01T18:31:27.196Z"
+    "startedAt": "2027-01-01T18:31:27.196Z",
+    "publishedAt": "2027-01-01T18:32:13.023Z",
+    "mediaId": "18262162558309124",
+    "permalink": "https://www.instagram.com/reel/Dhqc7YeT01Z/"
   },
   {
     "slug": "en-tea-party-1773",
