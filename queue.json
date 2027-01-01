@@ -2012,8 +2012,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2027-01-01T07:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-23T15:10:55.624Z"
+    "status": "publishing",
+    "addedAt": "2026-12-23T15:10:55.624Z",
+    "startedAt": "2027-01-01T07:01:30.861Z"
   },
   {
     "slug": "christ-redeemer-rio",
