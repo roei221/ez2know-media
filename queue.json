@@ -2140,9 +2140,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2027-01-01T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-25T17:23:57.178Z",
-    "startedAt": "2027-01-01T00:01:25.681Z"
+    "startedAt": "2027-01-01T00:01:25.681Z",
+    "publishedAt": "2027-01-01T00:02:45.026Z",
+    "mediaId": "18151539952595393",
+    "permalink": "https://www.instagram.com/reel/Dhod7Y-o45_/"
   },
   {
     "slug": "en-exploding-whale-oregon",
