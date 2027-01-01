@@ -2140,8 +2140,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2027-01-01T00:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-25T17:23:57.178Z"
+    "status": "publishing",
+    "addedAt": "2026-12-25T17:23:57.178Z",
+    "startedAt": "2027-01-01T00:01:25.681Z"
   },
   {
     "slug": "en-exploding-whale-oregon",
