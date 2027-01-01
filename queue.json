@@ -2026,9 +2026,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2027-01-01T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-23T15:26:05.744Z",
-    "startedAt": "2027-01-01T11:01:10.166Z"
+    "startedAt": "2027-01-01T11:01:10.166Z",
+    "publishedAt": "2027-01-01T11:01:56.830Z",
+    "mediaId": "18109701764181395",
+    "permalink": "https://www.instagram.com/reel/DhppZmOMPQD/"
   },
   {
     "slug": "diver-walker-church",
