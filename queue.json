@@ -2040,8 +2040,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2027-01-01T15:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-23T16:39:42.777Z"
+    "status": "publishing",
+    "addedAt": "2026-12-23T16:39:42.777Z",
+    "startedAt": "2027-01-01T15:02:30.164Z"
   },
   {
     "slug": "everest-1953",
