@@ -2062,8 +2062,9 @@
     "acct": "en",
     "kind": "reel",
     "at": "2027-01-01T17:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-23T17:16:33.578Z"
+    "status": "publishing",
+    "addedAt": "2026-12-23T17:16:33.578Z",
+    "startedAt": "2027-01-01T17:01:05.152Z"
   },
   {
     "slug": "heimaey-lava",
