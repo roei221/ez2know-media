@@ -2040,9 +2040,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2027-01-01T15:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-23T16:39:42.777Z",
-    "startedAt": "2027-01-01T15:02:30.164Z"
+    "startedAt": "2027-01-01T15:02:30.164Z",
+    "publishedAt": "2027-01-01T15:03:46.695Z",
+    "mediaId": "18086007674753714",
+    "permalink": "https://www.instagram.com/reel/DhqFFHbh9GD/"
   },
   {
     "slug": "everest-1953",
