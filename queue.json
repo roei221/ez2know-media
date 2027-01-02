@@ -2080,9 +2080,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2027-01-02T07:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-24T12:27:32.781Z",
-    "startedAt": "2027-01-02T07:04:32.570Z"
+    "startedAt": "2027-01-02T07:04:32.570Z",
+    "publishedAt": "2027-01-02T07:05:21.626Z",
+    "mediaId": "17923880898500580",
+    "permalink": "https://www.instagram.com/reel/DhrzHelOFxP/"
   },
   {
     "slug": "kasukabe-discharge-channel",
