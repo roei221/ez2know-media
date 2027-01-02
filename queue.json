@@ -2094,8 +2094,9 @@
     "acct": "he",
     "kind": "reel",
     "at": "2027-01-02T11:00:00.000Z",
-    "status": "scheduled",
-    "addedAt": "2026-12-24T13:12:37.289Z"
+    "status": "publishing",
+    "addedAt": "2026-12-24T13:12:37.289Z",
+    "startedAt": "2027-01-02T11:01:29.555Z"
   },
   {
     "slug": "tutankhamun-carter-1922",
