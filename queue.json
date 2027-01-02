@@ -2188,9 +2188,12 @@
     "acct": "en",
     "kind": "reel",
     "at": "2027-01-02T00:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-25T18:02:22.994Z",
-    "startedAt": "2027-01-02T00:00:04.122Z"
+    "startedAt": "2027-01-02T00:00:04.122Z",
+    "publishedAt": "2027-01-02T00:00:51.068Z",
+    "mediaId": "18084319106782994",
+    "permalink": "https://www.instagram.com/reel/DhrCivXNnyO/"
   },
   {
     "slug": "stpauls-wren-cone",
