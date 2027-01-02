@@ -2094,9 +2094,12 @@
     "acct": "he",
     "kind": "reel",
     "at": "2027-01-02T11:00:00.000Z",
-    "status": "publishing",
+    "status": "published",
     "addedAt": "2026-12-24T13:12:37.289Z",
-    "startedAt": "2027-01-02T11:01:29.555Z"
+    "startedAt": "2027-01-02T11:01:29.555Z",
+    "publishedAt": "2027-01-02T11:02:15.681Z",
+    "mediaId": "18120634751232649",
+    "permalink": "https://www.instagram.com/reel/DhsOOq7ysN2/"
   },
   {
     "slug": "tutankhamun-carter-1922",
